@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-mode="light" data-chakra="heart" data-chakra-css="chakra-04-heart-emerald.css" data-chakra-ux="ux_10" data-minimal-applet="true">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EvolveEarth — Soul Signature Architecture</title>
+
+<link rel="stylesheet" href="chakra-04-heart-emerald.css">
+  <link rel="stylesheet" href="/evolve-unified-theme.css?v=20261103">
+  <link rel="stylesheet" href="/chakras.css?v=20261103">
+</head>
+<body>
+
+<!-- MANDALA SVG BG -->
+<svg class="mandala-bg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(300,300)">
+    <circle r="260" fill="none" stroke="white" stroke-width="0.5"/>
+    <circle r="200" fill="none" stroke="white" stroke-width="0.5"/>
+    <circle r="140" fill="none" stroke="white" stroke-width="0.5"/>
+    <circle r="80" fill="none" stroke="white" stroke-width="0.5"/>
+    <circle r="30" fill="none" stroke="white" stroke-width="1"/>
+    <g id="petals">
+      <line x1="0" y1="-260" x2="0" y2="-80" stroke="white" stroke-width="0.5" opacity="0.6"/>
+      <line x1="0" y1="260" x2="0" y2="80" stroke="white" stroke-width="0.5" opacity="0.6"/>
+      <line x1="-260" y1="0" x2="-80" y2="0" stroke="white" stroke-width="0.5" opacity="0.6"/>
+      <line x1="260" y1="0" x2="80" y2="0" stroke="white" stroke-width="0.5" opacity="0.6"/>
+      <line x1="-184" y1="-184" x2="-57" y2="-57" stroke="white" stroke-width="0.5" opacity="0.6"/>
+      <line x1="184" y1="-184" x2="57" y2="-57" stroke="white" stroke-width="0.5" opacity="0.6"/>
+      <line x1="-184" y1="184" x2="-57" y2="57" stroke="white" stroke-width="0.5" opacity="0.6"/>
+      <line x1="184" y1="184" x2="57" y2="57" stroke="white" stroke-width="0.5" opacity="0.6"/>
+    </g>
+    <polygon points="0,-140 121,-70 121,70 0,140 -121,70 -121,-70" fill="none" stroke="white" stroke-width="0.5" opacity="0.4"/>
+    <polygon points="0,140 121,70 121,-70 0,-140 -121,-70 -121,70" fill="none" stroke="white" stroke-width="0.5" opacity="0.4"/>
+  </g>
+</svg>
+
+<div>
+
+<!-- HEADER -->
+<div>
+  <div class="eyebrow">EvolveEarth · OneTrueDAO · SoulShare</div>
+  <h1>Soul Signature<br>Architecture</h1>
+  <p class="subtitle">On-chain NFT specification, blockchain comparison, and 20 deep-spec community offerings for the conscious healing ecosystem</p>
+</div>
+
+<!-- SECTION 1: SOUL SIGNATURE NFT DEEP SPEC -->
+<section>
+  <div class="container">
+    <div class="section-label">Part I — NFT Architecture</div>
+    <h2>The Soul Signature: On-Chain, Not Linked</h2>
+
+    <p>The critical architectural decision: your NFT image data must live <em>inside the blockchain</em>, not in a pointer to IPFS or a hosted server. Here is exactly how that works technically, and which chain to build on.</p>
+
+    <!-- NFT PREVIEW -->
+    <div class="nft-preview">
+      <div class="nft-visual">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#7c5cbf" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="240" height="240" fill="#0a0a0f"/>
+          <circle cx="120" cy="120" r="110" fill="url(#glow)"/>
+          <!-- Outer ring -->
+          <circle cx="120" cy="120" r="100" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
+          <circle cx="120" cy="120" r="80" fill="none" stroke="#3a2a5a" stroke-width="0.5"/>
+          <!-- Dosha petals - Vata (purple/air) dominant -->
+          <g transform="translate(120,120)">
+            <ellipse rx="18" ry="60" fill="#7c5cbf" opacity="0.7" transform="rotate(0)"/>
+            <ellipse rx="18" ry="60" fill="#7c5cbf" opacity="0.7" transform="rotate(60)"/>
+            <ellipse rx="18" ry="60" fill="#7c5cbf" opacity="0.7" transform="rotate(120)"/>
+            <ellipse rx="14" ry="45" fill="#ff6b35" opacity="0.5" transform="rotate(30)"/>
+            <ellipse rx="14" ry="45" fill="#ff6b35" opacity="0.5" transform="rotate(90)"/>
+            <ellipse rx="14" ry="45" fill="#ff6b35" opacity="0.5" transform="rotate(150)"/>
+            <ellipse rx="10" ry="30" fill="#7cb87a" opacity="0.4" transform="rotate(15)"/>
+            <ellipse rx="10" ry="30" fill="#7cb87a" opacity="0.4" transform="rotate(75)"/>
+            <ellipse rx="10" ry="30" fill="#7cb87a" opacity="0.4" transform="rotate(135)"/>
+          </g>
+          <!-- Chakra center: Ajna (indigo) -->
+          <circle cx="120" cy="120" r="22" fill="#1a0a3a" stroke="#7c5cbf" stroke-width="1.5"/>
+          <text x="120" y="124" text-anchor="middle" fill="#c9a84c" font-size="14" font-family="serif"></text>
+          <!-- Seals -->
+          <circle cx="120" cy="46" r="6" fill="none" stroke="#c9a84c" stroke-width="1"/>
+          <circle cx="120" cy="194" r="6" fill="none" stroke="#4a9eff" stroke-width="1"/>
+          <!-- Token ID -->
+          <text x="120" y="228" text-anchor="middle" fill="#4a4460" font-size="8" font-family="monospace">#0x4f2a...e91c · VATA-AJNA-3</text>
+        </svg>
+        <div>EXAMPLE SOUL GLYPH — ALL DATA ON-CHAIN</div>
+      </div>
+
+      <div class="nft-meta">
+        <h3>On-Chain Trait Schema</h3>
+        <div class="trait-row"><span class="trait-key">Vata %</span><span class="trait-val">58</span></div>
+        <div class="trait-row"><span class="trait-key">Pitta %</span><span class="trait-val">28</span></div>
+        <div class="trait-row"><span class="trait-key">Kapha %</span><span class="trait-val">14</span></div>
+        <div class="trait-row"><span class="trait-key">Dominant Chakra</span><span class="trait-val">Ajna (6th)</span></div>
+        <div class="trait-row"><span class="trait-key">Deficient Chakra</span><span class="trait-val">Muladhara (1st)</span></div>
+        <div class="trait-row"><span class="trait-key">Tribe</span><span class="trait-val">Vayu — Air</span></div>
+        <div class="trait-row"><span class="trait-key">Initiation Tier</span><span class="trait-val">Seeker</span></div>
+        <div class="trait-row"><span class="trait-key">Sadhana Points</span><span class="trait-val">247</span></div>
+        <div class="trait-row"><span class="trait-key">Circle Seals</span><span class="trait-val">Muladhara × 1</span></div>
+        <div class="trait-row"><span class="trait-key">Memory Seals</span><span class="trait-val">2 Retreats</span></div>
+        <div class="trait-row"><span class="trait-key">Image Storage</span><span class="trait-val">On-chain SVG</span></div>
+      </div>
+    </div>
+
+    <!-- HOW ON-CHAIN IMAGE WORKS -->
+    <h3>How the Image Lives On-Chain (Not a Link)</h3>
+    <p>The core technique: the smart contract stores the SVG image as a <strong>base64-encoded data URI</strong> directly in contract storage. The <code>tokenURI()</code> function constructs and returns the full metadata JSON — including the image — without ever calling an external server.</p>
+
+    <div class="code-block">
+<span class="comment">// Solidity — Soul Signature NFT (ERC-721)</span>
+<span class="comment">// Image lives IN the contract. No IPFS. No AWS. No links to break.</span>
+
+<span class="key">function</span> <span class="fn">tokenURI</span>(uint256 tokenId) <span class="key">public view override returns</span> (string memory) {
+    SoulData memory soul = soulData[tokenId];
+
+    <span class="comment">// Build the SVG directly from on-chain trait data</span>
+    string memory svg = <span class="fn">_buildSVG</span>(
+        soul.vataPct,
+        soul.pittaPct,
+        soul.kaphaPct,
+        soul.dominantChakra,
+        soul.seals,
+        soul.sadhanaPoints
+    );
+
+    <span class="comment">// Encode image as base64 data URI — no external host needed</span>
+    string memory imageURI = string(abi.encodePacked(
+        <span class="str">"data:image/svg+xml;base64,"</span>,
+        Base64.encode(bytes(svg))
+    ));
+
+    <span class="comment">// Build full metadata JSON — also fully on-chain</span>
+    string memory json = Base64.encode(bytes(string(abi.encodePacked(
+        <span class="str">'{"name":"Soul Signature #'</span>, tokenId.toString(), <span class="str">'",'</span>,
+        <span class="str">'"description":"Living healing passport on EvolveEarth",'</span>,
+        <span class="str">'"image":"'</span>, imageURI, <span class="str">'",'</span>,
+        <span class="str">'"attributes":['</span>,
+        <span class="str">'{"trait_type":"Vata","value":'</span>, soul.vataPct.toString(), <span class="str">'},'</span>,
+        <span class="str">'{"trait_type":"Dosha Tribe","value":"'</span>, soul.tribe, <span class="str">'"},'</span>,
+        <span class="str">'{"trait_type":"Dominant Chakra","value":"'</span>, soul.dominantChakra, <span class="str">'"},'</span>,
+        <span class="str">'{"trait_type":"Tier","value":"'</span>, soul.tier, <span class="str">'"}'</span>,
+        <span class="str">']}'</span>
+    ))));
+
+    <span class="key">return</span> string(abi.encodePacked(<span class="str">"data:application/json;base64,"</span>, json));
+}
+
+<span class="comment">// NFT evolves — new seal inscribed when retreat attended</span>
+<span class="key">function</span> <span class="fn">inscribeMemorySeal</span>(uint256 tokenId, string memory retreatId, uint256 timestamp)
+    <span class="key">external onlyOracle</span> {
+    soulData[tokenId].seals.push(Seal(retreatId, timestamp));
+    <span class="key">emit</span> SealInscribed(tokenId, retreatId, timestamp);
+    <span class="comment">// SVG auto-regenerates with new seal on next tokenURI() call</span>
+}
+    </div>
+
+    <p>This is the same pattern used by Nouns DAO, Loot, and Autoglyphs — the image <em>is</em> the contract. Your NFT survives any server going offline, any company going bankrupt, any IPFS gateway shutting down. It is permanent.</p>
+  </div>
+</section>
+
+<!-- SECTION 2: CHAIN COMPARISON -->
+<section>
+  <div class="container">
+    <div class="section-label">Part II — Chain Selection</div>
+    <h2>Ethereum vs Solana vs Substrate:<br>Where to Build</h2>
+
+    <table class="chain-table">
+      <thead>
+        <tr>
+          <th>Criteria</th>
+          <th>Ethereum (L2)</th>
+          <th>Solana</th>
+          <th>Substrate / Bittensor EVM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>On-chain image storage</strong></td>
+          <td> Proven (Nouns, Loot, Autoglyphs). Full SVG in contract.</td>
+          <td>️ Possible via Metaplex but less common. Usually IPFS.</td>
+          <td> Possible on EVM-compatible parachain. Bittensor EVM layer planned.</td>
+        </tr>
+        <tr>
+          <td><strong>Gas cost per mint</strong></td>
+          <td>~$0.05–$0.50 on Base/Optimism. ~$20–80 on mainnet.</td>
+          <td>~$0.002. Negligible.</td>
+          <td>TBD — Bittensor EVM not yet live (planned 2025–26).</td>
+        </tr>
+        <tr>
+          <td><strong>TAO integration</strong></td>
+          <td>Via bridge. Native TAO payments need cross-chain routing.</td>
+          <td>Via bridge. Extra complexity.</td>
+          <td> Native. TAO is the gas token. Deepest integration.</td>
+        </tr>
+        <tr>
+          <td><strong>Wallet UX</strong></td>
+          <td> Best. MetaMask, Rainbow, Coinbase Wallet universal.</td>
+          <td> Good. Phantom/Backpack familiar to DeFi natives.</td>
+          <td>️ Polkadot.js — unfamiliar to mainstream. Improving.</td>
+        </tr>
+        <tr>
+          <td><strong>NFT marketplace ecosystem</strong></td>
+          <td> OpenSea, Blur, Zora, Foundation, Manifold.</td>
+          <td> Magic Eden dominant. Active secondary market.</td>
+          <td> Minimal currently. You'd be building your own.</td>
+        </tr>
+        <tr>
+          <td><strong>Dynamic / mutable NFTs</strong></td>
+          <td> Full contract control. Seals, upgrades, tier changes.</td>
+          <td> Metaplex supports mutable metadata.</td>
+          <td> Full control on own parachain.</td>
+        </tr>
+        <tr>
+          <td><strong>DAO tooling</strong></td>
+          <td> Snapshot, Tally, Gnosis Safe, Governor Bravo — mature.</td>
+          <td>️ Realms DAO. Less mature than ETH ecosystem.</td>
+          <td> Native on-chain governance via Substrate pallets.</td>
+        </tr>
+        <tr>
+          <td><strong>Developer ecosystem</strong></td>
+          <td> Largest. Solidity docs, auditors, tooling everywhere.</td>
+          <td> Large. Rust/Anchor. Growing fast.</td>
+          <td>️ Rust/Substrate. Smaller. More specialization needed.</td>
+        </tr>
+        <tr>
+          <td><strong>Verdict</strong></td>
+          <td><span class="tag tag-rec">RECOMMENDED PHASE 1</span></td>
+          <td><span class="tag tag-alt">PHASE 2 OPTION</span></td>
+          <td><span class="tag tag-alt">PHASE 3 — NATIVE HOME</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="rec-box">
+      <h3>The Three-Phase Chain Strategy</h3>
+      <p><strong>Phase 1 — Launch on Base (Ethereum L2).</strong> Coinbase's L2 has near-zero gas fees, full EVM compatibility, massive wallet adoption, and mature NFT tooling. You build the on-chain SVG Soul Signature contract in Solidity, deploy to Base, and every OpenSea/Zora/Manifold integration works out of the box. TAO payments route via a bridge.</p>
+      <p><strong>Phase 2 — Mirror on Solana.</strong> Once the community has momentum, deploy a Solana version for the Web3 native users who live in that ecosystem. Solana's speed and near-zero fees make it ideal for the high-frequency actions: daily oracle pulls, sadhana logging, micro-payments to practitioners.</p>
+      <p><strong>Phase 3 — Migrate to Bittensor EVM Layer.</strong> When Bittensor's planned EVM-compatible layer launches, migrate treasury and governance there for full TAO-native integration. By then your community is large enough to bring your own users to a new chain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: 20 IDEAS DEEP SPEC -->
+<section>
+  <div class="container">
+    <div class="section-label">Part III — 20 Ideas, Deep Specification</div>
+    <h2>The Woven Tapestry: Each Thread</h2>
+
+    <div class="ideas-grid">
+
+      <!-- 1 -->
+      <div class="idea-card">
+        <div class="idea-number">01</div>
+        <div class="idea-category cat-identity">Identity Layer</div>
+        <h3>Generative Soul Glyph NFT</h3>
+        <p>Dosha ratio → color palette algorithm: Vata maps to violet-indigo spectrum, Pitta to amber-red, Kapha to emerald-teal. Chakra dominance determines the central glyph (lotus petals for heart, downward triangle for root, crescent for third eye). The exact SVG is generated deterministically from your assessment scores — two people with identical scores get identical glyphs. Rarity is your actual constitution, not randomness.</p>
+        <div class="tech-note">TECH: ERC-721 on Base. SVG generated on-chain via Solidity string concatenation + Base64 encoding. tokenURI() returns fully self-contained data URI. No external calls ever. Mint triggers on completing the assessment — wallet required to begin.</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="idea-card">
+        <div class="idea-number">02</div>
+        <div class="idea-category cat-identity">Identity Layer</div>
+        <h3>Dynamic Medicine Profile Card</h3>
+        <p>NFT traits are mutable, updated quarterly by a trusted oracle contract. Your Vata may be 58% in winter and 72% in summer — the card shifts. Each trait update emits an on-chain event creating an immutable history. Practitioners can query your full constitutional history, not just your snapshot, enabling truly longitudinal care. The SVG visual shifts color warmth seasonally.</p>
+        <div class="tech-note">TECH: EIP-4906 metadata update events. Oracle contract (multisig-controlled) calls updateTraits(tokenId, newTraits). Full history stored as event log on-chain — free to query, never deletable. UI shows historical trait graph.</div>
+      </div>
+
+      <!-- 3 -->
+      <div class="idea-card">
+        <div class="idea-number">03</div>
+        <div class="idea-category cat-identity">Identity Layer</div>
+        <h3>Elemental Tribe Assignment + Pod Economy</h3>
+        <p>Five tribes: Akasha (space/ether), Vayu (air/Vata-dominant), Agni (fire/Pitta-dominant), Jala (water/mixed Pitta-Kapha), Prithvi (earth/Kapha-dominant). Each tribe has its own treasury sub-wallet funded by a percentage of every marketplace transaction from tribe members. Tribes propose and vote on spending their own funds without full DAO vote needed — fractal sovereignty. Inter-tribe trade creates an internal gift economy.</p>
+        <div class="tech-note">TECH: 5 Gnosis Safe multisigs, one per tribe. NFT trait "Tribe" determines which Safe you can propose to. Snapshot spaces for each tribe. Cross-tribe transactions routed through main DAO treasury bridge.</div>
+      </div>
+
+      <!-- 4 -->
+      <div class="idea-card">
+        <div class="idea-number">04</div>
+        <div class="idea-category cat-medicine">Medicine Layer</div>
+        <h3>AI Herbalist — Personalized Formula Engine</h3>
+        <p>Input: Soul Signature traits + current chief complaint (dropdown: digestive, sleep, anxiety, skin, energy, immunity) + current season + moon phase (pulled via API). Output: a named formula with specific herbs, ratios, preparation method (decoction, tincture, ghee infusion), and dosage window. Formula includes contraindications based on your Pitta score (high-Pitta types warned off heating herbs like ginger in excess). Partner apothecaries in the DAO receive order tickets.</p>
+        <div class="tech-note">TECH: Bittensor subnet query for formula generation. Miners compete on a scoring rubric of Ayurvedic accuracy (validated by council of Ayurvedic practitioners who are DAO members). Smart contract escrows payment until formula is rated by user. TAO split: 70% apothecary, 15% DAO, 10% miner, 5% burn.</div>
+      </div>
+
+      <!-- 5 -->
+      <div class="idea-card">
+        <div class="idea-number">05</div>
+        <div class="idea-category cat-medicine">Medicine Layer</div>
+        <h3>Seasonal Recalibration Protocols</h3>
+        <p>Four seasonal protocol releases aligned to solstices/equinoxes. Each is a 30-day kit: morning routine, dietary guidelines, herbal protocol, movement practice, meditation, journaling prompts — all customized per dosha. Vata autumn protocol: heavy oil application, warm soupy foods, grounding earth practices, less travel, more stillness. The AI generates these from a combination of classical Ayurvedic texts (already in the training corpus) and your current trait snapshot. NFT holders get each protocol as a claimable asset — a bounded-edition PDF inscribed on Arweave (permanent, decentralized storage) with the link in the NFT.</p>
+        <div class="tech-note">TECH: Arweave for PDF permanence ($0.01–0.05/MB, permanent). NFT trait "Season Protocols Claimed" increments on-chain on each claim. Protocol release triggered by smart contract reading current UTC timestamp vs solstice dates. Non-holders pay 5 TAO to access.</div>
+      </div>
+
+      <!-- 6 -->
+      <div class="idea-card">
+        <div class="idea-number">06</div>
+        <div class="idea-category cat-medicine">Medicine Layer</div>
+        <h3>Sound Medicine Prescription</h3>
+        <p>Solfeggio frequencies mapped to chakra deficiencies: 396 Hz (Muladhara/root), 417 Hz (Sacral), 528 Hz (Solar plexus/DNA repair), 639 Hz (Heart), 741 Hz (Throat), 852 Hz (Ajna), 963 Hz (Crown). Your deficient chakra determines the lead frequency in your prescription playlist. Accompanying mantra (Sanskrit bija mantra) and suggested instrument (singing bowl, tanpura, hang drum). DAO musician members create content and earn TAO per verified listen-through.</p>
+        <div class="tech-note">TECH: Audio player gated by Soul Signature ownership (wallet-connect check). Listen events logged to smart contract for TAO distribution to musicians. Bittensor subnet could eventually generate personalized binaural tracks. Music NFTs as collectibles on Sound.xyz or Zora.</div>
+      </div>
+
+      <!-- 7 -->
+      <div class="idea-card">
+        <div class="idea-number">07</div>
+        <div class="idea-category cat-medicine">Medicine Layer</div>
+        <h3>Jyotish (Vedic Astrology) Integration</h3>
+        <p>At intake: optional birth date, time, place. Vedic chart calculated (sidereal zodiac, not tropical). Moon sign modifies Pitta expression (Scorpio Moon + high Pitta = intense, must cool). Ascendant modifies Vata (Gemini rising + high Vata = scattered, must ground). Dasha period (current planetary period from 9-planet Mahadasha system) determines whether this is a year for expansion or retreat. All of this feeds into the medicine profile. Jyotishis in the DAO offer 30-min readings for 10 TAO, bookable via the guides directory.</p>
+        <div class="tech-note">TECH: Vedic astrology calculation library (astro.js or python-jyotishyam via API). Birth data encrypted client-side, never stored in plaintext. Chart hash stored on-chain as NFT trait for practitioner verification without exposing raw birth data (zero-knowledge approach).</div>
+      </div>
+
+      <!-- 8 -->
+      <div class="idea-card">
+        <div class="idea-number">08</div>
+        <div class="idea-category cat-community">Community Layer</div>
+        <h3>Healing Circles — 7 Chakra Working Groups</h3>
+        <p>You're assigned to the circle of your most deficient chakra — where you need the most healing. Root circle (Muladhara) works on safety, finances, embodiment. Heart circle (Anahata) works on grief, intimacy, forgiveness. Each circle meets monthly via video + one in-person gathering per year at Evolve Earth. Circle elders are elected by circle members for 6-month terms. Completing 12 circle sessions earns a Circle Seal on your NFT — visible to all, verifiable, permanent.</p>
+        <div class="tech-note">TECH: Circle membership encoded as NFT trait. Monthly attendance verified via a signed check-in (wallet-sign on a unique session hash provided by the facilitator). 12 verified signatures = seal minted. Circle treasury is a sub-DAO Gnosis Safe with 3-of-5 multisig controlled by circle members.</div>
+      </div>
+
+      <!-- 9 -->
+      <div class="idea-card">
+        <div class="idea-number">09</div>
+        <div class="idea-category cat-community">Community Layer</div>
+        <h3>Proof-of-Sadhana — Daily Practice Oracle</h3>
+        <p>Daily check-in: 3-tap log of practices completed (meditation, pranayama, asana, journaling, cold immersion, fasting, service). Smart contract accumulates sadhana points weighted by practice type (meditation = 3 pts, journaling = 1 pt, fasting = 5 pts). Thresholds unlock: 100 pts → Seeker tier; 500 pts → first retreat ticket discount; 1000 pts → Elder path eligibility; 2500 pts → permanent Council Elder candidacy. This makes the healing path the economic path. The discipline is the currency.</p>
+        <div class="tech-note">TECH: Gas-free daily logging via EIP-712 signed messages (no tx fee for the user). Aggregated by an oracle that posts weekly batches on-chain. Sybil resistance via proof-of-personhood (Worldcoin or Gitcoin Passport) — one wallet per human. Anti-gaming: variance detection flags impossibly consistent logs.</div>
+      </div>
+
+      <!-- 10 -->
+      <div class="idea-card">
+        <div class="idea-number">10</div>
+        <div class="idea-category cat-community">Community Layer</div>
+        <h3>Practitioner Credentialing via Healer NFT</h3>
+        <p>Separate NFT collection: Healer Signatures. Practitioners apply by submitting credentials (lineage, training, years of practice, references) + staking 50 TAO as a commitment bond. DAO members review and vouch. Three vouches from existing Healer NFT holders approves the application. The Healer NFT displays: specialty (Ayurveda, Somatic, Breathwork, Plant Medicine, Jyotish, Sound), lineage, community trust score (average of ratings from clients), and total sessions served on-chain. Malpractice or community harm: DAO vote can slash the 50 TAO stake and revoke the NFT.</p>
+        <div class="tech-note">TECH: Soulbound Healer NFT (ERC-5192 — non-transferable). Revocable only by DAO governance contract. Trust score updated by oracle aggregating session ratings. Slashing mechanism: governance vote triggers stake confiscation and NFT burn in same transaction.</div>
+      </div>
+
+      <!-- 11 -->
+      <div class="idea-card">
+        <div class="idea-number">11</div>
+        <div class="idea-category cat-oracle">Oracle Layer</div>
+        <h3>Daily Oracle Pull — Personalized by Soul Signature</h3>
+        <p>Each morning (user's local time via timezone stored at intake), a personalized oracle card is generated. 78-card corpus: 22 Vedic archetype cards + 7 chakra cards × 7 themes + 15 elemental medicine cards. Your dosha profile weights which cards are more likely (Vata-dominant types draw more air/movement cards, Pitta types draw fire/transformation cards). The AI frames the card's message through YOUR current constitution and season. During Rahu/Ketu transits or eclipse windows: rare "Eclipse Cards" are minted as limited NFTs — only claimable during the 3-day window. Missed windows are gone.</p>
+        <div class="tech-note">TECH: Claude API call with soul profile context injected. Card image generated or selected from pre-built deck. Eclipse cards: smart contract reads astronomical data (Chainlink oracle for astronomical events). Limited-supply NFT mint opens for exactly 72 hours during eclipse windows.</div>
+      </div>
+
+      <!-- 12 -->
+      <div class="idea-card">
+        <div class="idea-number">12</div>
+        <div class="idea-category cat-oracle">Oracle Layer</div>
+        <h3>Bittensor Healing Subnet — Community AI</h3>
+        <p>Your own Bittensor subnet where miners compete to serve the best personalized healing outputs: herbal formulas, retreat recommendations, dosha assessments, practitioner matching, daily protocols. Validators score miners on: Ayurvedic accuracy (verified against classical texts in the evaluation set), personalization depth (does it actually use the profile?), and community rating (users rate outputs). Best miners earn TAO. Over time, the community owns an AI that is better than any corporate wellness platform — because it was trained and validated by people who actually practice Ayurveda.</p>
+        <div class="tech-note">TECH: Bittensor SN registration (~1 TAO fee). Validator logic written in Python using the Bittensor SDK. Evaluation dataset built from classical Ayurvedic texts (Charaka Samhita, Ashtanga Hridayam) + community-validated case studies. Robin τ expansion in May 2026 opens subnet slots — timing is immediate.</div>
+      </div>
+
+      <!-- 13 -->
+      <div class="idea-card">
+        <div class="idea-number">13</div>
+        <div class="idea-category cat-oracle">Oracle Layer</div>
+        <h3>Shadow Work AI Companion</h3>
+        <p>Dosha archetypes have predictable shadow patterns: Vata shadow = anxiety, dissociation, inability to commit; Pitta shadow = rage, perfectionism, domination; Kapha shadow = depression, hoarding, resentment. The AI knows your profile and gently surfaces archetype-specific prompts over time — not as diagnosis, but as invitation. All conversations are end-to-end encrypted and stored in the user's own Ceramic/ComposeDB decentralized storage node. The AI never has access to the data after the session ends. Users can choose to share anonymized patterns with the DAO research circle.</p>
+        <div class="tech-note">TECH: Ceramic Network for decentralized user data storage. Lit Protocol for access control (only wallet owner can decrypt). AI runs on-device (Ollama/local LLM) or via Claude API with no persistent memory. Research consent mechanism: users sign an EIP-712 message to share anonymized data, which is then ZK-proofed before aggregation.</div>
+      </div>
+
+      <!-- 14 -->
+      <div class="idea-card">
+        <div class="idea-number">14</div>
+        <div class="idea-category cat-social">SoulShare Layer</div>
+        <h3>Healing-Optimized Content Feed</h3>
+        <p>Every SoulShare post is tagged at creation: chakra (which energy center does this content serve?), dosha (which constitution is this for?), modality (movement, nutrition, breathwork, sound, ritual, wisdom, humor). The feed algorithm is not engagement-maximizing — it is healing-optimizing. Your feed surfaces content matched to your deficient chakra and your current seasonal protocol. A Vata person in autumn sees grounding practices, not stimulating content. The algorithm is transparent and user-auditable: "You're seeing this because your Root is deficient." No black box.</p>
+        <div class="tech-note">TECH: Tagging schema stored in SoulShare DB. Feed algorithm is open-source, auditable, and configurable by the user. NFT trait data pulled via API call on feed render. No ad targeting, no engagement farming. User can manually override: "show me Heart content today."</div>
+      </div>
+
+      <!-- 15 -->
+      <div class="idea-card">
+        <div class="idea-number">15</div>
+        <div class="idea-category cat-social">SoulShare Layer</div>
+        <h3>Gift Economy Content Layer</h3>
+        <p>Creators designate each post as Gift (free, DAO-funded) or Exchange (TAO-gated). The DAO treasury allocates a monthly "Gift Pool" — creators who produce Gift content draw from this pool proportional to verified views by community members. Exchange content earns TAO directly from viewers. The ratio of Gift to Exchange content visible in the feed is a DAO governance parameter, voted on quarterly. This structurally operationalizes the gift economy — not just rhetoric. High-gift creators build reputation and sadhana points. The gift is the path to influence.</p>
+        <div class="tech-note">TECH: Content type flag in SoulShare DB. View verification: wallet-signed session event (not just a page hit). TAO micropayment via ERC-20 token on Base, gas-batched for efficiency. Monthly Gift Pool calculation run by smart contract, distribution triggered by multisig. Governance vote via Snapshot, result relayed to contract.</div>
+      </div>
+
+      <!-- 16 -->
+      <div class="idea-card">
+        <div class="idea-number">16</div>
+        <div class="idea-category cat-social">SoulShare Layer</div>
+        <h3>Soul Signature as Social Identity</h3>
+        <p>Your NFT glyph is your avatar everywhere in the ecosystem: SoulShare, guides directory, DAO voting interface, retreat booking. The glyph communicates your archetype instantly to practitioners and community members — like a visual language. High-sadhana members have brighter, more complex glyphs (more seals, more layers). Elders have a distinctive gold border. New members have simpler base glyphs. At a glance, you can see who has been walking this path for years vs who just arrived. No follower counts. No blue checks. The glyph is the signal.</p>
+        <div class="tech-note">TECH: Glyph complexity scales with on-chain traits: each seal adds a geometric layer to the SVG. Gold border injected into SVG when tier = "Elder." Avatar served via API: GET /soul/{tokenId}/avatar returns current SVG (regenerated from on-chain state). Cached at CDN edge but source of truth is always the contract.</div>
+      </div>
+
+      <!-- 17 -->
+      <div class="idea-card">
+        <div class="idea-number">17</div>
+        <div class="idea-category cat-physical">Physical Layer</div>
+        <h3>Retreat Experience Passport</h3>
+        <p>Every retreat at Evolve Earth (and approved partner centers) has a unique QR code generated per event. Attendance is verified by scanning at the event, which triggers a signed oracle transaction inscribing a Memory Seal on your NFT: event name, date, location, facilitators (their Healer NFT IDs), theme. Over time your NFT is a living spiritual CV — visible, verifiable, permanent. Partner retreat centers (globally) can apply for DAO approval to issue seals. This creates an incentive to attend: your glyph literally becomes richer with each retreat. The practice is the art.</p>
+        <div class="tech-note">TECH: QR code = signed URL with event hash + timestamp window (valid 48 hours). Scan triggers wallet-connect flow on mobile. Oracle verifies event hash against registry, calls inscribeMemorySeal(). Memory seals stored as array in NFT contract. Partner retreat centers must hold a Healer NFT to issue seals.</div>
+      </div>
+
+      <!-- 18 -->
+      <div class="idea-card">
+        <div class="idea-number">18</div>
+        <div class="idea-category cat-physical">Physical Layer</div>
+        <h3>Land Stewardship NFTs</h3>
+        <p>Fractional stewardship of the Evolve Earth physical property via NFT. 108 stewardship tokens (108 = sacred number in Vedic tradition). Each token: right to 7 days/year on the land, voting rights on land use decisions, priority retreat booking, name in the land registry. Revenue from non-steward visitors feeds the land maintenance DAO fund. Stewards vote on: which gardens to plant, which structures to build, which events to host. The land is collectively tended and collectively loved. Each Land NFT displays a unique quadrant of the property map as its image — also on-chain SVG.</p>
+        <div class="tech-note">TECH: 108-supply ERC-721. Property map divided into grid; each token displays its map quadrant + parcel number. Land use proposals: Snapshot vote with Land NFT as voting token (1 token = 1 vote). Reservation system: token-gated calendar booking via smart contract. Maintenance fund: Gnosis Safe fed by 15% of visitor fees.</div>
+      </div>
+
+      <!-- 19 -->
+      <div class="idea-card">
+        <div class="idea-number">19</div>
+        <div class="idea-category cat-economics">Economics Layer</div>
+        <h3>Healing Revenue Splits via Smart Contract</h3>
+        <p>Every marketplace transaction auto-splits without a human middleman: 70% to practitioner, 15% to DAO treasury, 10% to Bittensor subnet miners who powered the recommendation, 5% to token burn (deflationary). Practitioners see these splits before joining and understand they're building with the community, not being extracted by a platform. The split percentages are DAO governance parameters — the community can vote to adjust them. High-performing miners earn more through subnet competition. Burn creates scarcity as usage grows. This is the closed-loop economy.</p>
+        <div class="tech-note">TECH: PaymentSplitter contract (OpenZeppelin) extended with dynamic split logic. Split percentages stored as contract state variables, updatable only by governance contract. TAO and ETH/USDC both supported. Practitioner onboarding includes setting their payment address, which is verified against their Healer NFT ownership. All splits public and auditable on-chain.</div>
+      </div>
+
+      <!-- 20 -->
+      <div class="idea-card">
+        <div class="idea-number">20</div>
+        <div class="idea-category cat-economics">Economics Layer</div>
+        <h3>Initiation Economy — Tiered Access as Sacred Path</h3>
+        <p>Four tiers, earned not purchased. Free: take the assessment, receive your Soul Glyph, join one Healing Circle. Seeker (100 sadhana points OR 5 TAO stake): marketplace access, seasonal protocols, oracle pulls, sound medicine. Practitioner (Healer NFT + 50 TAO stake): list services, earn TAO, vote in DAO, access practitioners-only curriculum. Elder (2500 sadhana points + 3 council vouches): sit on circle councils, shape the curriculum, receive a monthly treasury stipend in TAO, permanent governance weight boost. The tiers ARE the initiation structure. You can't buy your way to Elder. You walk there.</p>
+        <div class="tech-note">TECH: Access control via smart contract modifier: onlyTier(tier) checks NFT trait "Tier" + sadhana point balance. Tier upgrades triggered automatically when thresholds are met (event-driven). Elder candidacy: requires 3 on-chain vouches from existing Elders (EIP-712 signed + registered in vouching contract). Stipend: monthly recurring payment via Sablier streaming contract.</div>
+      </div>
+
+    </div><!-- /ideas-grid -->
+  </div>
+</section>
+
+<!-- SECTION 4: TAPESTRY FLOW -->
+<section>
+  <div class="container">
+    <div class="section-label">Part IV — Integration</div>
+    <h2>The Woven Tapestry: Complete Journey</h2>
+
+    <div class="tapestry">
+      <div class="flow-node">
+        <div class="flow-icon"></div>
+        <div>
+          <div class="flow-text">ARRIVAL — profile.evolveearth.com</div>
+          <div class="flow-sub">Dosha assessment + Chakra mapping + optional Jyotish birth data [Ideas 1, 7]</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <div class="flow-icon"></div>
+        <div>
+          <div class="flow-text">SOUL GLYPH MINTED — on-chain SVG, wallet-gated</div>
+          <div class="flow-sub">Base64 image in contract. Tribe assigned. Circle matched. [Ideas 1, 2, 3]</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <div class="flow-icon"></div>
+        <div>
+          <div class="flow-text">FIRST MEDICINE — personalized from day one</div>
+          <div class="flow-sub">AI herbalist formula + sound prescription + seasonal protocol [Ideas 4, 5, 6]</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <div class="flow-icon"></div>
+        <div>
+          <div class="flow-text">DAILY PRACTICE — the economic loop begins</div>
+          <div class="flow-sub">Oracle pull each morning. Sadhana logged gas-free. Points accumulate. [Ideas 9, 11]</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <div class="flow-icon"></div>
+        <div>
+          <div class="flow-text">CIRCLE LIFE — monthly healing with your chakra pod</div>
+          <div class="flow-sub">Attendance verified on-chain. Circle Seal earned at 12 sessions. [Idea 8]</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <div class="flow-icon"></div>
+        <div>
+          <div class="flow-text">SOULSHARE — content creation feeds back to community</div>
+          <div class="flow-sub">Posts tagged by chakra/dosha. Gift economy earns TAO. Glyph is avatar. [Ideas 14, 15, 16]</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <div class="flow-icon"></div>
+        <div>
+          <div class="flow-text">RETREAT — embodied practice inscribed on-chain</div>
+          <div class="flow-sub">QR scan at event → Memory Seal on NFT. Glyph visually richens. [Ideas 17, 18]</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <div class="flow-icon"></div>
+        <div>
+          <div class="flow-text">SHADOW WORK — the deep path begins</div>
+          <div class="flow-sub">AI companion, encrypted, dosha-aware. No corporate data extraction. [Idea 13]</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <div class="flow-icon">️</div>
+        <div>
+          <div class="flow-text">PRACTITIONER MATCHING — the marketplace opens</div>
+          <div class="flow-sub">Healer NFT directory. Jyotish readings. Auto-split payments. [Ideas 7, 10, 19]</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <div class="flow-icon">️</div>
+        <div>
+          <div class="flow-text">ELDER PATH — 2,500 sadhana points + council vouches</div>
+          <div class="flow-sub">Shape curriculum. Govern AI subnet. Receive TAO stipend. Walk others in. [Ideas 12, 20]</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <div class="flow-icon">∞</div>
+        <div>
+          <div class="flow-text">THE LOOP SUSTAINS ITSELF</div>
+          <div class="flow-sub">Elders bring Seekers → Seekers heal → they become Practitioners → Practitioners serve Elders-in-training → Bittensor AI improves → marketplace grows → treasury grows → Evolve Earth land expands → new cycles begin</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVENUE SPLIT VISUAL -->
+    <h3>Every Transaction Splits Automatically</h3>
+
+    <div>
+      <div class="economy-row">
+        <div class="e-label">Practitioner</div>
+        <div class="e-bar-wrap">
+          <div class="e-bar">HEALER</div>
+        </div>
+        <div class="e-pct">70%</div>
+      </div>
+      <div class="economy-row">
+        <div class="e-label">DAO Treasury</div>
+        <div class="e-bar-wrap">
+          <div class="e-bar">DAO</div>
+        </div>
+        <div class="e-pct">15%</div>
+      </div>
+      <div class="economy-row">
+        <div class="e-label">Bittensor Miners</div>
+        <div class="e-bar-wrap">
+          <div class="e-bar">AI</div>
+        </div>
+        <div class="e-pct">10%</div>
+      </div>
+      <div class="economy-row">
+        <div class="e-label">Token Burn</div>
+        <div class="e-bar-wrap">
+          <div class="e-bar"></div>
+        </div>
+        <div class="e-pct">5%</div>
+      </div>
+      <div>
+        ALL SPLITS EXECUTED BY SMART CONTRACT — NO HUMAN MIDDLEMAN — ALL AMOUNTS AUDITABLE ON-CHAIN
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: RECOMMENDED STACK -->
+<section>
+  <div class="container">
+    <div class="section-label">Part V — Technical Stack</div>
+    <h2>Complete Technical Stack Recommendation</h2>
+
+    <div class="arch-grid">
+      <div class="arch-card agni">
+        <h3>Smart Contracts</h3>
+        <p>Solidity on Base (L2). OpenZeppelin for ERC-721, ERC-5192 (soulbound), PaymentSplitter, Governor. Hardhat for testing. Foundry for fuzzing. Deploy via Alchemy.</p>
+        <div class="tech-note">Audit by Code4rena community before mainnet. Start on Base Sepolia testnet.</div>
+      </div>
+
+      <div class="arch-card vayu">
+        <h3>Frontend</h3>
+        <p>Next.js (Kim's existing stack). Wagmi + Viem for wallet connection. RainbowKit for wallet UI. TailwindCSS. Vercel deployment.</p>
+        <div class="tech-note">Kim already knows this stack — zero new tech for frontend. Wallet-gating via NFT ownership check on page load.</div>
+      </div>
+
+      <div class="arch-card prithvi">
+        <h3>AI Layer</h3>
+        <p>Bittensor subnet for healing recommendations. Claude API for oracle pulls and shadow work companion. Ollama local for privacy-sensitive shadow work (on-device option).</p>
+        <div class="tech-note">Phase 1: Claude API. Phase 2: Bittensor subnet replaces for community-owned AI. Cost decreases as subnet grows.</div>
+      </div>
+
+      <div class="arch-card akasha">
+        <h3>Data & Identity</h3>
+        <p>Ceramic Network for decentralized user data. Lit Protocol for access control. Arweave for permanent document storage. MariaDB (existing) for application state.</p>
+        <div class="tech-note">Soul Signature = source of truth. MariaDB = fast queries. Ceramic = user-owned private data. Arweave = permanent public records.</div>
+      </div>
+
+      <div class="arch-card jala">
+        <h3>Payments & Treasury</h3>
+        <p>TAO via Bittensor bridge to Base. USDC for fiat-adjacent stability. Gnosis Safe for all multisig treasuries (1 main + 5 tribe sub-DAOs). Sablier for streaming payments to Elders.</p>
+        <div class="tech-note">Accept credit card → convert to TAO at checkout via MoonPay integration. Non-crypto users can participate without knowing they're using crypto.</div>
+      </div>
+
+      <div class="arch-card">
+        <h3>DAO Governance</h3>
+        <p>Snapshot for off-chain voting (gasless). Tally for on-chain Governor execution. NFT-weighted voting: Seeker = 1 vote, Practitioner = 3, Elder = 10. Tribe votes handled by tribe Snapshot spaces.</p>
+        <div class="tech-note">Start with Snapshot (free, zero gas). Migrate to on-chain Governor when community is large enough to justify gas costs. Fractal: tribe votes first, DAO votes on unresolved issues only.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+</div><!-- /z-index wrapper -->
+<script src="http://127.0.0.1:8655/ee-compact-deck.js" defer></script>
+<script src="/refineme-widget.js" defer></script>
+</body>
+</html>
