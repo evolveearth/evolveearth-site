@@ -1,11 +1,14 @@
-# Serves the new listening home page at evolveearth.com/ (exact path) and its two scripts at /ee-home/*.
+# Serves the new listening home page at evolveearth.com/ (exact path), its two scripts at /ee-home/*,
+# and the static blog with its feeds at /blog/* (built from blog-source/ by the shared global-blog engine).
 # Every other path stays on the chakra-sites Worker, because an exact route wins over evolveearth.com/*.
 name = "ee-home"
 compatibility_date = "2026-12-01"
 workers_dev = false
 routes = [
   { pattern = "evolveearth.com/", zone_name = "evolveearth.com" },
-  { pattern = "evolveearth.com/ee-home/*", zone_name = "evolveearth.com" }
+  { pattern = "evolveearth.com/ee-home/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/blog", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/blog/*", zone_name = "evolveearth.com" }
 ]
 
 [assets]

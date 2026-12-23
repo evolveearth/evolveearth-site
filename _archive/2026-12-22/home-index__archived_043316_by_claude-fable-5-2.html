@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" data-chakra="heart" data-strength="bright">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolve Earth Productions · listen, then respond</title>
+<meta name="claude:search" content="The home page of a ceremony and retreat production company. It asks the visitor one gentle question with a guess they can correct, while a night sky of stars lines up and turns to dawn. Then it opens a zoomable star map of constellations: coming moon gatherings, past productions, free practices, courses, products and ways to join the crew.">
+<meta name="description" content="Evolve Earth Productions: ceremonies, retreats and gatherings since 2014, in Iowa and Hawaii. Tell us how you are, and we'll show you your way in.">
+<link rel="canonical" href="https://evolveearth.com/">
+<link rel="stylesheet" href="https://css.evolveearth.com/chakras.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* evolveearth.com home, Dec 19 2026. Iterates the live listening home and the Soul Signature preview.
+   DESIGN LAW: chakras.css v5.2 tokens only (heart, bright), copied below because the preview host blocks outside stylesheets.
+   NAVIGATION LAW: zoom in and out (Z), never scroll in X or Y. One header, one footer. Mobile first.
+   Closing Claims and PrepRestore are never linked from here. */
+[data-chakra="heart"]{--bg:#F8FCF9;--surface:#FFFFFF;--soft:#D1FAE5;--ink:#0B2A1E;--ink-soft:#4F6F5E;--line:#DDEBE3;--link:#BE185D;--action:#059669;--on-action:#FFFFFF;--shadow:rgba(6,95,70,.2);--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'Hanken Grotesk',system-ui,sans-serif;--font-ui:'Hanken Grotesk',system-ui,sans-serif;--display-weight:500;--display-tracking:-.005em;--radius-button:999px;--radius-card:20px}
+/* each center's own --action token, from chakras.css v5.2 bright */
+:root{--c-root:#D7263D;--c-sacral:#EA580C;--c-solar:#FACC15;--c-heart:#059669;--c-throat:#0284C7;--c-thirdeye:#4F46E5;--c-crown:#9333EA;--accent:var(--c-heart)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100dvh;display:grid;grid-template-rows:46px minmax(0,1fr) 40px;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font-body);-webkit-font-smoothing:antialiased;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--link)}
+/* the night sky that turns to dawn as the visitor is heard */
+#night{position:fixed;inset:0;background:var(--ink);transition:opacity 1.8s ease;z-index:0}
+body.dawn #night{opacity:0;pointer-events:none}
+#sky{position:fixed;inset:0;z-index:1;pointer-events:none}
+.hd,.ft,.stage{position:relative;z-index:2}
+body.night .hd,body.night .ft{background:transparent;border-color:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg)}
+body.night .stage{color:var(--bg)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 clamp(12px,3.4vw,40px);border-bottom:1px solid var(--line);background:var(--bg);transition:background 1.8s,color 1.8s}
+.brand{font:var(--display-weight) 20px/1 var(--font-display);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none;white-space:nowrap}
+.brand small{font:600 9.5px var(--font-ui);letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-left:6px}
+.hd-r{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid currentColor;background:transparent;border-radius:var(--radius-button);padding:6px 12px;font:600 12px var(--font-ui);opacity:.85}
+.btn{border:0;border-radius:var(--radius-button);background:var(--action);color:var(--on-action);padding:10px 18px;font:600 13.5px var(--font-ui);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:42px}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 clamp(12px,3.4vw,40px);border-top:1px solid var(--line);background:var(--bg);font-size:12px;transition:background 1.8s,color 1.8s}
+.ft nav{display:flex;gap:14px;align-items:center}
+.ft button{background:none;border:0;padding:6px 0;font:600 12px var(--font-ui);text-decoration:underline;text-underline-offset:3px}
+.ft .legal{opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the Z stage: one layer shows at a time, others sit behind (smaller) or in front (larger) */
+.stage{overflow:hidden;perspective:1200px}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(10px,2.4vh,28px) clamp(14px,4vw,48px);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .55s ease,filter .7s;will-change:transform,opacity}
+.layer.behind{transform:scale(.55);opacity:0;pointer-events:none;filter:blur(2px)}
+.layer.front{transform:scale(2.6);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.layer,#night{transition:opacity .2s}}
+.kick{font:600 11px var(--font-ui);letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);line-height:1.08}
+h1{font-size:clamp(30px,5.6vw,58px);text-align:center;max-width:18ch}
+h2{font-size:clamp(24px,3.6vw,38px)}
+.lead{max-width:46ch;text-align:center;opacity:.85;font-size:clamp(14px,1.6vw,16px)}
+/* listen */
+.listen{gap:clamp(10px,2vh,18px);text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{border:1px solid currentColor;background:transparent;border-radius:var(--radius-button);padding:9px 14px;font:500 13.5px var(--font-ui);opacity:.9;transition:background .2s,opacity .2s}
+.chip:hover,.chip:focus-visible{opacity:1;background:color-mix(in srgb,var(--accent) 22%,transparent);outline:none}
+.say{display:flex;gap:6px;width:min(420px,100%)}
+.say input{flex:1;min-width:0;border-radius:var(--radius-button);border:1px solid currentColor;background:transparent;color:inherit;padding:9px 14px;font:inherit}
+.say input::placeholder{color:inherit;opacity:.6}
+.listen.alt h1{font-size:clamp(22px,4.2vw,34px)}.listen.alt .row:first-of-type{display:none}.listen.alt .chip{font-size:12.5px;padding:7px 12px}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.25}.dots i.on{opacity:1;background:var(--accent)}
+/* your sky */
+.skyl{gap:clamp(8px,1.6vh,14px)}
+.you{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.you b{font:var(--display-weight) clamp(20px,2.6vw,28px)/1.1 var(--font-display)}
+.you small{opacity:.75;max-width:44ch}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(860px,100%)}
+@media (max-width:640px){.cons{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+.con{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:10px 12px 10px 34px;box-shadow:0 1px 0 var(--shadow);display:flex;flex-direction:column;gap:1px;min-height:56px}
+.con::before{content:"";position:absolute;left:13px;top:15px;width:var(--sz,9px);height:var(--sz,9px);border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.con b{font:600 14px/1.2 var(--font-ui)}
+.con small{font-size:11.5px;color:var(--ink-soft);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.con:hover,.con:focus-visible{border-color:var(--accent);outline:none}
+/* constellation */
+.cl{gap:clamp(8px,1.6vh,14px)}
+.cl header{text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.cl header p{max-width:52ch;color:var(--ink-soft);font-size:13.5px}
+.stars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:min(820px,100%)}
+@media (min-width:900px){.stars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.st{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 11px;display:flex;flex-direction:column;gap:1px;min-height:48px}
+.st:hover,.st:focus-visible{border-color:var(--accent);outline:none}
+.st b{font:600 13.5px/1.2 var(--font-ui)}
+.st small{font-size:11.5px;color:var(--ink-soft);line-height:1.25}
+.tag{display:inline-block;font:700 9.5px var(--font-ui);letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--ink);margin-right:4px}
+.tag.past{background:var(--line)}.tag.paid{background:color-mix(in srgb,var(--link) 16%,var(--surface))}
+.why{color:var(--action);font-weight:600}
+/* one star, close up */
+.card{width:min(560px,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:clamp(16px,3vh,26px);display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 40px var(--shadow)}
+.card .meta{font-size:12.5px;color:var(--ink-soft)}
+.card p{font-size:14.5px}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+/* zoom out control and trail */
+.zout{position:absolute;left:clamp(10px,3vw,24px);bottom:10px;z-index:3;display:flex;align-items:center;gap:8px;font:600 12px var(--font-ui)}
+.zout button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;line-height:1}
+.zout .trail{opacity:.8;max-width:56vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.night .zout{display:none}
+/* sheets: write to us, blog */
+.veil{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--ink) 45%,transparent);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media (min-width:700px){.veil{align-items:center}}
+.sheet{width:min(520px,100%);max-height:calc(100dvh - 24px);background:var(--surface);color:var(--ink);border-radius:var(--radius-card);padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px var(--shadow)}
+.sheet h3{font-size:24px}
+.sheet label{display:flex;flex-direction:column;gap:3px;font:600 12px var(--font-ui)}
+.sheet input,.sheet textarea{font:15px var(--font-body);border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--bg);color:var(--ink)}
+.sheet textarea{min-height:84px;resize:none}
+.sheet .x{align-self:flex-end;background:none;border:0;font:600 12px var(--font-ui);text-decoration:underline}
+.sheet ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.note{font-size:12.5px;color:var(--ink-soft)}
+.ok{color:var(--action);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="night">
+<div id="night"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="hd">
+  <a class="brand" href="#" id="home">Evolve Earth <small>Productions</small></a>
+  <div class="hd-r">
+    <button type="button" class="pill" id="h-sky" hidden>Your sky</button>
+    <button type="button" class="pill" id="h-write">Write to us</button>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-live="polite"></main>
+
+<footer class="ft" id="foot">
+  <span class="legal" data-op="Footer" data-op-id="legal">Evolve Earth LLC · Fairfield, Iowa and Hawaii · since 2014</span>
+  <nav>
+    <button type="button" id="f-blog">Blog</button>
+    <button type="button" id="f-write">Write to us</button>
+    <a href="../privacy.html" style="font:600 12px var(--font-ui);color:inherit">Privacy</a>
+  </nav>
+</footer>
+
+<script src="soul-profile.js"></script>
+<script>
+/* ---------------- words (every visible sentence lives here so the Review layer can approve or improve it) ---------------- */
+const COPY = {
+  listenKick: "We're listening",
+  listenLead: "Before we show you anything, tell us one thing. We'll guess first. Correct us as much as you like.",
+  yes: "Yes, that's it",
+  notQuite: "Not quite",
+  saySomething: "Or say it in your own words",
+  sayBtn: "Tell us",
+  stateAsk: "And right now, your energy feels",
+  aligned: "Your stars are lined up.",
+  skyKick: "Your sky",
+  skyLead: "Zoom into any constellation. The brightest ones are closest to what you told us.",
+  playGame: "Play your full Soul Signature",
+  restart: "Start over",
+  holdNote: "Holding a spot is free. Prepaying opens when booking opens, and you'll hear first.",
+  writeTitle: "Write to us",
+  writeLead: "A real person reads every message.",
+  holdTitle: "Hold my spot",
+  sent: "Thank you. Your message is on its way.",
+  noSend: "Pick how you'd like to send it:",
+  blogTitle: "The Evolve Earth blog",
+  blogEmpty: "Our blog is moving into its new home. The first stories from our gatherings arrive soon."
+};
+
+/* the seven centers, in plain words */
+const CENTERS = {
+  root:{name:"Rooted Earth",guess:"You want to feel steady, safe and at home in your body again."},
+  sacral:{name:"Living Waters",guess:"You want more joy, play and flow in your life."},
+  solar:{name:"Inner Sun",guess:"You want your fire back, and a clear sense of purpose."},
+  heart:{name:"Open Heart",guess:"You want to love and be loved more deeply."},
+  throat:{name:"Clear Voice",guess:"You want to speak your truth and be truly heard."},
+  thirdeye:{name:"Open Sight",guess:"You want to see clearly where your life is going."},
+  crown:{name:"Crown of Unity",guess:"You want to feel connected to something bigger than you."}
+};
+const ORDER = ["root","sacral","solar","heart","throat","thirdeye","crown"];
+const STATES = {
+  wind:{name:"Wind",guess:"a bit scattered, restless or anxious"},
+  fire:{name:"Fire",guess:"fired up, maybe a little overheated"},
+  earth:{name:"Earth",guess:"heavy, slow or stuck"},
+  water:{name:"Water",guess:"tender, emotional and open"}
+};
+const WORDS_TO_CENTER = {root:/safe|home|money|ground|body|stable|steady|work|job|rent|tired/i, sacral:/joy|play|fun|sex|creat|flow|pleasure|danc/i, solar:/purpose|fire|power|confiden|motivat|career|business|energy/i, heart:/love|lonel|partner|relation|heart|family|grief|kind/i, throat:/speak|voice|truth|heard|express|sing|write|communicat/i, thirdeye:/clar|see|vision|future|direction|lost|decide|intuit/i, crown:/god|spirit|source|meaning|connect|unity|peace|pray|meditat|bigger/i};
+const WORDS_TO_STATE = {wind:/anx|scatter|restless|worr|nervous|busy|racing/i, fire:/angry|anger|hot|frustrat|intense|stress|burn/i, earth:/heavy|stuck|slow|tired|numb|sad|depress|lazy/i, water:/tender|emotion|cry|open|soft|sensitiv|feel/i};
+
+/* ---------------- the galaxy: constellations and their stars ----------------
+   tag: past | now | planned | free | paid.  Prices appear only where a real sale or flyer showed them.
+   Past items come from the old site's orders and flyers (Jan to Mar 2026) and Joseph's own words. */
+const HOLD = {type:"hold"}, WRITE = {type:"write"};
+const GALAXY = [
+ {id:"events", t:"Coming gatherings", s:"New and full moon ceremonies and retreats, summer 2027", p:"Each gathering follows one center, timed to the moon, at our Fairfield center in Maharishi Vedic City, Iowa. Hold a spot now for free.", stars:[
+  {id:"e1", s:"Full moon · Rooted Earth", t:"Sunset Chakra Spiral, returning", d:"Thu May 20 2027 · full moon · Fairfield, Iowa", x:"Our sound and somatic initiation comes home to Iowa. We start at the root and spiral up through all seven centers as the sun goes down.", tag:"planned", centers:["root"], els:["earth"], when:"evening", go:HOLD},
+  {id:"e2", s:"New moon · Living Waters", t:"New moon cacao ceremony", d:"Fri Jun 4 2027 · new moon · Fairfield, Iowa", x:"Plant one intention with ceremonial cacao, song and stillness, in the spirit of our Venusian Cacao Ceremony.", tag:"planned", centers:["sacral"], els:["water"], when:"evening", go:HOLD},
+  {id:"e3", s:"Full moon · Open Heart", t:"Rose Temple day", d:"Fri Jun 18 2027 · full moon · Fairfield, Iowa", x:"A day of rose cacao, sound healing and a shared rose dinner, grown from our Rose Temple Retreat.", tag:"planned", centers:["heart"], els:["water","earth"], when:null, go:HOLD},
+  {id:"e4", s:"Solstice · Inner Sun", t:"Elemental Alchemy, solstice edition", d:"Mon Jun 21 2027 · summer solstice · Fairfield, Iowa", x:"The longest day of the year, and the return of our 222 gathering. Earth, water, fire and wind, worked through the body.", tag:"planned", centers:["solar"], els:["fire"], when:null, go:HOLD},
+  {id:"e5", s:"New moon · Clear Voice", t:"Sound and voice initiation", d:"Sat Jul 3 2027 · new moon · Fairfield, Iowa", x:"Overtone singing, chant and simple sound practice, so your own voice can open.", tag:"planned", centers:["throat"], els:["wind"], when:"evening", go:HOLD},
+  {id:"e6", s:"Full moon · Open Sight", t:"Deep listening circle", d:"Sun Jul 18 2027 · full moon · Fairfield, Iowa", x:"A full moon circle with OSHNA. We practice listening beneath the words, then respond from the heart.", tag:"planned", centers:["thirdeye"], els:["wind","water"], when:"evening", go:HOLD},
+  {id:"e7", s:"New moon · Crown of Unity", t:"Initiation ceremony, first gate", d:"Mon Aug 2 2027 · new moon · Fairfield, Iowa", x:"The first gate of the OSHNA initiation path, held as a ceremony.", tag:"planned", centers:["crown"], els:["wind"], when:null, go:HOLD},
+  {id:"e8", s:"Full moon retreat · all seven", t:"Full Spectrum retreat", d:"Fri Aug 13 to Tue Aug 17 2027 · ends on the full moon · Fairfield, Iowa", x:"Five days through all seven centers: morning practice, food that balances your element, ceremony each night.", tag:"planned", centers:["root","sacral","solar","heart","throat","thirdeye","crown"], els:["earth","water","fire","wind"], when:null, go:HOLD},
+  {id:"e9", s:"Hawaii · next gathering", t:"Gather with us on Oahu again", d:"Dates follow Joseph's time on the islands", x:"We held our 2026 season at a mansion above China Walls in Hawaii Kai. Tell us you'd like to hear when we gather on Oahu again.", tag:"planned", centers:["heart"], els:["water"], when:null, go:HOLD}
+ ]},
+ {id:"done", t:"Productions we've held", s:"Our portfolio, 2014 to 2026", p:"Real gatherings, real people. Our 2026 season ran at a mansion above China Walls in Hawaii Kai, Oahu.", stars:[
+  {id:"p1", s:"Where it began · ecovillage", t:"Evolve Earth ecovillage", d:"Evolve Earth began June 1, 2014 · Maharishi Vedic City, Iowa", x:"Where Evolve Earth began: a small ecovillage where we practiced Vedic culture, permaculture, Ayurveda and yoga every day.", tag:"past", centers:["root"], els:["earth"], go:null},
+  {id:"p2", s:"Jan 2026 · Sunset Chakra Spiral", t:"Sunset Chakra Spiral: an initiation of sound and ecstatic somatics", d:"January 2026 · Hawaii Kai, Oahu · $25", x:"Cacao, sound and a somatic weaving through all seven centers at sunset. The night that opened our Oahu season.", tag:"past", centers:["root","sacral"], els:["earth","water"], go:null},
+  {id:"p3", s:"Feb 2026 · Valentines", t:"Valentines initiation dinner", d:"February 2026 · Hawaii Kai, Oahu", x:"An initiation dinner for the heart.", tag:"past", centers:["heart"], els:["water"], go:null},
+  {id:"p4", s:"Feb 20 2026 · cacao", t:"Venusian Cacao Ceremony", d:"Fri Feb 20 2026 · 6 pm · Hawaii Kai, Oahu · $25", x:"Rose medicine and ceremonial cacao, opening the heart.", tag:"past", centers:["heart","sacral"], els:["water"], go:null},
+  {id:"p5", s:"Feb 22 2026 · the 222 event", t:"Elemental Alchemy to Evolve Earth", d:"Sun Feb 22 2026 · from 2:22 pm · Hawaii Kai, Oahu · $22", x:"Our 2/22 garden day, co-produced with State of Mind Consciousness Therapy, with an inner circle for alchemy arts.", tag:"past", centers:["solar"], els:["fire","earth"], go:null},
+  {id:"p6", s:"Feb 27 to Mar 3 2026 · retreat", t:"Rose Temple Retreat", d:"Feb 27 to Mar 3 2026 · Hawaii Kai, Oahu · $500 for 5 nights, $250 camping", x:"Five nights of rose medicine, ceremony and rest, co-produced with State of Mind Consciousness Therapy.", tag:"past", centers:["heart"], els:["water"], go:null},
+  {id:"p7", s:"Mar 1 2026 · day pass", t:"The Essential Rose Day Pass", d:"Sun Mar 1 2026 · 11:11 am to 4:44 pm · Hawaii Kai, Oahu · $50 to $111", x:"One day inside the Rose Temple: sound healing, a rose cacao ceremony and a rose dinner.", tag:"past", centers:["heart"], els:["water"], go:null},
+  {id:"p8", s:"Mar 29 2026 · Smai Tawi", t:"Smai Tawi Yoga: the ancient Egyptian science of divine alignment", d:"Sun Mar 29 2026 · 2 to 5 pm · Hawaii Kai, Oahu · $50", x:"A guest teaching with Neter Aunkh Aakhu, presented by Evolve Earth.", tag:"past", centers:["crown","root"], els:["earth"], go:null},
+  {id:"p9", s:"2026 · Alchemists of Aloha", t:"The Alchemists of Aloha: tropical Ayurveda and somatic flow", d:"2026 · Hawaii Kai, Oahu · $108", x:"Island food, movement and somatic flow for the whole body.", tag:"past", centers:["solar","sacral"], els:["fire","water"], go:null},
+  {id:"p10", s:"2026 · center rentals", t:"Our center, hosted for other retreats", d:"2026 · Hawaii Kai, Oahu", x:"We opened the mansion center to other retreat leaders, so their circles had a home too.", tag:"past", centers:["root"], els:["earth"], go:null}
+ ]},
+ {id:"now", t:"Happening now", s:"What's alive this season", p:"What you can join today.", stars:[
+  {id:"n1", s:"Soul Signature game", t:"Your Soul Signature", d:"Free · on this site", x:"A short guided game that listens to you and shows your center, your element and your daily medicine.", tag:"free", centers:["crown","heart"], els:["wind","water","fire","earth"], go:{type:"game"}},
+  {id:"n2", s:"Fairfield center", t:"Our Fairfield center is being built", d:"Now · Maharishi Vedic City, Iowa", x:"We're building out our home center in Iowa for the 2027 season. Want to help build, or bring a retreat? Write to us.", tag:"now", centers:["root"], els:["earth"], go:WRITE},
+  {id:"n3", s:"Daily Sky and clock", t:"The Power Yoga Diet Clock", d:"Free · inside your Soul Signature", x:"Six windows of the day, each ruled by an element, with a practice and food idea for right now.", tag:"free", centers:["solar"], els:["fire","earth","wind"], go:{type:"game"}}
+ ]},
+ {id:"free", t:"Free knowledge", s:"Practices and plain teachings, free to use", p:"Free, always. Take what helps.", stars:[
+  {id:"f1", s:"Morning meditation", t:"Rise and Shine: a guided morning awakening", d:"Free · video · 3 min 55 s", x:"Joseph's guided meditation to wake into spirit before the day begins.", tag:"free", centers:["crown","heart"], els:["wind","earth"], when:"morning", go:{type:"link", href:"https://youtu.be/tyfFx1hTUD4", label:"Watch on YouTube"}},
+  {id:"f2", s:"The seven centers", t:"The seven centers, in plain words", d:"Free · 1 minute read", x:"Rooted Earth keeps you safe. Living Waters brings joy. Inner Sun gives you purpose. Open Heart lets love in and out. Clear Voice speaks your truth. Open Sight sees the way. Crown of Unity remembers you're part of the whole.", tag:"free", centers:["root","sacral","solar","heart","throat","thirdeye","crown"], els:[], go:null},
+  {id:"f3", s:"Your element", t:"Earth, water, fire and wind in you", d:"Free · 1 minute read", x:"When you're scattered, wind needs earth: warm food, slow walks, early nights. Overheated, fire needs water: cool breath, shade, rest. Heavy, earth needs fire: move first, eat light. Flooded, water needs earth and fire: a warm routine and a clear task.", tag:"free", centers:["solar"], els:["earth","water","fire","wind"], go:null},
+  {id:"f4", s:"Deep listening circles", t:"Deep listening with OSHNA", d:"Free · online and in person", x:"Learn to listen beneath the words, and respond from awareness.", tag:"free", centers:["thirdeye","heart"], els:["wind","water"], go:{type:"link", href:"https://oshna.com/", label:"Visit OSHNA"}}
+ ]},
+ {id:"courses", t:"E-courses", s:"Paths you walk at your own pace", p:"Opening in 2027. Join the list and you'll get the first seats.", stars:[
+  {id:"c1", s:"OSHNA initiation path", t:"The OSHNA initiation path", d:"Opening 2027 · levels from first gate to inner circle", x:"A step by step initiation through the centers, with daily practice and a guide.", tag:"planned", centers:["crown","thirdeye"], els:["wind"], go:{type:"link", href:"https://oshna.com/", label:"Visit OSHNA"}},
+  {id:"c2", s:"Calm mind track", t:"Power Yoga Diet: calm mind track", d:"Opening 2027", x:"Food, breath and movement to settle a racing mind.", tag:"planned", centers:["solar","heart"], els:["earth","water"], go:HOLD},
+  {id:"c3", s:"Body balance track", t:"Power Yoga Diet: body balance track", d:"Opening 2027", x:"Find your natural weight by eating and moving for your element.", tag:"planned", centers:["solar","root"], els:["fire"], go:HOLD}
+ ]},
+ {id:"products", t:"Products and picks", s:"What we make, and what we'd buy ourselves", p:"Our own plans, and honest picks from Best of Must Have.", stars:[
+  {id:"m1", s:"Meal plans", t:"Power Yoga Diet plans", d:"Paid · subscription", x:"Meal plans that balance your element, from our Power Yoga Diet kitchen.", tag:"paid", centers:["solar","root"], els:["fire","earth","water"], go:{type:"link", href:"https://poweryogadiet.com/", label:"See the plans"}},
+  {id:"m2", s:"Best of Must Have", t:"Best of Must Have picks", d:"Curated · some links earn us a small fee", x:"Tools and goods we'd really use, matched to your Soul Signature, with no filler.", tag:"paid", centers:["thirdeye"], els:["earth","wind"], go:{type:"link", href:"https://bestofmusthave.com/", label:"See the picks"}}
+ ]},
+ {id:"media", t:"Media and sound", s:"Films, music and photos from our gatherings", p:"Follow along between gatherings.", stars:[
+  {id:"v1", s:"Instagram", t:"Evolve Earth Productions on Instagram", d:"Free · @evolveearthproductions", x:"Photos and short films from our ceremonies and retreats.", tag:"free", centers:["throat"], els:["wind"], go:{type:"link", href:"https://www.instagram.com/evolveearthproductions/", label:"Open Instagram"}},
+  {id:"v2", s:"Morning meditation", t:"Rise and Shine meditation", d:"Free · 3 min 55 s", x:"Start your day with a guided awakening.", tag:"free", centers:["crown"], els:["wind"], when:"morning", go:{type:"link", href:"https://youtu.be/tyfFx1hTUD4", label:"Watch on YouTube"}}
+ ]},
+ {id:"cocreate", t:"Co-create with us", s:"Host, teach, film, build", p:"Every production needs a crew. Bring your gift.", stars:[
+  {id:"k1", s:"Host or teach", t:"Host or teach at our center", d:"Fairfield, Iowa · 2027 season", x:"Bring your retreat, class or ceremony to our Fairfield center.", tag:"now", centers:["throat","heart"], els:["fire"], go:WRITE},
+  {id:"k2", s:"Join the crew", t:"Join the production crew", d:"Film, camera, art, sound, kitchen and details", x:"Our gatherings run on a crew. Tell us your craft and when you're free.", tag:"now", centers:["solar","root"], els:["fire","earth"], go:WRITE},
+  {id:"k3", s:"Partners and affiliates", t:"Partners and affiliates", d:"Through SEO Web and Video", x:"Share our work and earn a referral reward through our partners area.", tag:"now", centers:["throat"], els:["wind"], go:{type:"link", href:"https://seowebandvideo.com/", label:"Visit SEO Web and Video"}}
+ ]},
+ {id:"earth", t:"Earth and trees", s:"Planting what we grow", p:"Our year-one goal: plant 100 trees across Iowa and Hawaii.", stars:[
+  {id:"t1", s:"100 trees", t:"Plant 100 trees with us", d:"Iowa and Hawaii · year one goal", x:"Every gathering helps us plant native trees. Planting days go up with our events. Write to us to plant one with your own hands.", tag:"now", centers:["root"], els:["earth"], go:WRITE}
+ ]}
+];
+
+/* ---------------- state ---------------- */
+const KEY = "ee_listen_v1";
+const S = {center:null, state:null, round:0, path:[], visited:[]};
+let profile = null;
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function stored(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({center:S.center, state:S.state, at:Date.now()})); }catch(e){} }
+function soulProfile(){ try{ return JSON.parse(localStorage.getItem("ee_soul_profile_v1")); }catch(e){ return null; } }
+function clock(){ return window.SoulProfile ? SoulProfile.clockNow() : {el:"earth", name:"now", hour:new Date().getHours()}; }
+function firstGuess(){
+  const sp = soulProfile(); if(sp && sp.knot && CENTERS[sp.knot]) return sp.knot;
+  const h = new Date().getHours();
+  return h < 6 ? "crown" : h < 10 ? "root" : h < 14 ? "solar" : h < 18 ? "throat" : h < 22 ? "heart" : "sacral";
+}
+function firstState(){ const c = clock(); return STATES[c.el] ? c.el : "earth"; }
+function setAccent(center){ document.documentElement.style.setProperty("--accent", center ? "var(--c-" + center + ")" : "var(--c-heart)"); Sky.tint(center); }
+
+/* ---------------- the star sky (canvas) ---------------- */
+const Sky = (() => {
+  const cv = document.getElementById("sky"), cx = cv.getContext && cv.getContext("2d");
+  const reduce = matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0, H=0, stars=[], align=0, target=0, hue="#059669", dawn=false;
+  const SHAPES = {root:[[0,.3],[-.25,.1],[.25,.1],[-.15,-.2],[.15,-.2],[0,-.05],[0,.05]], heart:[[0,.25],[-.25,0],[-.2,-.2],[0,-.08],[.2,-.2],[.25,0],[0,.05]]};
+  function shape(c){ const s = SHAPES[c]; if(s) return s; const r = .24, n = 7; return Array.from({length:n}, (_, i) => [Math.cos(i/n*6.283 + ORDER.indexOf(c))*r, Math.sin(i/n*6.283 + ORDER.indexOf(c))*r]); }
+  function size(){ if(!cx) return; W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; }
+  function seed(){ stars = Array.from({length:150}, (_, i) => ({x:Math.random(), y:Math.random(), r:Math.random()*1.4+.3, tw:Math.random()*6.28, key:i < 7})); }
+  let center = "heart";
+  function frame(t){
+    if(!cx) return;
+    align += (target - align) * .045;
+    cx.clearRect(0, 0, W, H);
+    const pts = shape(center), cxm = .5, cym = .4, sc = Math.min(W, H) / Math.max(W, H);
+    stars.forEach((s, i) => {
+      let x = s.x, y = s.y;
+      if(s.key){ const p = pts[i % pts.length]; const tx = cxm + p[0]*sc, ty = cym + p[1]*(W > H ? 1 : .6); x = s.x + (tx - s.x) * align; y = s.y + (ty - s.y) * align; s.px = x; s.py = y; }
+      const tw = reduce ? 1 : (.6 + .4*Math.sin(t/900 + s.tw));
+      cx.globalAlpha = (dawn ? .35 : .9) * tw * (s.key ? 1 : .8);
+      cx.fillStyle = s.key ? hue : (dawn ? hue : "#FFFFFF");
+      cx.beginPath(); cx.arc(x*W, y*H, (s.key ? 2.2 : s.r) * devicePixelRatio, 0, 6.283); cx.fill();
+    });
+    if(align > .2){ cx.globalAlpha = Math.min(1, align) * (dawn ? .25 : .55); cx.strokeStyle = hue; cx.lineWidth = devicePixelRatio;
+      cx.beginPath(); stars.slice(0,7).forEach((s, i) => { if(i) cx.lineTo(s.px*W, s.py*H); else cx.moveTo(s.px*W, s.py*H); }); cx.stroke(); }
+    cx.globalAlpha = 1;
+    if(!reduce || Math.abs(target - align) > .01) requestAnimationFrame(frame);
+  }
+  function start(){ size(); seed(); addEventListener("resize", size); requestAnimationFrame(frame); }
+  return {start, tint(c){ if(c){ center = c; hue = getComputedStyle(document.documentElement).getPropertyValue("--c-" + c).trim() || hue; } }, align(v){ target = v; if(reduce) requestAnimationFrame(frame); }, dawn(v){ dawn = v; }};
+})();
+
+/* ---------------- Z engine: layers stack; zoom in pushes, zoom out pops ---------------- */
+const stage = document.getElementById("stage");
+const stack = [];
+function show(html, name, cls){
+  const el = document.createElement("section"); el.className = "layer behind " + (cls || ""); el.innerHTML = html; el.dataset.name = name || "";
+  stage.appendChild(el);
+  const prev = stack[stack.length - 1];
+  stack.push(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.remove("behind"); if(prev) prev.classList.add("front"); }));
+  trail(); fit(el); return el;
+}
+function fit(el){ requestAnimationFrame(() => { el.style.zoom = ""; const h = el.scrollHeight, c = el.clientHeight; if(c && h > c + 2) el.style.zoom = Math.max(.6, c / h).toFixed(3); }); }
+addEventListener("resize", () => stack.forEach(fit));
+function zoomOut(){
+  if(stack.length < 2) return false;
+  const top = stack.pop(), prev = stack[stack.length - 1];
+  top.classList.add("behind"); prev.classList.remove("front");
+  setTimeout(() => top.remove(), 700); trail(); return true;
+}
+function zoomTo(depth){ while(stack.length > depth) zoomOut(); }
+function clearAll(){ stack.splice(0).forEach(el => el.remove()); }
+function trail(){
+  let z = document.getElementById("zout");
+  if(!z){ z = document.createElement("div"); z.id = "zout"; z.className = "zout"; z.innerHTML = '<button type="button" aria-label="Zoom out">−</button><span class="trail"></span>'; stage.appendChild(z); z.querySelector("button").addEventListener("click", zoomOut); }
+  z.hidden = stack.length < 2;
+  z.querySelector(".trail").textContent = stack.map(e => e.dataset.name).filter(Boolean).join("  ›  ");
+}
+/* wheel, pinch and keys move in Z only */
+addEventListener("keydown", e => { if(e.key === "Escape" || (e.key === "Backspace" && !/input|textarea/i.test(e.target.tagName))){ if(closeSheet()) return; zoomOut(); } });
+let wheelLock = 0;
+stage.addEventListener("wheel", e => { e.preventDefault(); const now = Date.now(); if(now - wheelLock < 650) return; wheelLock = now;
+  if(e.deltaY > 0) zoomOut(); else { const t = document.elementFromPoint(e.clientX, e.clientY); const z = t && t.closest("[data-zoom]"); if(z) z.click(); } }, {passive:false});
+let pinch = null;
+stage.addEventListener("touchstart", e => { if(e.touches.length === 2) pinch = dist(e.touches); }, {passive:true});
+stage.addEventListener("touchmove", e => { if(pinch && e.touches.length === 2){ const d = dist(e.touches); if(d < pinch * .7){ pinch = null; zoomOut(); } } }, {passive:true});
+stage.addEventListener("touchend", () => { pinch = null; }, {passive:true});
+function dist(t){ return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+
+/* ---------------- 1. listen ---------------- */
+function listen(){
+  document.body.className = "night"; Sky.dawn(false); Sky.align(0);
+  document.getElementById("h-sky").hidden = true;
+  clearAll();
+  S.center = firstGuess(); S.round = 0; setAccent(S.center);
+  askCenter();
+}
+function dots(n){ return '<div class="dots" aria-hidden="true">' + [0,1,2].map(i => '<i class="' + (i < n ? "on" : "") + '"></i>').join("") + "</div>"; }
+function askCenter(){
+  const c = CENTERS[S.center];
+  const el = show(`
+    <span class="kick">${esc(COPY.listenKick)}</span>
+    <h1>${esc(c.guess)}</h1>
+    <p class="lead">${esc(COPY.listenLead)}</p>
+    <div class="row"><button class="btn" data-a="yes">${esc(COPY.yes)}</button><button class="btn ghost" data-a="no">${esc(COPY.notQuite)}</button></div>
+    <div class="row" data-alt hidden></div>
+    ${dots(1)}`, "", "listen");
+  el.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if(!b) return;
+    if(b.dataset.a === "yes"){ Sky.align(.45); askState(); }
+    else if(b.dataset.a === "no") alternatives(el);
+    else if(b.dataset.c) correct(b.dataset.c);
+    else if(b.dataset.a === "say") said(el);
+  });
+}
+function alternatives(el){
+  const box = el.querySelector("[data-alt]"); box.hidden = false;
+  const others = ORDER.filter(k => k !== S.center);
+  el.classList.add("alt");
+  box.innerHTML = others.map(k => `<button class="chip" data-c="${k}">${esc(CENTERS[k].guess.replace(/^You want (to )?/, "").replace(/\.$/, ""))}</button>`).join("")
+    + `<form class="say" onsubmit="return false"><input aria-label="${esc(COPY.saySomething)}" placeholder="${esc(COPY.saySomething)}"><button class="btn ghost" data-a="say">${esc(COPY.sayBtn)}</button></form>`;
+  el.querySelector(".lead").hidden = true; fit(el);
+}
+function said(el){ const v = (el.querySelector("input") || {}).value || ""; const hit = ORDER.find(k => WORDS_TO_CENTER[k].test(v)); correct(hit || "heart", v); }
+function correct(k){ S.center = k; S.round++; setAccent(k); Sky.align(.15 + .1 * S.round); zoomOut(); askCenter(); }
+function askState(){
+  S.state = S.state || firstState();
+  const st = STATES[S.state];
+  const el = show(`
+    <span class="kick">${esc(CENTERS[S.center].name)}</span>
+    <h1>${esc(COPY.stateAsk)} ${esc(st.guess)}.</h1>
+    <div class="row"><button class="btn" data-a="yes">${esc(COPY.yes)}</button></div>
+    <div class="row">${Object.keys(STATES).filter(k => k !== S.state).map(k => `<button class="chip" data-s="${k}">${esc(STATES[k].guess)}</button>`).join("")}</div>
+    ${dots(2)}`, "", "listen");
+  el.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if(!b) return;
+    if(b.dataset.s){ S.state = b.dataset.s; Sky.align(.7); zoomOut(); askState(); return; }
+    if(b.dataset.a === "yes") arrive();
+  });
+}
+function arrive(){
+  save(); Sky.align(1);
+  profile = Object.assign({}, soulProfile() || {}, {knot:S.center, element:S.state});
+  setTimeout(() => { document.body.className = "dawn"; Sky.dawn(true); clearAll(); yourSky(); }, 900);
+}
+
+/* ---------------- 2. your sky ---------------- */
+function ranked(stars){ return window.SoulFeed ? SoulFeed.rank(stars, profile) : stars.map(s => Object.assign({}, s, {score:1, why:""})); }
+const PIN = {events:0, done:1};
+const pin = c => c.id in PIN ? PIN[c.id] : 9;
+function yourSky(){
+  document.getElementById("h-sky").hidden = false;
+  const cons = GALAXY.map(c => { const r = ranked(c.stars); return Object.assign({}, c, {best:r[0] ? r[0].score : 0}); })
+    .sort((a, b) => pin(a) - pin(b) || b.best - a.best);
+  const max = Math.max(...cons.map(c => c.best)), min = Math.min(...cons.map(c => c.best));
+  const c = CENTERS[S.center], st = STATES[S.state];
+  const el = show(`
+    <div class="you"><span class="kick">${esc(COPY.skyKick)}</span>
+      <b>${esc(c.name)} · ${esc(st.name)}</b>
+      <small>${esc(COPY.skyLead)}</small></div>
+    <div class="cons">${cons.map(k => `<button class="con" data-zoom data-k="${k.id}" style="--sz:${7 + Math.round(8 * (k.best - min) / Math.max(1, max - min))}px"><b>${esc(k.t)}</b><small>${esc(k.s)}</small></button>`).join("")}</div>
+    <div class="row"><button class="btn" data-a="game">${esc(COPY.playGame)}</button><button class="btn ghost" data-a="restart">${esc(COPY.restart)}</button></div>`, "Your sky", "skyl");
+  el.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if(!b) return;
+    if(b.dataset.k) constellation(b.dataset.k);
+    if(b.dataset.a === "game") goGame();
+    if(b.dataset.a === "restart"){ try{ localStorage.removeItem(KEY); }catch(e){} S.state = null; listen(); }
+  });
+}
+function constellation(id){
+  const k = GALAXY.find(g => g.id === id); if(!k) return;
+  const r = ranked(k.stars);
+  const el = show(`
+    <header><span class="kick">Constellation</span><h2>${esc(k.t)}</h2><p>${esc(k.p)}</p></header>
+    <div class="stars">${r.map((s, i) => `<button class="st" data-zoom data-s="${s.id}"><small><span class="tag ${s.tag}">${esc(s.tag === "planned" ? "coming" : s.tag)}</span>${i === 0 && s.why ? `<span class="why">${esc(s.why)}</span>` : ""}</small><b>${esc(s.s)}</b></button>`).join("")}</div>`, k.t, "cl");
+  el.addEventListener("click", ev => { const b = ev.target.closest("[data-s]"); if(b) star(k, b.dataset.s); });
+}
+function star(k, sid){
+  const s = ranked(k.stars).find(x => x.id === sid); if(!s) return;
+  const g = s.go || {}, acts = [];
+  if(g.type === "hold") acts.push(`<button class="btn" data-a="hold">${esc(COPY.holdTitle)}</button>`);
+  if(g.type === "write") acts.push(`<button class="btn" data-a="write">${esc(COPY.writeTitle)}</button>`);
+  if(g.type === "game") acts.push(`<button class="btn" data-a="game">${esc(COPY.playGame)}</button>`);
+  if(g.type === "link") acts.push(`<a class="btn" href="${esc(g.href)}" target="_blank" rel="noopener">${esc(g.label)}</a>`);
+  if(s.tag === "past") acts.push(`<button class="btn ghost" data-a="next">See what's coming</button>`);
+  const el = show(`<article class="card">
+      <span><span class="tag ${s.tag}">${esc(s.tag === "planned" ? "coming" : s.tag)}</span>${s.why ? `<small class="why">${esc(s.why)}</small>` : ""}</span>
+      <h2>${esc(s.t)}</h2><div class="meta">${esc(s.d)}</div><p>${esc(s.x)}</p>
+      ${g.type === "hold" ? `<p class="note">${esc(COPY.holdNote)}</p>` : ""}
+      <div class="acts">${acts.join("")}</div></article>`, s.s, "");
+  el.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if(!b) return;
+    if(b.dataset.a === "hold") openWrite({hold:s});
+    if(b.dataset.a === "write") openWrite({about:s});
+    if(b.dataset.a === "game") goGame();
+    if(b.dataset.a === "next"){ zoomTo(1); constellation("events"); }
+  });
+}
+function goGame(){ location.href = (window.EE_GAME_URL || (/claude|artifact|\.html/.test(location.href) ? "soul-signature.html" : "/soul-signature/")); }
+
+/* ---------------- write to us: a form that always works ----------------
+   If EE_FORM_ENDPOINT is set (the site's form worker), it posts there.
+   Otherwise the visitor picks: their mail app, Gmail in the browser, or copy the address. */
+const TO = "info@evolveearth.com";
+let veil = null;
+function closeSheet(){ if(!veil) return false; veil.remove(); veil = null; return true; }
+function openWrite(o){
+  o = o || {};
+  const hold = o.hold, about = o.about;
+  const subject = hold ? "Hold my spot: " + hold.t + " (" + hold.d + ")" : about ? "About: " + about.t : "Hello from evolveearth.com";
+  const pre = hold ? "Please hold my spot for " + hold.t + ", " + hold.d + "." : "";
+  closeSheet();
+  veil = document.createElement("div"); veil.className = "veil";
+  veil.innerHTML = `<form class="sheet" novalidate>
+    <button type="button" class="x">Close</button>
+    <h3>${esc(hold ? COPY.holdTitle : COPY.writeTitle)}</h3>
+    <p class="note">${esc(hold ? COPY.holdNote : COPY.writeLead)}</p>
+    <label>Your name<input name="who" autocomplete="name" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Message<textarea name="msg">${esc(pre)}</textarea></label>
+    <button class="btn" type="submit">Send</button>
+    <div class="out" aria-live="polite"></div></form>`;
+  document.body.appendChild(veil);
+  veil.addEventListener("click", e => { if(e.target === veil || e.target.classList.contains("x")) closeSheet(); });
+  veil.querySelector("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, out = f.querySelector(".out");
+    const E = f.elements, name = E.namedItem("who").value.trim(), email = E.namedItem("email").value.trim(), msg = E.namedItem("msg").value.trim();
+    if(!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ out.textContent = "Please add an email we can reply to."; return; }
+    const body = msg + "\n\n" + name + " · " + email + (profile ? "\nSoul Signature: " + CENTERS[S.center].name + ", " + STATES[S.state].name : "");
+    try{ localStorage.setItem("ee_last_message", JSON.stringify({subject, body, at:Date.now()})); }catch(_){}
+    if(window.EE_FORM_ENDPOINT){
+      try{ const r = await fetch(window.EE_FORM_ENDPOINT, {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({site:"evolveearth.com", subject, name, email, message:msg, center:S.center, element:S.state})});
+        if(r.ok){ out.innerHTML = `<p class="ok">${esc(COPY.sent)}</p>`; if(window.eeTrackLead) eeTrackLead("Lead", {kind: hold ? "hold" : "write"}); return; } }catch(_){}
+    }
+    const q = "subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    out.innerHTML = `<p class="note">${esc(COPY.noSend)}</p><div class="row" style="justify-content:flex-start">
+      <a class="btn" href="mailto:${TO}?${q}">My mail app</a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">Gmail</a>
+      <button type="button" class="btn ghost" data-copy>Copy our address</button></div>`;
+    out.querySelector("[data-copy]").addEventListener("click", ev => { (navigator.clipboard ? navigator.clipboard.writeText(TO) : Promise.reject()).then(() => ev.target.textContent = "Copied " + TO, () => ev.target.textContent = TO); });
+  });
+}
+
+/* ---------------- blog: a pop-up from the footer, fed by the shared blog's feed ---------------- */
+async function openBlog(){
+  closeSheet();
+  veil = document.createElement("div"); veil.className = "veil";
+  veil.innerHTML = `<div class="sheet"><button type="button" class="x">Close</button><h3>${esc(COPY.blogTitle)}</h3><ul id="posts"><li class="note">Loading…</li></ul><a class="btn ghost" href="/blog/">Open the blog</a></div>`;
+  document.body.appendChild(veil);
+  veil.addEventListener("click", e => { if(e.target === veil || e.target.classList.contains("x")) closeSheet(); });
+  const ul = veil.querySelector("#posts");
+  let posts = [];
+  try{ const r = await fetch(window.EE_BLOG_FEED || "/blog/feed.json", {cache:"no-store"}); if(r.ok){ const j = await r.json(); posts = (j.items || j.posts || []).slice(0, 5); } }catch(_){}
+  ul.innerHTML = posts.length ? posts.map(p => `<li><a href="${esc(p.url || p.link)}">${esc(p.title)}</a><br><small class="note">${esc((p.date_published || p.date || "").slice(0,10))}</small></li>`).join("") : `<li class="note">${esc(COPY.blogEmpty)}</li>`;
+}
+
+/* ---------------- wire up ---------------- */
+document.getElementById("home").addEventListener("click", e => { e.preventDefault(); if(document.body.classList.contains("dawn")){ zoomTo(1); } else listen(); });
+document.getElementById("h-sky").addEventListener("click", () => zoomTo(1));
+document.getElementById("h-write").addEventListener("click", () => openWrite());
+document.getElementById("f-write").addEventListener("click", () => openWrite());
+document.getElementById("f-blog").addEventListener("click", openBlog);
+
+Sky.start();
+(function boot(){
+  const back = stored();
+  if(back && back.center && CENTERS[back.center] && back.state && STATES[back.state]){
+    S.center = back.center; S.state = back.state; setAccent(S.center); Sky.align(1);
+    profile = Object.assign({}, soulProfile() || {}, {knot:S.center, element:S.state});
+    document.body.className = "dawn"; Sky.dawn(true); yourSky();
+  } else listen();
+})();
+</script>
+<script src="review-layer.js"></script>
+<script>
+/* Review layer: Approve or Feedback on every sentence, for Joseph and the review team.
+   Visitors never see it; it turns on with ?review=1. */
+if(/[?&]review=1/.test(location.search) && window.ObjectPicker){
+  const SKIP = new Set(["id","tag","centers","els","when","go","href","type"]);
+  ObjectPicker.init({site:"evolve-earth-home", mount:document.querySelector(".ft nav"),
+    roots:{Words:COPY, Centers:CENTERS, Galaxy:GALAXY},
+    skip:(id, key) => SKIP.has(key) || /\.go\./.test(id),
+    onChange:() => { const d = stack.length; if(document.body.classList.contains("dawn")){ clearAll(); yourSky(); } }});
+}
+</script>
+</body>
+</html>
