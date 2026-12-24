@@ -1,0 +1,4 @@
+# Copy into the site's .htaccess on a PHP host. Only 00 to 08 are touched.
+RewriteEngine On
+RewriteRule ^0[0-8](/.*)?$ soul-map/index.php [L]
+RewriteRule ^soul-map/(src|lib|tests)/ - [F]

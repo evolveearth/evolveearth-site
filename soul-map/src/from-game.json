@@ -1,0 +1,275 @@
+{
+ "note": "Copied from the Soul Signature game (names approved Dec 9): 27 Star Houses, 9 Life Chapters, 64 Gifts, Center Web lines. The game owns them.",
+ "houses": [
+  "The Swift Healer",
+  "The Bearer",
+  "The Blade of Fire",
+  "The Red Garden",
+  "The Seeking Deer",
+  "The Storm Tear",
+  "The Returning Light",
+  "The Nourisher",
+  "The Coiled Serpent",
+  "The Ancestors' Throne",
+  "The Resting Lover",
+  "The Faithful Friend",
+  "The Skilled Hand",
+  "The Bright Jewel",
+  "The Free Wind",
+  "The Forked Branch",
+  "The Devoted Lotus",
+  "The Elder Sibling",
+  "The Root",
+  "The Unbeaten Wave",
+  "The Lasting Victory",
+  "The Listening Ear",
+  "The Drum",
+  "The Hundred Healers",
+  "The Fierce Fire",
+  "The Deep Calm",
+  "The Shepherd Home"
+ ],
+ "chapters": [
+  {
+   "name": "The Letting Go"
+  },
+  {
+   "name": "The Lover"
+  },
+  {
+   "name": "The Sovereign Light"
+  },
+  {
+   "name": "The Tide"
+  },
+  {
+   "name": "The Warrior"
+  },
+  {
+   "name": "The Hunger"
+  },
+  {
+   "name": "The Teacher"
+  },
+  {
+   "name": "The Elder"
+  },
+  {
+   "name": "The Messenger"
+  }
+ ],
+ "gifts": [
+  {
+   "name": "The Open Field"
+  },
+  {
+   "name": "The Falling Leaves"
+  },
+  {
+   "name": "The Gathering Well"
+  },
+  {
+   "name": "The High Tower"
+  },
+  {
+   "name": "The Drumbeat"
+  },
+  {
+   "name": "The Rising Sun"
+  },
+  {
+   "name": "The Gathering"
+  },
+  {
+   "name": "The Closed Gate"
+  },
+  {
+   "name": "The Quiet Valley"
+  },
+  {
+   "name": "The Still Mountain"
+  },
+  {
+   "name": "The Steep Pass"
+  },
+  {
+   "name": "The Slow Tree"
+  },
+  {
+   "name": "The Small Bird"
+  },
+  {
+   "name": "The Traveler"
+  },
+  {
+   "name": "The Gentle Pull"
+  },
+  {
+   "name": "The Wise Step Back"
+  },
+  {
+   "name": "The Gathered Many"
+  },
+  {
+   "name": "The Young Student"
+  },
+  {
+   "name": "The Deep Water"
+  },
+  {
+   "name": "The Melting Ice"
+  },
+  {
+   "name": "The Untying"
+  },
+  {
+   "name": "Almost There"
+  },
+  {
+   "name": "The Dry Lake"
+  },
+  {
+   "name": "The Disagreement"
+  },
+  {
+   "name": "The Sprout"
+  },
+  {
+   "name": "The Repair"
+  },
+  {
+   "name": "The Village Well"
+  },
+  {
+   "name": "The Soft Wind"
+  },
+  {
+   "name": "The Lasting Bond"
+  },
+  {
+   "name": "The Cooking Pot"
+  },
+  {
+   "name": "The Bending Beam"
+  },
+  {
+   "name": "The Sudden Meeting"
+  },
+  {
+   "name": "The Turning Point"
+  },
+  {
+   "name": "The Table"
+  },
+  {
+   "name": "The Messy Start"
+  },
+  {
+   "name": "The Overflow"
+  },
+  {
+   "name": "The Thunderclap"
+  },
+  {
+   "name": "The Clean Bite"
+  },
+  {
+   "name": "The Good Follower"
+  },
+  {
+   "name": "The Innocent Heart"
+  },
+  {
+   "name": "The Hidden Lamp"
+  },
+  {
+   "name": "The Simple Beauty"
+  },
+  {
+   "name": "The Finished Work"
+  },
+  {
+   "name": "The Home Fire"
+  },
+  {
+   "name": "The Full Harvest"
+  },
+  {
+   "name": "The Bright Flame"
+  },
+  {
+   "name": "The Shedding Skin"
+  },
+  {
+   "name": "The Open Circle"
+  },
+  {
+   "name": "The Warm Approach"
+  },
+  {
+   "name": "The Simple Bowl"
+  },
+  {
+   "name": "The Riverbank"
+  },
+  {
+   "name": "The True Center"
+  },
+  {
+   "name": "The Guest in a New House"
+  },
+  {
+   "name": "The Two Flames"
+  },
+  {
+   "name": "The Shared Joy"
+  },
+  {
+   "name": "The Careful Step"
+  },
+  {
+   "name": "The Peaceful Meeting"
+  },
+  {
+   "name": "The Stored Strength"
+  },
+  {
+   "name": "The Patient Cloud"
+  },
+  {
+   "name": "The Gentle Restraint"
+  },
+  {
+   "name": "The Great Strength"
+  },
+  {
+   "name": "The Shining Treasure"
+  },
+  {
+   "name": "The Breakthrough"
+  },
+  {
+   "name": "The Creative Sky"
+  }
+ ],
+ "why": {
+  "root>sacral": "When safety feels shaky, pleasure can't relax.",
+  "sacral>root": "When joy is stuck, the body forgets it is safe.",
+  "sacral>solar": "Without fuel from feeling, willpower runs on fumes.",
+  "solar>sacral": "When you push too hard, play is the first thing cut.",
+  "solar>heart": "A will that runs hot leaves little room to be soft.",
+  "heart>solar": "A closed heart makes every task a fight.",
+  "heart>throat": "What the heart can't feel, the voice can't say.",
+  "throat>heart": "Words held back sit on the chest.",
+  "throat>thirdeye": "Unspoken truth fogs the inner sight.",
+  "thirdeye>throat": "When you can't see clearly, you can't say it clearly.",
+  "thirdeye>crown": "Too much thinking crowds out the sense of something bigger.",
+  "crown>thirdeye": "Without trust in something larger, the mind tries to run everything.",
+  "root>crown": "Spirit needs ground: when the base wobbles, the sky feels far away.",
+  "crown>root": "When you feel cut off from something larger, safety becomes all on you.",
+  "sacral>thirdeye": "Clear sight needs free feeling.",
+  "thirdeye>sacral": "An overthinking mind can't enjoy anything.",
+  "solar>throat": "A true voice needs a steady fire.",
+  "throat>solar": "Swallowed words turn into pressure in the belly."
+ }
+}

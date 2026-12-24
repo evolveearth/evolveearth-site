@@ -1,0 +1,33 @@
+# Evolve Earth 0 to 8 on the domain, with the Soul Signature game beside them. Only these paths; everything else stays where it is.
+name = "ee-map"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [
+  { pattern = "evolveearth.com/00", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/00/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/01", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/01/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/02", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/02/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/03", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/03/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/04", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/04/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/05", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/05/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/06", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/06/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/07", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/07/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/08", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/08/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/soul-signature", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/soul-signature/*", zone_name = "evolveearth.com" },
+  { pattern = "evolveearth.com/soul-map/*", zone_name = "evolveearth.com" }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true

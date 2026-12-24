@@ -1,0 +1,94 @@
+# id | kind | centers | lifts | settles | when | title | words | link
+# elements: E earth, W water, F fire, A wind (air), S space. "-" = none. centers: two digits, comma between, * = everywhere
+nobody-hour | practice | 00 | S | E,F | evening | The Nobody Hour | Put down your name, your job and your roles for one hour. Notice who's still here. | -
+fill-the-doorframe | practice | 00 | E | A,S | morning | Fill the doorframe | Stand in a doorway, press the backs of your hands into the frame, count to ten, then step forward and let your arms float. | -
+three-honest-words | practice | 00 | W | E | - | Three honest words | Tell your diary how today really is, in three words. If one of them is "fine", find a better one. | -
+heavy-today | round | 00 | W,S | E,F | - | What are you pretending not to carry? | Say it plainly to one safe person, or to the page: this is heavy right now. Nothing to fix yet. | -
+candle-start | practice | 00 | F | - | evening | One light on | Sit in the dark for a minute, then light one lamp. Watch how little it takes. | -
+steady-shapes | practice | 01 | E | A,S | morning | Steady Shapes | Hold a few standing and squatting shapes for five slow breaths each, feet bare on the ground. Breathe heavy into your belly and legs. | -
+work-as-offering | practice | 01 | E,F | S | - | Work as an offering | Do one task for someone else: cook, plant, fix. Do it well and don't mention it. | -
+long-holds | practice | 01 | W,E | A,F | evening | Long Holds | Settle into an easy floor shape and stay for three to five minutes. Breathe slow. Ease out if anything hurts. | -
+where-do-you-stand | play | 01 | E | A | - | Where do you stand? | With a friend, take turns giving a gentle push at the shoulder. Find the stance that stays steady without going stiff. | -
+warm-oil-feet | nourish | 01 | E,W | A | evening | Warm oil foot rub | Ten slow minutes on each foot before sleep. The body hears: you're home. | -
+mud-and-forts | play | 01 | E,F | A,S | - | Mud and forts | Get your hands in the soil. Build something with no purpose at all. | -
+builder-and-wanderer | opposites | 01 | A,S | E | - | The Builder and the Wanderer | One part of you builds the house. One needs the open road. Let each name what the other protects. | -
+warm-bowl | food | 01 | E,W | A,S | evening | Warm grounding bowl | Rice, soft vegetables, a little good oil and a pinch of salt. Steady food for a scattered day. | -
+worry-yard-sale | round | 01 | F,A | E | - | Hold a worry yard sale | Price each worry out loud like an auctioneer: one slightly used fear of being broke, going once, going twice. | -
+opera-week | round | 01 | A | F,E | - | Sing your complaints | Complain about your week as an opera singer. Then sing three thank-yous in the same voice. | -
+flowing-shapes | practice | 02 | W | E,F | - | Flowing Shapes | Let your breath lead your body from one shape to the next like a wave. Hold nothing. Keep everything moving. | -
+rising-energy | practice | 02 | F,A | E | morning | Rising energy | Bounce, shake and make any sound you like for two minutes, breathing however you need to. Then stand still and notice what's moving. | -
+yes-no-maybe | play | 02 | F,S | W | - | Yes, no, maybe | Ask a friend for one small thing you want. Every answer gets a thank you. Then switch. | -
+rose-bath | nourish | 02 | W | F,A | evening | Rose bath | Warm water, petals if you have them, one song and no phone. Twenty minutes of being looked after. | -
+swim | play | 02 | W,A | E | - | Get in the water | A pool, a lake, the sea or the shower. If it's deep, bring a friend. Play with the water, not against it. | -
+desire-and-restraint | opposites | 02 | E | W,F | - | Desire and Restraint | One part wants more. One part keeps you safe. Let each thank the other for its work. | -
+wine-critic | round | 02 | S | A,F | - | Rate your scrolling | Describe today's scrolling like a fancy wine critic: notes of envy, a long finish of regret. | -
+sacred-chargers | round | 02 | S,A | E,W | - | Tour your messiest drawer | Open it and be the temple guide: and here, the sacred tangle of chargers. Then clear one corner. | -
+berries-slowly | food | 02 | W | F | - | Something sweet, slowly | Eat a ripe piece of fruit with your eyes closed. One piece. All your attention. | -
+fire-shapes | practice | 03 | F | E,W | morning | Fire Shapes | A strong, repeating set of standing and core shapes. Heat builds and your focus sharpens. | -
+one-hard-thing | practice | 03 | F,E | A | morning | The one hard thing | Choose one hard thing and finish it today. Keeping the promise is the practice. | -
+cooling-plate | food | 03 | W | F | - | Cooling plate | Cucumber, mint, leafy greens and coconut water. Light food for a hot head. | -
+midday-meal | food | 03 | F,E | A | - | The golden midday meal | Make lunch the big meal today. Sit, slow down, taste it. | -
+smile-and-no | play | 03 | F,S | W | - | Boundary with a smile | With a friend: one asks for something small, the other says no, warmly. Switch until no feels clean. | -
+challenge-hike | play | 03 | F,A | E | morning | Race someone up a hill | Pick a hill. Go. Laugh at the top about who's breathing harder. | -
+power-and-gentleness | opposites | 03 | W | F | - | Power and Gentleness | Strength without warmth burns people. Warmth without strength wears you out. Practice whichever one you skipped today. | -
+sports-announcer | round | 03 | F | E,W | - | Call it like a sports game | Narrate the hard thing you're avoiding: and they're approaching the inbox, the crowd goes wild! | -
+returned-pen | round | 03 | E,W | F | - | Give something back, loudly | Make a dramatic award speech while you return something you borrowed. Even a pen. | -
+poweryogadiet | tool | 03 | - | - | - | Power Yoga Diet | Meal plans built around your element. It's our own paid product, and it opens on its own site. | https://poweryogadiet.com
+devotion | practice | 04 | W,F | A,S | morning | A song for what you love | Sing, hum or say thank you to whatever you love most. Off key is fine. | -
+opening-shapes | practice | 04 | S,A | E | - | Opening Shapes | Easy chest-opening shapes and gentle back bends. Breathe into the front of your heart, then the back. | -
+mirror | play | 04 | W,S | F | - | Mirror | Sit face to face with a friend. Say one thing you truly see in them, kindly. Then receive yours without batting it away. | -
+five-step-listening | practice | 04 | S,W | F,A | - | Five steps of deep listening | Be someone safe to talk to. Listen with curiosity. Reflect without explaining. Answer the need under the armor. Rest in patient silence. | -
+animal-time | nourish | 04 | E,W | A,S | - | Hug and animal time | A long hug with someone who wants one, or slow time with a dog, a cat or a horse. Let your heart be easy for a while. | -
+friend-and-enemy | opposites | 04 | S,A | F,E | - | Friend and Enemy | Think of someone who sees the world the opposite way, not someone who has harmed you. Say out loud what they might need. | -
+bless-three | practice | 04 | W | F,S | evening | Bless three people | One you love, one you hardly know, one you struggle with. One warm sentence each. You don't have to send it. | -
+unsent-letter | practice | 04 | F,A | W,E | evening | The letter you won't send | Write everything to someone who let you down. End with one kind line to yourself. Keep it, shred it or bury it. | -
+loving-insult | round | 04 | A | F | - | Insult a houseplant, lovingly | Try: you leafy show-off, I adore you. Then ask yourself who else could use a kind word. | -
+shh-and-haa | practice | 04 | W,S | F | evening | Shh and haa | Three long breaths out with a soft shh, one hand under your ribs. Then three with a haa, hand on your heart. | -
+sound-practice | practice | 05 | S,W | A,F | - | Sound practice | Sing one long, easy note along with a fan or a fridge until you feel it hum in your chest. Breathe whenever you need to. | -
+truth-practice | practice | 05 | F,E | W | - | One true thing | Say one true thing you've been holding back, to someone you trust or to the page. Clean, kind and with no story around it. | -
+i-hear-you | play | 05 | S | F,A | - | I hear you | With someone you trust: one says something they've been holding back. The other answers only: I hear you. Then switch. | -
+sound-bath | nourish | 05 | S,W | A | evening | Lie in the sound | Lie down and let bowls, drums, rain or a favorite record wash through you. | -
+silly-voices | play | 05 | A,F | E | - | Silly voices | Sing nonsense songs and talk in made-up words until someone laughs. That someone can be you. | -
+speaker-and-listener | opposites | 05 | S | A,F | - | The Speaker and the Listener | Speech without listening becomes a lecture. Listening without speech becomes swallowed truth. Trade roles today. | -
+two-truths | round | 05 | A,F | E,W | - | Two truths and a ridiculous lie | Tell them to the mirror about your day. Try to keep a straight face. | -
+warm-tea | food | 05 | W,E | A,F | - | Tea for the throat | Something warm with ginger or honey. Hold it, breathe the steam, and don't talk until the cup's half empty. | -
+stillness-of-mind | practice | 06 | E,S | A | - | One point | Rest your attention on one point. When it wanders, come back. You get stronger every time you come back. | -
+who-is-seeing | practice | 06 | S | F,E | evening | Who is looking? | Turn your attention around to the one who's looking. Ask, then stay with the quiet that answers. | -
+balance-and-gaze | practice | 06 | E,F | W,A | - | Balance and gaze | Stand on one leg near a wall with a soft, steady gaze. Let your eyes do the balancing. | -
+catch-the-projection | play | 06 | W,S | F | - | And I'm that too, sometimes | When someone's small habit annoys you, say it and add: I do that too. Then find your own example, out loud. | -
+sunset | nourish | 06 | S,W | F,A | evening | Sunset without a phone | Watch the sky change color, not the sun itself. Stay until the color is gone. Let your eyes rest on something huge. | -
+stars | play | 06 | S,A | E | evening | Stars and blindfolds | Lie under the night sky and pick one star to call yours. Or close your eyes and let a friend lead you once around the room. | -
+reason-and-intuition | opposites | 06 | A,W | F,E | - | Reason and Intuition | One checks the facts, one feels the truth. Let each ask the other one honest question. | -
+nature-film | round | 06 | A | F,E | - | Narrate a silly habit | Like a nature film: here we see the human, checking the phone for the fourth time in a minute. | -
+early-supper | food | 06 | E | A,F | evening | A light, early supper | Eat early and simply tonight, and enjoy the long, quiet evening after it. | -
+bestofmusthave | tool | 06 | - | - | - | Best of Must Have | Tools and goods we'd really use. Some links earn us a small fee. It opens on its own site. | https://bestofmusthave.com
+deep-sitting | practice | 07 | S,E | F,A | morning | Deep sitting | Sit in silence for longer than you think you can. Let your breath get slow by itself. | -
+let-spirit-lead | practice | 07 | A,W | F,E | morning | Let the day lead | Ask to be guided, then let the day choose a little more than you do. | -
+one-body | play | 07 | W,S | F | - | One body | Two or more of you move in silence, with no leader, until you move as one. | -
+land-ceremony | nourish | 07 | E,F | S,A | - | A small ceremony outside | Go outside with something to give back: water, seeds, a song. Say why you came. | -
+cloud-watching | play | 07 | S,A | F,E | - | Cloud watching | Lie on the grass and find animals in the sky. There's nothing to do. | -
+one-and-many | opposites | 07 | W,S | F | - | The One and the Many | Your way and someone else's. Name one thing their path gave the world. | -
+coin-toss | round | 07 | A | E,F | - | Let a coin decide | One tiny thing today gets decided by a coin. Obey it cheerfully. | -
+hidden-service | practice | 07 | F,E | S | - | One good deed, unseen | Do something kind today that nobody will ever trace back to you. | -
+full-flow | practice | 08 | W,E | A,S | morning | Full Spectrum Flow | One easy flowing practice from your feet to the top of your head and back down. Touch every center once. | -
+one-thread | practice | 08 | E,S | F,A | evening | Seven quiet questions | Go up your body, one center at a time, and ask each one: do you have enough? Listen for the one that takes longest to answer. | -
+colors-of-people | play | 08 | A,W | E | - | Collect the whole rainbow | Talk to people until you've met someone of every element today. The slow one counts double. | -
+mirror-code | opposites | 08 | S,W | F | - | Find your other half | Who has plenty of what you're short of? Ask them how they do it. Offer them what you've got too much of. | -
+plant-something | practice | 08 | E,F | S,A | - | Plant one living thing | A seed, a tree, a pot of basil. You're part of what grows it now. | -
+whole-table | food | 08 | E,W | A,S | - | A meal with every color | Cook something with as many colors as you can find, and share it. | -
+crossing | play | * | A | E | - | Daily Crossing | One small path from Root to Crown in the Soul Signature game. Same map for everyone, and nobody can lose. | game
+read-elements | read | 00,08 | - | - | - | A plain glossary of elemental words | The simple words we use for the elements and the centers, with no jargon. | blog/elemental-words-glossary/
+read-signature | read | 08,00 | - | - | - | How the Soul Signature works | A plain walk through what it is, how you play it and what it gives back. | blog/how-the-soul-signature-works/
+read-soil | read | 01,08 | E | S,A | - | Every forest starts with one square yard of soil | A forest is a small patch of soil, cared for one season at a time. | blog/every-forest-starts-with-one-square-yard-of-soil/
+read-listen | read | 04,05 | S,W | F | - | Listen before you build | Why we start every project, on land or with a person, by listening first. | blog/listen-before-you-build/
+read-choose | read | 02,06 | - | - | - | How to choose a retreat by your element | Pick the kind of gathering that gives you what you're missing. | blog/how-to-choose-a-retreat-by-your-element/
+read-men | read | 03 | F,E | - | - | The Integrated Man | What four days in a circle of men could look like: honest talk, voice and body practice. No dates are set yet. | blog/the-integrated-man-a-four-day-retreat-for-men/
+read-moon | read | 07 | - | - | - | The 2027 moon calendar | Every new and full moon gathering planned in Fairfield, Iowa, and the center each one follows. | blog/the-2027-moon-calendar-at-our-fairfield-center/
+gather-root | gather | 01 | E,W | S | - | Sunset Spiral, full moon | Planned for Thu May 20 2027, Fairfield, Iowa. We start at the root and spiral up through all seven centers as the sun goes down. | home
+gather-sacral | gather | 02 | W | F | - | New moon cacao ceremony | Planned for Fri Jun 4 2027, Fairfield, Iowa. Plant one intention with cacao, song and stillness. | home
+gather-heart | gather | 04 | W | F,S | - | Rose Temple day | Planned for Fri Jun 18 2027, Fairfield, Iowa. Rose cacao, sound and a shared rose dinner. | home
+gather-solar | gather | 03 | F | E | - | Elemental Alchemy, solstice | Planned for Mon Jun 21 2027, Fairfield, Iowa. The longest day of the year: earth, water, fire and wind, worked through the body. | home
+gather-throat | gather | 05 | A,S | E | - | Sound and voice evening | Planned for Sat Jul 3 2027, Fairfield, Iowa. Overtone singing and simple sound practice, so your own voice can open. | home
+gather-sight | gather | 06 | S,W | A | - | Deep listening circle | Planned for Sun Jul 18 2027, Fairfield, Iowa. A full moon circle for listening beneath the words. | home
+gather-crown | gather | 07 | A,S | E | - | First gate ceremony | Planned for Mon Aug 2 2027, Fairfield, Iowa. A new moon ceremony, and the first step on a longer path through the centers. | home
+gather-all | gather | 08 | E,W,F | S | - | Full Spectrum retreat | Planned for Aug 13 to 17 2027, Fairfield, Iowa. Five days through all seven centers, ending on the full moon. | home

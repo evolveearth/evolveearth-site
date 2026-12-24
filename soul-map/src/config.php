@@ -1,0 +1,53 @@
+<?php
+/* Everything a person can change without touching code. After an edit run: php soul-map/build.php */
+return [
+  'game' => 'soul-signature/',                 // where the Soul Signature game is published, from the site's root
+  'home' => ['pages' => 'home/', 'domain' => ''], // the home page: on GitHub Pages it sits in /home/, on evolveearth.com it is /
+  'elements' => [
+    'earth' => ['name' => 'Earth', 'pictures' => ['no ground','dust','loose sand','thin soil','soft soil','good ground','rich soil','packed clay','heavy stone','buried']],
+    'water' => ['name' => 'Water', 'pictures' => ['a dry bed','a few drops','a trickle','a shallow stream','a clear stream','a full river','a deep lake','high tide','a flood','swept away']],
+    'fire'  => ['name' => 'Fire',  'pictures' => ['cold ash','one ember','more smoke than flame','a small flame','a warm hearth','a steady flame','a bright fire','high flames','a wildfire','a blinding blaze']],
+    'wind'  => ['name' => 'Wind',  'pictures' => ['no air','stale air','a faint draft','a light breath','an easy breeze','fresh wind','full sails','gusts','a gale','a whirlwind']],
+    'space' => ['name' => 'Space', 'pictures' => ['no room','squeezed','crowded','cramped','a little room','open sky','a wide sky','drifting','far away','lost in space']],
+  ],
+  'kinds' => ['practice'=>'Practice','play'=>'Play','nourish'=>'Nourish','opposites'=>'Two sides','round'=>'Laugh and look','read'=>'Read','gather'=>'Gathering','food'=>'Food','tool'=>'Tool we like','low'=>'Lift this','much'=>'Settle this','even'=>'Keep this','center'=>'Center'],
+  'centers' => [
+    '00' => ['key'=>'threshold','chakra'=>'void','name'=>'The Void','word'=>'stillness','day'=>'Monday, before you begin','links'=>['01','07'],
+      'line'=>'The still point before anything starts. No name, no role, no hurry.','ask'=>"What are you carrying into today?",'step'=>'Tell one safe person, or your diary, the plain words: this is heavy right now.','where'=>'the whole body'],
+    '01' => ['key'=>'root','chakra'=>'root','name'=>'Rooted Earth','word'=>'root','day'=>'Monday','links'=>['02','07','04'],
+      'line'=>'Safety, body, home and enough. This is where you land.','ask'=>"How safe and steady do you feel?",'step'=>"Open the one bill you've been avoiding. Look for two minutes and write one number down.",'where'=>'legs, feet and lower back'],
+    '02' => ['key'=>'sacral','chakra'=>'sacral','name'=>'Living Waters','word'=>'joy','day'=>'Tuesday','links'=>['01','03','06'],
+      'line'=>'Pleasure, play and feeling. This is where life flows.','ask'=>"How are your joy and your feelings moving?",'step'=>'Put one small pleasure on your calendar this week, something that feeds you.','where'=>'hips and low belly'],
+    '03' => ['key'=>'solar','chakra'=>'solar','name'=>'Inner Sun','word'=>'will','day'=>'Wednesday','links'=>['02','04','05'],
+      'line'=>'Will, power and promises kept. This is where you choose.','ask'=>"How's your inner fire today?",'step'=>'Finish one task you already started before you begin anything new.','where'=>'stomach and middle back'],
+    '04' => ['key'=>'heart','chakra'=>'heart','name'=>'Open Heart','word'=>'heart','day'=>'Thursday','links'=>['03','05','01'],
+      'line'=>'Love, grief and belonging. This is where everything meets.','ask'=>"How's your heart right now?",'step'=>'Send one sentence of thanks to someone, with no reply needed.','where'=>'chest, upper back and arms'],
+    '05' => ['key'=>'throat','chakra'=>'throat','name'=>'Clear Voice','word'=>'voice','day'=>'Friday','links'=>['04','06','03'],
+      'line'=>'Voice, truth and listening. This is where you are heard.','ask'=>"How easily is the truth coming out?",'step'=>'Write your one true sentence, then say it out loud once, alone.','where'=>'jaw, neck and throat'],
+    '06' => ['key'=>'thirdeye','chakra'=>'thirdeye','name'=>'Open Sight','word'=>'sight','day'=>'Saturday','links'=>['05','07','02'],
+      'line'=>'Vision, instinct and clear seeing. This is where you know.','ask'=>"How clearly are you seeing things?",'step'=>"Write down the choice you're circling and give yourself a date to decide.",'where'=>'eyes, forehead and sleep'],
+    '07' => ['key'=>'crown','chakra'=>'crown','name'=>'Crown of Unity','word'=>'spirit','day'=>'Sunday','links'=>['06','01','00'],
+      'line'=>'Spirit, purpose and letting go. This is where you belong to all of it.','ask'=>"How connected do you feel to something bigger?",'step'=>'Do one small act of service today that nobody sees.','where'=>'the top of the head'],
+    '08' => ['key'=>'full','chakra'=>'heart','name'=>'The Rainbow','word'=>'whole self','day'=>'Sunday, when the week is full','links'=>['00','04'],
+      'line'=>'Every center at once, in tune. This is the whole of you.','ask'=>"How is the whole of you today?",'step'=>'Share one thing you have plenty of.','where'=>'everywhere at once'],
+  ],
+  'copy' => [
+    'dial' => 'Slide each element until it sounds true. 5 is balanced.',
+    'one' => 'Your {word} reads {d}, {w}. Which element is making it so? Slide that one.',
+    'open' => 'Open my feed', 'hear' => 'Hear it', 'share' => 'Share', 'change' => 'Change my numbers', 'did' => 'I did it', 'out' => 'Zoom out',
+    'shared' => 'You opened a shared address. It shows a state, never a person.', 'mine' => 'Find mine',
+    'bad' => "That address isn't complete, so here's the center itself.",
+    'did_done' => "Good. When it feels different, slide your numbers again.",
+    'grown' => "See how far you've come",
+    'why_settles' => 'Settles your {el}', 'why_lifts' => 'Lifts your {el}', 'why_here' => 'At home in this center', 'why_any' => 'Play the whole game',
+    'mapline' => 'Nine worlds, one of you. Zoom into any center.', 'maphave' => '{n} of 7 centers heard. The full code opens when all seven are.',
+    'share_say' => "This shows the five elements of your {word}, and nothing else about you. Anyone who knows the scale can read it.",
+    'gently' => "A minute or two is plenty. Stop if anything hurts.",
+    'share_growth' => "This shows your {word} then and now, and nothing else about you. Anyone who knows the scale can read it.",
+    'share_whole' => 'This shows one number for each of your seven centers, and nothing else about you. Anyone who knows the scale can read it.',
+    'path_say' => "Your numbers, your first numbers and what you've tried are kept on this device under a random ID. Nothing is sent anywhere. If you change phones or clear your browser, they're gone unless you save your path first.",
+    'care' => "This is for play and reflection. It isn't medical or mental-health care, and a number here is never a diagnosis.",
+    'care_now' => "If you're in danger or thinking of hurting yourself, call your local emergency number now. In the US you can call or text 988 at any hour. Elsewhere, findahelpline.com lists free lines by country.",
+    'legal' => 'For play and reflection',
+  ],
+];

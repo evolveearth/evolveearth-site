@@ -1,0 +1,35 @@
+name: Put Evolve Earth 0 to 8 live on evolveearth.com
+
+# Starts only by hand, like the home page. Nothing goes public before Joseph's one click.
+on:
+  workflow_dispatch:
+
+concurrency: { group: ee-map, cancel-in-progress: false }
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that PHP and JavaScript read every address the same way
+        run: php soul-map/build.php && node soul-map/tests/parity.mjs
+      - name: Stop quietly until the Cloudflare secrets exist
+        id: gate
+        run: if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare secrets not saved yet. Nothing deployed."; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Build for the domain
+        if: steps.gate.outputs.go == 'yes'
+        run: bash deploy/ee-map/build.sh
+      - name: Deploy
+        if: steps.gate.outputs.go == 'yes'
+        working-directory: deploy/ee-map
+        run: npx --yes wrangler@4 deploy
+      - name: Check the live pages
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          set -e
+          sleep 20
+          for c in 00 01 02 03 04 05 06 07 08; do curl -fsSL "https://evolveearth.com/$c/" | grep -q "data-center=\"$c\""; done
+          curl -fsSL https://evolveearth.com/04/35825 | grep -q 'data-center="04"'
