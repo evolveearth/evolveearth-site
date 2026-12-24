@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soul Signature · a free game from Evolve Earth</title>
+<meta name="ee-public" content="1">
+<meta name="ee-play-url" content="https://evolveearth.github.io/evolveearth-site/soul-signature/">
+<meta name="description" content="A free game of fifteen quick scenes. Find your Soul Signature: your Earth, Water, Fire and Wind, then and now. No sign-up. Your answers stay on your device.">
+<meta property="og:title" content="Soul Signature · Evolve Earth">
+<meta property="og:description" content="Fifteen quick scenes. Find your Earth, Water, Fire and Wind. Free, no sign-up.">
+<link rel="canonical" href="https://evolveearth.github.io/evolveearth-site/soul-signature/">
+<link rel="stylesheet" href="../chakras.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Soul Signature, single player (Dec 24 2026).
+   Design: the existing Soul Signature glass design (v1 and v2), with its gold.
+   Colors come from chakras.css tokens; the values after each comma are fallbacks only. */
+:root{
+  --bg:#0a0908; --surface:#15130f; --glass:rgba(21,19,15,.74); --soft:rgba(255,236,190,.05);
+  --ink:#f6efe0; --ink-soft:rgba(246,239,224,.64); --hair:rgba(226,194,122,.20);
+  --gold:#e2c27a; --gold-deep:#b8913f; --on-gold:#1a140a;
+  --c-root-x:var(--c-root,#f43f5e); --c-sacral-x:var(--c-sacral,#fb923c); --c-solar-x:var(--c-solar,#facc15);
+  --c-heart-x:var(--c-heart,#4ade80); --c-throat-x:var(--c-throat,#4cc9f0); --c-thirdeye-x:var(--c-thirdeye,#6c7bff);
+  --c-crown-x:var(--c-crown,#b388ff);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html[data-mode="light"]{
+  --bg:#fbf7ee; --surface:#ffffff; --glass:rgba(255,255,255,.82); --soft:rgba(120,90,30,.06);
+  --ink:#1b1710; --ink-soft:rgba(27,23,16,.62); --hair:rgba(150,112,40,.22);
+  --gold:#9a7320; --gold-deep:#7a5a14; --on-gold:#fffaf0;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
+button{font:inherit;color:inherit}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aura{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.55}
+.a1{left:-24vmax;top:-26vmax;background:radial-gradient(circle,rgba(226,194,122,.22),transparent 62%);animation:drift 40s var(--ease) infinite alternate}
+.a2{right:-24vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(179,136,255,.16),transparent 62%);animation:drift 48s var(--ease) infinite alternate-reverse}
+@keyframes drift{to{transform:translate(7vmax,5vmax) scale(1.08)}}
+
+header.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(14px,3vw,36px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;padding:0}
+.mark{width:34px;height:34px;flex:none;color:var(--gold)}
+.mark circle{fill:none;stroke:currentColor}
+.mark .seed{transform-origin:32px 32px;animation:spin 64s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wm em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.4rem}
+.wm b{font-weight:600;font-size:.68rem;letter-spacing:.28em;opacity:.75;margin-left:6px;color:var(--gold)}
+.right{display:flex;gap:6px;align-items:center}
+.icon-btn{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--hair);background:var(--glass);color:var(--ink);font-size:12px;font-weight:500;cursor:pointer;backdrop-filter:blur(12px)}
+.icon-btn:hover{border-color:var(--gold)}
+
+main.stage{position:relative;z-index:2;min-height:0;display:grid;grid-template-columns:minmax(340px,480px) minmax(0,1fr);gap:clamp(14px,3vw,44px);padding:2px clamp(14px,3vw,36px) 8px;align-items:center}
+.panel{max-height:100%;min-height:0;overflow:auto;scrollbar-width:none;padding:clamp(16px,2.2vw,26px);border-radius:22px;background:var(--glass);border:1px solid var(--hair);backdrop-filter:blur(20px) saturate(1.2);display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 80px -40px rgba(0,0,0,.6)}
+.kicker{margin:0;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.7rem,2.8vw,2.5rem);line-height:1.05;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.lead{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.quip{margin:0;font-size:12.5px;font-style:italic;color:var(--gold);min-height:1.2em;transition:opacity .4s}
+.field{width:100%;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--hair);background:var(--soft);color:var(--ink);font:13.5px 'DM Sans',sans-serif;outline:none}
+.field:focus{border-color:var(--gold)}
+textarea.field{height:64px;padding:10px 12px;resize:none;line-height:1.4}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.sm{font-size:11px;color:var(--ink-soft);display:grid;gap:4px}
+.opts{display:grid;gap:6px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 12px;border-radius:14px;border:1px solid var(--hair);background:var(--soft);cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover,.opt:focus-visible{border-color:var(--gold);background:var(--surface);outline:none}
+.opt .lt{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;border:1px solid var(--hair);color:var(--gold)}
+.opt .tx{font-size:13.5px;line-height:1.3}
+.opt.rec{border-color:var(--gold)}
+.opt.rec .lt{background:var(--gold);color:var(--on-gold)}
+.own{display:flex;gap:6px}
+.own .field{height:38px;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid transparent;background:linear-gradient(120deg,var(--gold),var(--gold-deep));color:var(--on-gold);font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--hair)}
+.btn.ghost:hover{border-color:var(--gold)}
+.btn.sm{min-height:34px;padding:0 13px;font-size:12px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.loud{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-soft)}
+.loud button{border:1px solid var(--hair);background:none;border-radius:999px;padding:3px 10px;font-size:11px;cursor:pointer;color:var(--ink-soft)}
+.loud button.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.prog{display:flex;gap:4px}
+.prog i{flex:1;height:3px;border-radius:2px;background:var(--hair)}
+.prog i.on{background:var(--gold)}
+.tabs{display:flex;gap:2px;padding:3px;border:1px solid var(--hair);border-radius:999px;background:var(--soft);flex-wrap:nowrap;overflow:hidden}
+.tabs button{flex:1;border:0;background:none;padding:6px 4px;border-radius:999px;font-size:11.5px;font-weight:500;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--gold);color:var(--on-gold);font-weight:700}
+.blk{display:grid;gap:3px}
+.blk .bk{font-size:.62rem;font-weight:700;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.blk p{margin:0;font-size:13px;line-height:1.45}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--hair);font-size:11px;color:var(--ink-soft);margin:0 4px 4px 0}
+.note{font-size:11px;color:var(--ink-soft);margin:0}
+.diary{display:grid;gap:6px;overflow:hidden}
+.diary div{font-size:12px;line-height:1.4;padding:7px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--hair)}
+.diary small{color:var(--gold);display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.sanctuary{position:relative;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.hud span{padding:4px 11px;border-radius:999px;border:1px solid var(--hair);background:var(--glass);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.geo{position:relative;width:min(100%,calc(100dvh - 190px),600px);aspect-ratio:1}
+#mandala{width:100%;height:100%;display:block}
+.cap{text-align:center}
+.cap b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.2rem;color:var(--gold)}
+.cap span{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
+
+footer.foot{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px clamp(14px,3vw,36px);font-size:11px;color:var(--ink-soft);border-top:1px solid var(--hair);background:var(--glass)}
+footer.foot b{color:var(--gold);font-weight:600}
+
+.tabs.sub{margin-bottom:2px}.tabs.sub button{font-size:11px;padding:5px 2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--hair);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.bodyfig{width:110px;height:auto}
+.ember{font-size:44px;width:96px;height:96px;border-radius:50%;border:1px solid var(--hair);background:radial-gradient(circle,rgba(251,122,60,.35),transparent 70%);cursor:pointer;transition:transform .15s;justify-self:center}
+.breath{width:90px;height:90px;border-radius:50%;margin:6px auto;background:radial-gradient(circle,rgba(76,201,240,.55),rgba(76,201,240,.08) 70%);transform:scale(.55);transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1);transition-duration:4s}.breath.out{transform:scale(.55);transition-duration:6s}
+.card1{border:1px solid var(--hair);border-left-width:4px;border-radius:16px;padding:12px 14px;background:var(--soft);display:grid;gap:4px}
+.card1 p{margin:0;font-size:13.5px;line-height:1.5}.card1 .bk{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.linkbtn{background:none;border:0;padding:0;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer}
+.cue{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-soft)}
+.cue i{width:10px;height:10px;border-radius:50%;display:inline-block;animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.7);opacity:.6}40%{transform:scale(1.25);opacity:1}}
+.toast{position:fixed;left:50%;bottom:52px;transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:.25s;z-index:40;background:var(--gold);color:var(--on-gold);font:600 12.5px 'DM Sans',sans-serif;padding:8px 14px;border-radius:999px;max-width:calc(100vw - 24px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+html.big .lead,html.big .blk p,html.big .opt .tx,html.big .card1 p,html.big .chip{font-size:16px}
+html.big .pill,html.big .loud,html.big .note{font-size:13px}
+html.big h1{font-size:clamp(1.9rem,3.2vw,2.8rem)}
+@media (max-width:860px){ .cue span{display:none} }
+
+@media (max-width:860px){
+  main.stage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:0 12px 8px;align-items:stretch}
+  .sanctuary{order:-1;height:auto;flex-direction:row;gap:10px}
+  .geo{width:min(26vh,150px);flex:none}
+  .hud{flex-direction:column;align-items:flex-start}
+  .cap{display:none}
+  .panel{padding:14px;gap:8px;border-radius:18px}
+  h1{font-size:1.55rem}
+  .opt{padding:8px 10px}
+  .opt .tx{font-size:13px}
+  .tabs button{font-size:10.5px;padding:6px 2px}
+  footer.foot .fr{display:none}
+  .wm b{display:none}
+}
+@media (max-width:860px) and (max-height:740px){ .geo{width:96px} .hud span{font-size:9.5px;padding:3px 8px} header.top{padding:6px 12px} footer.foot{padding:5px 12px} }
+@media (max-height:700px){ .lead{font-size:12.5px} .opt{padding:7px 10px} .opts{gap:5px} }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="aura a1"></div><div class="aura a2"></div></div>
+
+<header class="top">
+  <button class="brand" type="button" onclick="UI.home()" aria-label="Soul Signature home">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" stroke-width="1.5" opacity=".8"/>
+      <g class="seed" stroke-width="1" opacity=".8"><circle cx="32" cy="32" r="9.5"/><circle cx="41.5" cy="32" r="9.5"/><circle cx="36.75" cy="40.23" r="9.5"/><circle cx="27.25" cy="40.23" r="9.5"/><circle cx="22.5" cy="32" r="9.5"/><circle cx="27.25" cy="23.77" r="9.5"/><circle cx="36.75" cy="23.77" r="9.5"/></g>
+    </svg>
+    <span class="wm"><em>Soul</em><b>SIGNATURE</b></span>
+  </button>
+  <div class="right">
+    <span class="cue" id="cue" aria-hidden="true"></span>
+    <button type="button" class="icon-btn" id="big-btn" onclick="UI.toggleBig()" aria-label="Larger text">A+</button>
+    <button type="button" class="icon-btn" id="mode-btn" onclick="UI.toggleMode()">Light</button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="panel" id="panel" aria-live="polite"></section>
+  <div class="sanctuary">
+    <div class="geo"><canvas id="mandala" width="900" height="900" aria-label="Your Soul Signature mandala"></canvas></div>
+    <div class="hud" id="hud"></div>
+    <div class="cap"><b id="cap-t">Your mandala draws itself as you play</b><span id="cap-s">Inner ring: then · Outer ring: now</span></div>
+  </div>
+</main>
+
+<footer class="foot">
+  <span><b>Free</b> · your answers stay on this device · for fun and reflection, not medical care · <button type="button" class="linkbtn" onclick="UI.help()">Help</button></span>
+  <span class="fr">Evolve Earth · Soul Signature</span>
+</footer>
+
+<script>
+/* ================= CONTENT ================= */
+/* Opening words, kept here so they can be reviewed like everything else. */
+const COPY = {lead:"Fifteen quick scenes from your life, then and now, on a path that fits the time of day. Your birth sky, your Sanctum of shadow and light, and the Power Yoga Diet Clock for right now. Then one funny, honest round of play. About four minutes. Nothing leaves this device."};
+const CENTERS = ["threshold","root","sacral","solar","heart","throat","thirdeye","crown"];
+const C = {
+  threshold:{name:"Threshold", color:"#e9dcc0", where:"the whole body",
+    asks:"What weight are you tired of pretending you don't carry?",
+    step:"Tell one safe person, or your diary, the plain words: this is heavy right now."},
+  root:{name:"Root", color:"var(--c-root-x)", where:"legs, feet and lower back",
+    asks:"Where is your body allowed to land, and where is it still bracing?",
+    step:"Open the one bill or account you've been avoiding. Look for two minutes and write one number down."},
+  sacral:{name:"Sacral", color:"var(--c-sacral-x)", where:"hips and low belly",
+    asks:"What are you really hungry for underneath the craving?",
+    step:"Put one small pleasure on your calendar this week, something that feeds you rather than numbs you."},
+  solar:{name:"Solar plexus", color:"var(--c-solar-x)", where:"stomach and mid-back",
+    asks:"Can you lead cleanly for a minute, and then let go completely?",
+    step:"Finish one task you already started before you begin anything new."},
+  heart:{name:"Heart", color:"var(--c-heart-x)", where:"chest, upper back and arms",
+    asks:"Who do you stay open to even when it costs you, and who have you closed on?",
+    step:"Send one sentence of thanks to someone, with no reply needed."},
+  throat:{name:"Throat", color:"var(--c-throat-x)", where:"jaw, neck and voice",
+    asks:"What is the one true sentence you keep rehearsing instead of saying?",
+    step:"Write your one true sentence, then say it out loud once, alone."},
+  thirdeye:{name:"Third eye", color:"var(--c-thirdeye-x)", where:"eyes, forehead and sleep",
+    asks:"What do you already know that you keep asking everyone else to confirm?",
+    step:"Write down the choice you're circling and give yourself a date to decide."},
+  crown:{name:"Crown", color:"var(--c-crown-x)", where:"top of the head and the whole nervous system",
+    asks:"Can you stay connected to the whole while your feet stay on the ground?",
+    step:"Do one small act of service today that nobody sees."},
+  full:{name:"Full Spectrum", color:"#f6efe0", where:"everywhere at once", asks:"What does the whole of you want to build with everyone else?", step:"Share one thing you have in overflow."}
+};
+const EL = {
+  earth:{name:"Earth", color:"#c9a061", plain:"steady and enduring; in excess heavy, stuck or numb",
+    body:"heavy legs, slow mornings, a flat mood that calls itself fine", state:"compressed"},
+  water:{name:"Water", color:"#4cc9f0", plain:"flowing and feeling; in excess flooded, clinging or compulsive",
+    body:"a full chest or throat, tears close by, wanting to hold on", state:"scattered"},
+  fire:{name:"Fire", color:"#fb7a3c", plain:"sharp and driven; in excess hot, controlling or burned out",
+    body:"a tight jaw and belly, heat in the face, quick irritation", state:"compressed"},
+  wind:{name:"Wind", color:"#c4b5fd", plain:"light and visionary; in excess scattered, anxious or overthinking",
+    body:"shallow breath, shoulders up, a busy mind at 2 in the morning", state:"scattered"}
+};
+const COUNTER = {earth:["fire","wind"], fire:["earth","water"], wind:["earth","water"], water:["earth","fire"]};
+const ORDER = ["earth","fire","wind","water"];
+
+/* Then and Now scenes: four answers, all of them fine people, one per element. Plus "type your own". */
+const S = (id,center,time,h,a,b,c,d)=>({id,center,time,h,opts:[["earth",a],["fire",b],["wind",c],["water",d]]});
+const QUESTIONS = [
+  S("n00","threshold","now","Before we begin: if you're honest, what are you carrying into today?",
+    "A heavy blanket. Things feel far away and slow.","A hot coal. Something feels unfair and I'm holding it.",
+    "A buzzing hive. My mind won't land anywhere.","A full cup. My feelings are close to spilling."),
+  S("t01","root","then","Think of the home you grew up in. How did money, food and safety feel?",
+    "Solid but stuck. We held on tight and didn't take chances.","Like a fight. Someone always worked hard to keep us afloat.",
+    "Always moving. New places, changing plans, little routine.","Mixed up with feelings. Love and money got tangled."),
+  S("n01","root","now","A bill you weren't expecting lands this week. Your body…",
+    "Goes heavy. I put it in a drawer and look later.","Clenches. Hustle mode, and I fix it fast.",
+    "Spins. I check my account five times and sleep badly.","Gets emotional. I soothe it with food, shopping or a call."),
+  S("t02","sacral","then","When you were small, how were feelings, play and pleasure treated?",
+    "Kept quiet. We didn't make a fuss about feelings.","Intense. Big passion, and big rules about what was allowed.",
+    "Restless. Always on to the next fun thing.","Overflowing. Lots of feeling and nobody to help hold it."),
+  S("n02","sacral","now","It's Friday night and you finally have free time. What actually happens?",
+    "Couch, same show, early night. Joy can wait.","I overdo it. One more episode, bite, drink or task.",
+    "I scroll and hop between ten things and feel none of them.","I drift into longing, missing someone or something."),
+  S("t03","solar","then","Growing up, how did you learn to handle being told no?",
+    "I gave in to keep the peace.","I pushed back early, sometimes hard.",
+    "I started something new instead of finishing the fight.","I went along, and the hurt came out later."),
+  S("n03","solar","now","Someone questions your decision in front of others. You…",
+    "Freeze and put the reply off.","Take charge, push harder and run hot.",
+    "Explain, re-explain, then start ten other things.","Smile, swallow it, and replay it all night."),
+  S("t04","heart","then","How did love show up around you as a child?",
+    "Practical. Food on the table, few words.","Earned. Do well and you're loved.",
+    "Uncertain. I learned to read the room and please.","Close and clingy. We held each other very tight."),
+  S("n04","heart","now","Someone you love feels distant this week. What do you do?",
+    "Pull back and close up a little.","Keep score and get a little critical.",
+    "Worry, text again, and try to fix it.","Give more and more until I lose myself."),
+  S("t05","throat","then","When you told the truth as a kid, what usually happened?",
+    "Nothing changed, so I learned to keep it in.","It turned into an argument.",
+    "I had to explain it three ways to be understood.","I cried before I could get the words out."),
+  S("n05","throat","now","There's one true sentence you haven't said this week. Where is it?",
+    "Stuck in my chest. It's been there a while.","I said it, but too sharp. I wish I'd softened the tone.",
+    "Buried under a long explanation.","In my wobbly voice. It shakes when it matters."),
+  S("t06","thirdeye","then","Growing up, how did you learn to trust your own knowing?",
+    "I doubted it. Others knew better.","I had to be right, so I was very sure.",
+    "I lived in big ideas and daydreams.","I felt things before I could explain them."),
+  S("n06","thirdeye","now","You face a real choice this week. How do you decide?",
+    "I wait until it decides itself.","I decided already and won't look again.",
+    "I research in circles and can't land.","My mood decides, and my mood changes."),
+  S("t07","crown","then","What was spirit, or something bigger than you, like growing up?",
+    "Rules, or not there at all.","A duty. Carry the world and don't complain.",
+    "Curious and floaty, with no ground under it.","Big feelings in nature, music or prayer, then gone."),
+  S("n07","crown","now","On an ordinary Tuesday, how connected do you feel to something larger?",
+    "Not much. Life feels material and heavy.","Like I have to hold it all up myself.",
+    "Spacey. Out of my body more than in it.","Waves of bliss, then a crash.")
+];
+const QUIPS = {
+  earth:["Earth noted. Your inner tortoise nods slowly.","Solid answer. Somewhere a mountain approves.","Heavy, honest, real. We like it."],
+  fire:["Fire noted. Your eyebrows just got a little warmer.","Spicy. The inner dragon says hi.","Hot take received. Hydrate accordingly."],
+  wind:["Wind noted. Seventeen browser tabs just applauded.","Whoosh. Your thoughts left a forwarding address.","Breezy. We'll find you some ground."],
+  water:["Water noted. Somewhere a dolphin feels seen.","Deep end it is. Bring a towel.","Tender answer. That takes courage."],
+  clear:["Clear here. Enjoy the open sky.","Nothing knotted. Rare and lovely."]
+};
+/* Three paths through the centers (Dec 19): Rising in the morning, root up to crown, waking with the sun.
+   Settling at night, crown down to root, landing in the body for sleep. Heart, any time: from the heart outward. */
+const PATHS = {
+  rising:{name:"Rising", when:"morning", line:"Root up to crown, rising with the sun.", order:["root","sacral","solar","heart","throat","thirdeye","crown"]},
+  settling:{name:"Settling", when:"evening", line:"Crown down to root, settling into your body for sleep.", order:["crown","thirdeye","throat","heart","solar","sacral","root"]},
+  heart:{name:"Heart", when:"any time", line:"From the heart outward, any time of day.", order:["heart","throat","solar","thirdeye","sacral","crown","root"]}
+};
+function pathByClock(){ const h=new Date().getHours(); return h>=4&&h<14?"rising":h>=17||h<4?"settling":"heart"; }
+function SEQ(){ const o=PATHS[st.path||"rising"].order; const seq=[QUESTIONS[0]]; o.forEach(c=>QUESTIONS.filter(q=>q.center===c).forEach(q=>seq.push(q))); return seq; }
+
+/* Power Yoga Diet Clock, the Evolve Earth pattern for rituals and ceremonies (Dec 19). Six four-hour windows,
+   each ruled by one element, morning and night alike. Plain elemental words only. */
+const WINDOWS = [
+  {from:2,to:6,el:"wind",name:"Wind before dawn",day:"Light and clear. The best hours for spirit practice.",night:false},
+  {from:6,to:10,el:"earth",name:"Earth morning",day:"Steady and slow. Move the body to wake it; a light breakfast.",night:false},
+  {from:10,to:14,el:"fire",name:"Fire midday",day:"Digestion and focus are strongest. Eat the main meal and do the hard thing.",night:false},
+  {from:14,to:18,el:"wind",name:"Wind afternoon",day:"Quick and creative. Make, talk and move, then ground yourself.",night:false},
+  {from:18,to:22,el:"earth",name:"Earth evening",day:"Slow down. Warm food, soft light, early rest.",night:true},
+  {from:22,to:26,el:"fire",name:"Fire night",day:"The body repairs and digests the day in sleep. Be asleep.",night:true}
+];
+function windowNow(d=new Date()){ let h=d.getHours()+d.getMinutes()/60; if(h<2) h+=24; return WINDOWS.find(w=>h>=w.from&&h<w.to)||WINDOWS[1]; }
+/* The chakra week (from the Spirit Clock): Monday root to Sunday crown. */
+const WEEKDAY = {1:["root","Rooted Earth"],2:["sacral","Living Waters"],3:["solar","Inner Sun"],4:["heart","Open Heart"],5:["throat","Clear Voice"],6:["thirdeye","Open Sight"],0:["crown","Crown of Unity"]};
+/* The seven bells of the Spirit Clock, with the part of you each speaks to. */
+const BELLS = [
+  {at:6.5,name:"Rooster",who:"the whole you",say:"Rise and shine. Before the phone, remember your immortal dreams. Breathe down into your feet."},
+  {at:6.6,name:"Spirit walk",who:"the body",say:"Walk barefoot if you can. No phone in your hand. Let the land speak first."},
+  {at:7.2,name:"One long practice",who:"the spirit",say:"Go deep, not wide. When it ends, sit one more minute. That minute is yours."},
+  {at:9,name:"Work as offering",who:"the inner father",say:"Do the one hard thing first. Who does this work serve today?"},
+  {at:12.5,name:"Midday play",who:"the inner child",say:"Your inner child wants out. Laugh once before you go back in."},
+  {at:18.5,name:"Evening nourishing",who:"the inner mother",say:"You don't have to earn rest. The day already made room for it."},
+  {at:21.5,name:"Night bell",who:"the whole you",say:"Lay it all down. Three thank-yous out loud. Good night, beloved."}
+];
+function bellNow(d=new Date()){ const h=d.getHours()+d.getMinutes()/60; let b=BELLS[BELLS.length-1]; BELLS.forEach(x=>{ if(h>=x.at) b=x; }); return b; }
+/* Body type and mind type: the lower centers read the body, the upper centers read the mind. */
+function typeOf(res,centers){ const sc={earth:0,water:0,fire:0,wind:0}; centers.forEach(c=>{ ["now","then"].forEach((t,i)=>{ const x=res[t][c]; if(x&&x.el) sc[x.el]+=x.ch*(i?0.5:1); }); }); const top=ORDER.slice().sort((a,b)=>sc[b]-sc[a])[0]; return sc[top]>0?top:null; }
+/* How a guide meets each mind type in ritual and ceremony: respond from a deeper level, at their level. */
+const MEET = {
+  earth:"Warm and patient. Invite movement before words, and give them time to arrive.",
+  fire:"Cool and honest. Give them a real role, then ask them to set it down at the end.",
+  wind:"Slow and simple. Ground them with rhythm, touch and one clear instruction at a time.",
+  water:"A steady container. Clear start and end times, and permission to feel without fixing."
+};
+const NEXT_UP = {threshold:"root",root:"sacral",sacral:"solar",solar:"heart",heart:"throat",throat:"thirdeye",thirdeye:"crown",crown:"full"};
+
+/* Free-text answers: read for an element; if unclear, the player picks the closest. */
+const KEYS = {
+  earth:/heav|numb|stuck|tired|flat|slow|frozen|freez|avoid|bored|lazy|stuck|shut|closed|depress|nothing lands|blank/i,
+  fire:/ang|mad|rage|hot|frustr|control|push|unfair|irrit|annoy|fight|resent|burn|driven|compet|furious/i,
+  wind:/anx|worr|scatter|racing|busy|overthink|restless|nervous|spin|distract|scroll|can'?t focus|ungrounded|panic/i,
+  water:/sad|cry|tear|lonel|miss|grief|griev|overwhelm|flood|cling|emotion|long|ache|hurt|heartbr/i,
+  clear:/fine|good|great|calm|peace|ok\b|okay|clear|light|happy|grateful|content|steady|balanced/i
+};
+
+/* Ten Principle Rounds: Laugh, Look, Bless. Played alone; the blessing stays private. */
+const ROUNDS = [
+  {c:"root", p:"Don't Grab or Hoard",
+   laugh:"Hold a pretend worry yard sale. Price each worry out loud like an auctioneer: \"One slightly used fear of being broke, going once, going twice…\"",
+   look:"What are you holding onto out of fear, not love?",
+   opts:["Old things I can't let go of","Control over how it all turns out","Backup plans for my backup plans","A person or a feeling I'm afraid to lose"],
+   bless:"Write one line blessing the thing you're ready to release."},
+  {c:"root", p:"Be Content",
+   laugh:"Complain about your week as an opera singer. Then sing three thank-yous in the very same voice.",
+   look:"What do you tell yourself would finally make you happy?",
+   opts:["When everything is secure","When I've finally won","When I find the next thing","When someone finally loves me right"],
+   bless:"Write three things you have now that a younger you once prayed for."},
+  {c:"sacral", p:"Use Your Energy Wisely",
+   laugh:"Rate today's scrolling like a fancy wine critic: \"Notes of envy, a long finish of regret.\"",
+   look:"Where does your life force leak?",
+   opts:["Numbing out","Overworking","Screens and scattered tabs","Other people's moods"],
+   bless:"Name the one leak you'll plug for seven days, and bless your energy coming home."},
+  {c:"sacral", p:"Keep It Clean",
+   laugh:"Open your messiest drawer and narrate it like a temple tour guide: \"And here, the sacred tangle of chargers.\"",
+   look:"What clutter, inside or out, keeps you from feeling clear?",
+   opts:["Stuff I keep","Old grudges","Unfinished plans","Old feelings"],
+   bless:"Clear one small space, then write a blessing for the room you made."},
+  {c:"solar", p:"Burn Bright",
+   laugh:"Narrate the hard thing you're avoiding like a sports announcer: \"And they're approaching the inbox… the crowd goes wild!\"",
+   look:"Which promise to yourself is slipping?",
+   opts:["The one I keep postponing","The one I keep overdoing","The one I keep swapping for a new one","The one I dropped to help someone else"],
+   bless:"Write the promise as a blessing, and check in with yourself about it tomorrow."},
+  {c:"solar", p:"Don't Take What Isn't Given",
+   laugh:"Give a dramatic award-show speech while returning something you \"borrowed\", even if it's just a pen.",
+   look:"What have you taken that wasn't fully given?",
+   opts:["Time I didn't give back","Credit I claimed","Attention I grabbed","Comfort I leaned on too hard"],
+   bless:"Write who you'll give back to, and what: thanks, credit or time."},
+  {c:"heart", p:"Do No Harm",
+   laugh:"Insult a houseplant very lovingly: \"You leafy show-off. I adore you.\"",
+   look:"Who have you hurt lately, even a little, even yourself?",
+   opts:["Someone I went cold on","Someone I snapped at","Someone I forgot","Myself, by giving too much"],
+   bless:"Write the kind thing you've held back. Keep it, or say it when you're ready."},
+  {c:"throat", p:"Tell the Truth",
+   laugh:"Tell the mirror two truths and one ridiculous lie about your day. Try to keep a straight face.",
+   look:"Where have you been rounding off the truth?",
+   opts:["I stay quiet","I exaggerate to win","I over-explain","I say yes when I mean no"],
+   bless:"Write one true thing you've been rounding off, and bless your voice for carrying it."},
+  {c:"thirdeye", p:"Know Yourself",
+   laugh:"Describe your worst habit like a nature documentary: \"Here we see the human, opening the fridge for the fourth time…\"",
+   look:"Which pattern keeps coming back?",
+   opts:["I wait too long","I push too hard","I start and don't finish","I give myself away"],
+   bless:"Write what you'd tell a dear friend with this exact pattern. Then give it to yourself."},
+  {c:"crown", p:"Surrender to Something Bigger",
+   laugh:"Let a coin decide one tiny thing today, and obey it cheerfully.",
+   look:"Where are you gripping control?",
+   opts:["My routine","The outcome","Every possibility","Someone else's choices"],
+   bless:"Hand one thing over to something bigger. Write it down and bless it on its way."}
+];
+
+/* Practices per center and element (from the version 2 matrix, plain words). */
+const PRACTICE = {
+  threshold:{earth:"Drop barefoot to the floor, sigh out loud three times, and gently shake your whole body.",fire:"Long loud exhales, shake out your arms and legs, cool water on your wrists and face.",wind:"Lie on the floor with your hands on your belly and sigh slowly ten times.",water:"Feet on the floor, three strong supported sighs, then one small useful task."},
+  root:{earth:"Barefoot squats held for a breath, brisk breathing, then shake your legs loose.",fire:"Slow low lunges, breathing in for 4 and out for 8, with bare feet on the ground.",wind:"Slow sun-to-earth bows, then sit very still with something heavy on your lap.",water:"Slow squats, then set one clean daily rhythm: same meal, sleep and money-check time."},
+  sacral:{earth:"Spinal waves and fluid hip circles to a drum beat.",fire:"Cooling hip openers on the floor and soft belly breathing.",wind:"Slow continuous movement with soft eyes, pelvis heavy on the floor.",water:"Hip circles on a firm floor, then one purposeful 3-minute creative act."},
+  solar:{earth:"Core holds and a strong warrior stance with a clear spoken exhale.",fire:"Hold a strong pose for a minute, then surrender flat on the floor for a full minute.",wind:"One balancing warrior pose, done ten times slowly with single focus.",water:"Warrior holds, saying one clear yes or no on each exhale."},
+  heart:{earth:"A supported chest opener over a pillow, gazing at the sky, breathing in gratitude.",fire:"Melt your chest toward the floor; breathe in for 5 and out for 5.",wind:"Hands on heart, seated, breathing into your back body.",water:"Hands on heart, then one act of care for yourself before you give to anyone."},
+  throat:{earth:"Hum, loosen your jaw and neck, then tone one long open sound.",fire:"Sit in silence, breathe in over a curled tongue, and simply listen.",wind:"Hum one long low tone, then rest on a single point of focus.",water:"Hum from the belly, then say one true sentence out loud and stop."},
+  thirdeye:{earth:"Breathe through one nostril at a time, then gaze at the horizon with a tall spine.",fire:"Soft wide-angle eyes in a balance pose, then rest forehead to the floor.",wind:"Eyes closed, barefoot balance, tracking sensation instead of thought.",water:"Eyes-closed balance, then write one clear next step."},
+  crown:{earth:"Sit upright in silence and picture roots reaching up into a wide sky.",fire:"Lie down and let the floor carry every ounce of your weight.",wind:"Slow barefoot walking, feeling every shift of your feet on the earth.",water:"Sit in silence with roots down, then do one small act of service."}
+};
+const NOURISH = {earth:"light, warm, gently spiced food; skip the heavy starches today",fire:"cooling, hydrating food and no stimulants after noon",wind:"warm, simple, regular meals eaten sitting down",water:"warm, grounding food at regular times; go easy on sugar"};
+
+/* Gift Wheel of 64 (plan, Dec 9 names): the 64 six-line figures in Shao Yong's binary order (public domain),
+   laid around the star zodiac from 0 degrees, 5.625 degrees each, 6 lines each. Our own fresh words: Knot, Medicine, Gift. */
+const GIFTS = [
+  {"name": "The Open Field", "knot": "Waiting for someone else to say what to do.", "medicine": "Say yes to the task right in front of you.", "gift": "Quiet devotion that helps everything around you grow."},
+  {"name": "The Falling Leaves", "knot": "Clinging to what is already falling away.", "medicine": "Let it drop. Rest until the new shoot shows.", "gift": "Trust in endings, and the room they make."},
+  {"name": "The Gathering Well", "knot": "Trying to belong by pleasing everyone.", "medicine": "Find your few people and show up for them.", "gift": "Loyalty that holds a whole circle together."},
+  {"name": "The High Tower", "knot": "Watching life from above instead of living it.", "medicine": "Look closely at one thing today, then act.", "gift": "A clear view that helps others see themselves."},
+  {"name": "The Drumbeat", "knot": "Big excitement that fizzles before the work.", "medicine": "Set one small rhythm and keep it for a week.", "gift": "Joy that gets a whole room moving."},
+  {"name": "The Rising Sun", "knot": "Waiting to be noticed before you shine.", "medicine": "Do good work in the open and let it speak.", "gift": "Steady light that rises without pushing."},
+  {"name": "The Gathering", "knot": "Crowds and plans that drift without a center.", "medicine": "Name what you are gathering for, out loud.", "gift": "The power to bring the right people together."},
+  {"name": "The Closed Gate", "knot": "Feeling stuck and blaming the gate.", "medicine": "Keep your own house in order while you wait.", "gift": "Inner calm that does not need the world to open first."},
+  {"name": "The Quiet Valley", "knot": "Hiding your gifts so no one feels small.", "medicine": "Let your work show, and give the credit freely.", "gift": "Humble strength that people trust."},
+  {"name": "The Still Mountain", "knot": "Restless legs and a mind that won't stop.", "medicine": "Sit still for three breaths before you decide.", "gift": "Deep stillness that calms everyone near you."},
+  {"name": "The Steep Pass", "knot": "Pushing harder against a wall that won't move.", "medicine": "Turn around, ask for help, find the side path.", "gift": "Wisdom about when to stop and regroup."},
+  {"name": "The Slow Tree", "knot": "Wanting it all to happen right now.", "medicine": "Take the next small step, then the next.", "gift": "Growth that lasts because it was never rushed."},
+  {"name": "The Small Bird", "knot": "Reaching too high and too far, too soon.", "medicine": "Fly low. Do small things very well.", "gift": "Care for details that keeps everyone safe."},
+  {"name": "The Traveler", "knot": "Never landing, always passing through.", "medicine": "Be a kind guest wherever you are today.", "gift": "Lightness that makes every place feel like home."},
+  {"name": "The Gentle Pull", "knot": "Chasing what you want instead of drawing it in.", "medicine": "Soften, listen, and let it come toward you.", "gift": "A warmth that attracts without grabbing."},
+  {"name": "The Wise Step Back", "knot": "Staying in a fight that is already lost.", "medicine": "Step back with grace, not in anger.", "gift": "Knowing when leaving is the strongest move."},
+  {"name": "The Gathered Many", "knot": "Leading by force or not leading at all.", "medicine": "Lead with a clear reason others can believe in.", "gift": "The kind of leadership people follow gladly."},
+  {"name": "The Young Student", "knot": "Pretending you already know.", "medicine": "Ask one honest beginner's question.", "gift": "A beginner's mind that keeps learning forever."},
+  {"name": "The Deep Water", "knot": "Drowning in the same fear again and again.", "medicine": "Keep moving like water, one honest step at a time.", "gift": "Courage that has been through the dark and came back."},
+  {"name": "The Melting Ice", "knot": "Holding a grudge until it freezes you.", "medicine": "Warm it with a kind word or a shared meal.", "gift": "The gift of thawing what was stuck between people."},
+  {"name": "The Untying", "knot": "Living tangled in an old knot long after it mattered.", "medicine": "Forgive quickly, then go on with your day.", "gift": "Release that frees you and everyone around you."},
+  {"name": "Almost There", "knot": "Giving up one step from the finish.", "medicine": "Slow down and finish the last part with care.", "gift": "The patience to bring things all the way home."},
+  {"name": "The Dry Lake", "knot": "Feeling drained and unheard.", "medicine": "Speak less, rest more, keep your faith.", "gift": "A spirit that stays bright even in a dry season."},
+  {"name": "The Disagreement", "knot": "Needing to win every argument.", "medicine": "Stop at the point where you are still kind.", "gift": "Peace made from honest words, not from winning."},
+  {"name": "The Sprout", "knot": "Doubting you can grow from where you are.", "medicine": "Take one small upward step every day.", "gift": "Quiet growth that becomes unstoppable."},
+  {"name": "The Repair", "knot": "Ignoring what has slowly gone wrong.", "medicine": "Fix one old thing with care this week.", "gift": "Healing what the past left broken."},
+  {"name": "The Village Well", "knot": "Running dry because you give and never refill.", "medicine": "Go back to your source and drink first.", "gift": "Being a deep well that never runs out."},
+  {"name": "The Soft Wind", "knot": "Quietly giving in, then quietly resenting it.", "medicine": "Say what you want, gently, more than once.", "gift": "Gentle persistence that moves mountains over time."},
+  {"name": "The Lasting Bond", "knot": "Starting fresh again and again and never staying.", "medicine": "Keep one promise you made, even when it's dull.", "gift": "Faithfulness that makes love and work last."},
+  {"name": "The Cooking Pot", "knot": "Raw ideas that never get cooked.", "medicine": "Pick one idea and give it real heat and time.", "gift": "Turning simple things into nourishment for many."},
+  {"name": "The Bending Beam", "knot": "Carrying more than anyone could carry.", "medicine": "Set some of the load down. Ask for help.", "gift": "Strength that knows its own limits."},
+  {"name": "The Sudden Meeting", "knot": "Letting a strong pull carry you off your path.", "medicine": "Notice the pull, then choose on purpose.", "gift": "Meeting the unexpected with a clear head."},
+  {"name": "The Turning Point", "knot": "Going further down a road that isn't yours.", "medicine": "Turn around. Coming back is the brave part.", "gift": "Fresh starts you can make any day."},
+  {"name": "The Table", "knot": "Feeding yourself on scraps and screens.", "medicine": "Eat one meal today slowly, with no phone.", "gift": "Nourishing yourself and others with what is good."},
+  {"name": "The Messy Start", "knot": "Waiting for it to feel easy before you begin.", "medicine": "Begin messy. Sort it out as you go.", "gift": "Courage to start in the middle of the storm."},
+  {"name": "The Overflow", "knot": "Holding on tight so you won't run out.", "medicine": "Give something away today and watch what comes back.", "gift": "Generosity that grows the more you share."},
+  {"name": "The Thunderclap", "knot": "Shaken by every sudden change.", "medicine": "Let the jolt pass through, then laugh.", "gift": "Calm in the middle of shock."},
+  {"name": "The Clean Bite", "knot": "Avoiding the hard conversation.", "medicine": "Say the clear thing, kindly and fairly.", "gift": "Fair truth that clears the air."},
+  {"name": "The Good Follower", "knot": "Following the crowd without asking why.", "medicine": "Follow what you truly trust, and say why.", "gift": "Knowing who to follow, and when to lead."},
+  {"name": "The Innocent Heart", "knot": "Plotting outcomes instead of trusting the moment.", "medicine": "Do the right thing with no angle today.", "gift": "Simple goodness that surprises everyone."},
+  {"name": "The Hidden Lamp", "knot": "Dimming your light to stay safe.", "medicine": "Keep your light burning inside, even unseen.", "gift": "Faith that shines through dark times."},
+  {"name": "The Simple Beauty", "knot": "Polishing the surface to hide what's real.", "medicine": "Keep it simple and let the real thing show.", "gift": "Beauty that comes from honesty."},
+  {"name": "The Finished Work", "knot": "Relaxing too soon after a win.", "medicine": "Keep caring for what you've already built.", "gift": "Wisdom that keeps good things good."},
+  {"name": "The Home Fire", "knot": "Being one person at home and another outside.", "medicine": "Bring your warmth home first.", "gift": "A home that warms everyone who enters."},
+  {"name": "The Full Harvest", "knot": "Worrying about losing it while it's full.", "medicine": "Enjoy today's harvest and share it now.", "gift": "Abundance that knows how to celebrate."},
+  {"name": "The Bright Flame", "knot": "Burning so bright you burn out.", "medicine": "Feed your fire with rest and real connection.", "gift": "Clear light that helps others see."},
+  {"name": "The Shedding Skin", "knot": "Clinging to an old self that no longer fits.", "medicine": "Let one old habit go this week, on purpose.", "gift": "Brave change at exactly the right time."},
+  {"name": "The Open Circle", "knot": "Keeping people out to feel safe.", "medicine": "Invite one new person in.", "gift": "Friendship that welcomes everyone."},
+  {"name": "The Warm Approach", "knot": "Pushing for closeness too fast.", "medicine": "Come close slowly, with kindness.", "gift": "A presence that makes people feel safe."},
+  {"name": "The Simple Bowl", "knot": "Wanting more of everything.", "medicine": "Let go of one extra thing today.", "gift": "Contentment that makes life feel full."},
+  {"name": "The Riverbank", "knot": "No limits, then a flood.", "medicine": "Set one gentle limit and keep it.", "gift": "Healthy boundaries that let life flow."},
+  {"name": "The True Center", "knot": "Saying what people want to hear.", "medicine": "Speak from your true center, even softly.", "gift": "Sincerity that people feel before you speak."},
+  {"name": "The Guest in a New House", "knot": "Trying to take a place before it is yours.", "medicine": "Be patient and kind while you learn the ways of the house.", "gift": "Grace in new beginnings."},
+  {"name": "The Two Flames", "knot": "Seeing every difference as a fight.", "medicine": "Find one small thing you agree on.", "gift": "Bridging opposites with respect."},
+  {"name": "The Shared Joy", "knot": "Needing others to make you happy.", "medicine": "Share one joy today, freely.", "gift": "Joy that spreads from person to person."},
+  {"name": "The Careful Step", "knot": "Rushing into danger without care.", "medicine": "Step carefully and stay polite, even when it's tense.", "gift": "Courage with good manners."},
+  {"name": "The Peaceful Meeting", "knot": "Taking good times for granted.", "medicine": "Give thanks out loud for one good thing.", "gift": "Harmony that lifts everyone."},
+  {"name": "The Stored Strength", "knot": "Spending your power the moment you have it.", "medicine": "Hold back, learn, and store your strength.", "gift": "Great power that is used wisely."},
+  {"name": "The Patient Cloud", "knot": "Forcing the rain before it is ready.", "medicine": "Wait calmly and eat well while you wait.", "gift": "Trust in perfect timing."},
+  {"name": "The Gentle Restraint", "knot": "Fretting over small delays.", "medicine": "Tend the small things while the big thing ripens.", "gift": "Patience that gathers strength."},
+  {"name": "The Great Strength", "knot": "Using strength to push people around.", "medicine": "Use your power only for what is right.", "gift": "Strength guided by kindness."},
+  {"name": "The Shining Treasure", "knot": "Holding wealth tight and fearing to lose it.", "medicine": "Share your gifts and stay humble.", "gift": "Abundance that blesses many."},
+  {"name": "The Breakthrough", "knot": "Holding back the truth too long.", "medicine": "Say it clearly and without anger.", "gift": "Breakthroughs that clear the way for everyone."},
+  {"name": "The Creative Sky", "knot": "Forcing your will on everything.", "medicine": "Create something today just for the joy of it.", "gift": "Creative power that brings new life."}
+];
+const DOORS = {
+  sun:{name:"Sun Gift", line:"What you came here to shine."},
+  moon:{name:"Moon Need", line:"What you need to feel safe and fed."},
+  seed:{name:"Seed Moon", line:"What you came here to heal."},
+  rising:{name:"Rising Door", line:"How you meet the world. It opens once your birth time and town are added."}
+};
+/* Daily Crossing (plan): one small puzzle a day. Same map for everyone, nobody can lose. */
+const CROSS = {
+  intro:"Cross from Root to Crown, one stone per center. Stones that match today's sky or your medicine drop a petal. You can't lose, and the map is the same for everyone today.",
+  done:"Crossed. Come back tomorrow for a new map.",
+  sky:"Sky stone. A petal lands.",
+  med:"Medicine stone. A petal lands.",
+  both:"Sky and medicine at once. Two petals.",
+  same:["Your usual element. Comfortable, right?","Old habit, new step. No harm done.","Familiar ground. Wave at it and keep going."],
+  other:["A curious step. The path likes curiosity.","Not a petal, still a step. Every step counts.","Interesting choice. Keep crossing."]
+};
+/* Healing hub content (Dec 24 2026): the 100 ideas and vault finds that fit a single player. Plain words, for any player. */
+const HEAVY = [
+  {f:"Anxious", c:"thirdeye", e:"wind"}, {f:"Numb", c:"root", e:"earth"}, {f:"Can't forgive", c:"heart", e:"fire"},
+  {f:"Unheard", c:"throat", e:"water"}, {f:"Can't sleep", c:"crown", e:"wind"}, {f:"Angry", c:"solar", e:"fire"},
+  {f:"Lonely", c:"heart", e:"water"}, {f:"Stuck", c:"root", e:"earth"}, {f:"Overwhelmed", c:"crown", e:"wind"},
+  {f:"Restless", c:"sacral", e:"wind"}, {f:"Burned out", c:"solar", e:"fire"}, {f:"Joyless", c:"sacral", e:"earth"}
+];
+const HEALCOPY = {
+  heavyAsk:"What's heavy today?",
+  heavyLead:"Pick the word closest to it. This is a guess at where it sits, not a diagnosis.",
+  more:"Is there more?",
+  moreLead:"Take one breath and ask yourself again. Whatever comes, write it down or just notice it.",
+  bodyAsk:"Where do you feel it?",
+  bodyLead:"Tap the place in the body. Each center has its own tone.",
+  fireTitle:"Fire check",
+  fireLead:"Anger is energy. Let it move, then cool it, then see how hot it is now.",
+  fire1:"Let it out. Tap the ember as fast as you like, or growl into a pillow.",
+  fire2:"Cool it. Breathe in as the circle grows, out as it shrinks. Three slow rounds.",
+  fire3:"How hot is it now?",
+  fireDone:"Cooled. Fire is a gift when it's yours to steer.",
+  cardsTitle:"Practice cards",
+  cardsLead:"One small practice at a time. Each one you do lands a petal and keeps your streak.",
+  locked:"Deeper cards open after 7 days of practice. Gentler first, deeper later.",
+  helpTitle:"If it feels like too much",
+  help:"This game is for fun and reflection. It is not medical or mental health care. If you are in danger or thinking about ending your life, call your local emergency number now. In the United States, call or text 988 for the Suicide and Crisis Lifeline. Anywhere else, findahelpline.com lists free lines near you.",
+  privacy:"Free to play. Your answers stay on this device. Nothing is sent anywhere.",
+  funAsk:"Was that fun?",
+  reportTitle:"Your soul report",
+  reportNone:"Play once and come back after your weekly re-check. Your report shows what moved.",
+  shareAsk:"What's your Soul Signature?",
+  shareFind:"Find yours, free",
+  recheckDue:"A month has passed. Time for a fresh re-check."
+};
+const CARDS = [
+  {id:"cool", c:"heart", t:"The cool-down breath", d:"One hand on your belly, one on your heart. Breathe out \"shhh\" three times into the belly, then \"haaa\" three times from the heart."},
+  {id:"feet", c:"root", t:"Feel your feet", d:"In your head? Press both feet into the floor and count five things you can feel right now."},
+  {id:"letter", c:"throat", t:"The unsent letter", d:"Write to someone who hurt you. Say all of it. End with one line of blessing. Don't send it."},
+  {id:"bless3", c:"heart", t:"Bless three", d:"Tonight, bless three people by name. Make one of them someone you struggle with."},
+  {id:"listen5", c:"throat", t:"Five-step listening", d:"Next time someone talks: pause before you speak, soften your eyes, feel your own heartbeat, listen under the words, answer from stillness."},
+  {id:"winwin", c:"solar", t:"Win for both", d:"Think of one conflict. Write what the other side truly needs. Then find one step that gives you both something."},
+  {id:"kind", c:"heart", t:"One loving message", d:"Send one unexpected kind message today, to anyone, with no reply needed."},
+  {id:"force", c:"sacral", t:"Inviting or forcing?", d:"Before your next ask, check: am I inviting this, or forcing it? Soften it once."},
+  {id:"rescue", c:"solar", t:"Element rescue", d:"Name the element you're running too high and the one running low. Do two minutes of something that brings the low one up."},
+  {id:"lens", c:"thirdeye", t:"The wide lens", d:"Look at today's worry from ten years out. Write what that older you would say."},
+  {id:"story", c:"thirdeye", t:"Fact or story?", d:"Write one thing that happened, plain fact. Then write the story you told about it. Notice the gap."},
+  {id:"child", c:"sacral", t:"Morning guide: the inner child", d:"Before the phone, remember one dream or one thing you're looking forward to. Smile at it."},
+  {id:"mother", c:"heart", t:"Morning guide: the inner mother", d:"Put a hand on your chest and say one kind sentence to yourself, the way a loving mother would."},
+  {id:"father", c:"root", t:"Morning guide: the inner father", d:"Choose one clear thing you'll protect today: your time, your rest, or your word."},
+  {id:"hook1", c:"root", t:"Unhooking: the old fear", d:"Name one fear you were handed down, not chosen. Say: this was given to me, and I can set it down. Breathe out slowly.", deep:true},
+  {id:"hook2", c:"heart", t:"Unhooking: the old wound", d:"Remember one old hurt that still pulls. Ask: what did I need then? Give yourself a little of it now.", deep:true},
+  {id:"hook3", c:"throat", t:"Unhooking: the swallowed word", d:"Write the sentence you were taught not to say. Read it aloud once, gently, alone.", deep:true}
+];
+const PROMPTS = ["What's really going on right now?","What am I carrying that isn't mine?","What would feel like enough today?","Who do I want to thank, and why?","Where did I feel most alive this week?","What am I ready to let go of?","What does my body want me to know?"];
+/* Elemental allies grow with petals (playful, for the inner child). Named for the medicine element the player needs. */
+const ALLIES = {
+  earth:["Bear cub","Bear","Mountain bear","Golden bear"],
+  water:["Otter pup","Otter","Dolphin","Whale"],
+  fire:["Fox kit","Fox","Fire fox","Sun lion"],
+  wind:["Sparrow","Hawk","Eagle","Phoenix"]
+};
+const MOON = {
+  "New moon":"Plant one small intention and say it out loud.",
+  "Waxing crescent":"Add one small thing that helps your intention grow.",
+  "First quarter":"Push through one small obstacle today.",
+  "Waxing gibbous":"Fine-tune: what would make it a little better?",
+  "Full moon":"Let one thing go: a habit, a grudge, a drawer of clutter. Give thanks out loud.",
+  "Waning gibbous":"Share something you learned this month.",
+  "Last quarter":"Clear one space and forgive one small thing.",
+  "Waning crescent":"Rest. Do less, sleep early, listen inward."
+};
+const BADGES = [[7,"7-Day Flame"],[30,"30-Day Sun"],[108,"108-Day Lotus"]];
+const TONES = {threshold:110, root:130.81, sacral:146.83, solar:164.81, heart:174.61, throat:196, thirdeye:220, crown:246.94};
+/* Center Web (from the plan): neighbors 0.5, mirrors across the Heart 0.3, Heart to all 0.2. */
+const BODY_LINE = ["root","sacral","solar","heart","throat","thirdeye","crown"];
+const LINKS = {}; BODY_LINE.forEach(c=>LINKS[c]={});
+function link(a,b,w){ LINKS[a][b]=Math.max(LINKS[a][b]||0,w); LINKS[b][a]=Math.max(LINKS[b][a]||0,w); }
+for(let i=0;i<6;i++) link(BODY_LINE[i],BODY_LINE[i+1],.5);
+link("root","crown",.3); link("sacral","thirdeye",.3); link("solar","throat",.3);
+BODY_LINE.forEach(c=>{ if(c!=="heart") link("heart",c,.2); });
+const WEB_WHY = {
+  "root>sacral":"When safety feels shaky, pleasure can't relax.","sacral>root":"When joy is stuck, the body forgets it is safe.",
+  "sacral>solar":"Without fuel from feeling, willpower runs on fumes.","solar>sacral":"When you push too hard, play is the first thing cut.",
+  "solar>heart":"A will that runs hot leaves little room to be soft.","heart>solar":"A closed heart makes every task a fight.",
+  "heart>throat":"What the heart can't feel, the voice can't say.","throat>heart":"Words held back sit on the chest.",
+  "throat>thirdeye":"Unspoken truth fogs the inner sight.","thirdeye>throat":"When you can't see clearly, you can't say it clearly.",
+  "thirdeye>crown":"Too much thinking crowds out the sense of something bigger.","crown>thirdeye":"Without trust in something larger, the mind tries to run everything.",
+  "root>crown":"Spirit needs ground: when the base wobbles, the sky feels far away.","crown>root":"When you feel cut off from something larger, safety becomes all on you.",
+  "sacral>thirdeye":"Clear sight needs free feeling.","thirdeye>sacral":"An overthinking mind can't enjoy anything.",
+  "solar>throat":"A true voice needs a steady fire.","throat>solar":"Swallowed words turn into pressure in the belly."
+};
+const webWhy=(s,j)=>WEB_WHY[s+">"+j]||(s==="heart"?"The Heart joins everything; when it tightens, every center feels it.":"The Heart joins everything; when another center tightens, the Heart carries it.");
+
+/* Origin Imprint: 27 Star Houses (plain names from the plan), Life Chapters, Daily Sky. */
+const HOUSES = ["The Swift Healer","The Bearer","The Blade of Fire","The Red Garden","The Seeking Deer","The Storm Tear","The Returning Light","The Nourisher","The Coiled Serpent","The Ancestors' Throne","The Resting Lover","The Faithful Friend","The Skilled Hand","The Bright Jewel","The Free Wind","The Forked Branch","The Devoted Lotus","The Elder Sibling","The Root","The Unbeaten Wave","The Lasting Victory","The Listening Ear","The Drum","The Hundred Healers","The Fierce Fire","The Deep Calm","The Shepherd Home"];
+const CHAPTERS = [ /* classical order; ruler names stay in the engine */
+  {r:"ketu",y:7,name:"The Letting Go",c:"threshold"},{r:"venus",y:20,name:"The Lover",c:"root"},{r:"sun",y:6,name:"The Sovereign Light",c:"sacral"},
+  {r:"moon",y:10,name:"The Tide",c:"solar"},{r:"mars",y:7,name:"The Warrior",c:"heart"},{r:"rahu",y:18,name:"The Hunger",c:"throat"},
+  {r:"jupiter",y:16,name:"The Teacher",c:"thirdeye"},{r:"saturn",y:19,name:"The Elder",c:"crown"},{r:"mercury",y:17,name:"The Messenger",c:"full"}];
+/* Chapter-to-center map decided Dec 19 (classic root-to-crown order): the nine chapters run in their
+   fixed order through the centers from the Threshold up, root to crown, ending in Full Spectrum. One center per chapter. */
+const DAYKIND = [
+  ["Return","A home day. Put both hands on your belly and take nine slow breaths."],
+  ["Gift","Something is offered today. Say yes to one small kindness."],
+  ["Stretch","A growing day. Do one thing ten percent braver than usual."],
+  ["Ease","Go gently. Drink a warm glass of water slowly, phone down."],
+  ["Edge","A sharp day. Before you answer anyone, breathe out longer than you breathe in."],
+  ["Win","Effort pays today. Finish the smallest open task first."],
+  ["Rest","Low tide. Lie on the floor for one minute and let it hold you."],
+  ["Friend","A connection day. Message one person just to say you're glad they exist."],
+  ["Bloom","Full bloom. Notice one beautiful thing and name it out loud."]];
+
+/* ================= ENGINE ================= */
+const rad=d=>d*Math.PI/180, norm=d=>((d%360)+360)%360;
+function jd(date){ return date.getTime()/86400000 + 2440587.5; }
+function moonLon(J){ /* Meeus ch. 47, main terms; about 0.05 degree accuracy */
+  const T=(J-2451545)/36525;
+  const Lp=218.3164477+481267.88123421*T, D=297.8501921+445267.1114034*T, M=357.5291092+35999.0502909*T,
+        Mp=134.9633964+477198.8675055*T, F=93.2720950+483202.0175233*T, E=1-0.002516*T;
+  const s=(x)=>Math.sin(rad(x));
+  const l=6.288774*s(Mp)+1.274027*s(2*D-Mp)+0.658314*s(2*D)+0.213618*s(2*Mp)-0.185116*E*s(M)-0.114332*s(2*F)
+   +0.058793*s(2*D-2*Mp)+0.057066*E*s(2*D-M-Mp)+0.053322*s(2*D+Mp)+0.045758*E*s(2*D-M)-0.040923*E*s(M-Mp)
+   -0.034720*s(D)-0.030383*E*s(M+Mp)+0.015327*s(2*D-2*F)-0.012528*s(Mp+2*F)+0.010980*s(Mp-2*F)+0.010675*s(4*D-Mp)
+   +0.010034*s(3*Mp)+0.008548*s(4*D-2*Mp)-0.007888*E*s(2*D+M-Mp)-0.006766*E*s(2*D+M)-0.005163*s(D-Mp)
+   +0.004987*E*s(D+M)+0.004036*E*s(2*D-M+Mp);
+  return norm(Lp+l);
+}
+function sunLon(J){ const T=(J-2451545)/36525, L0=280.46646+36000.76983*T, M=357.52911+35999.05029*T;
+  const Cc=(1.914602-0.004817*T)*Math.sin(rad(M))+0.019993*Math.sin(rad(2*M))+0.000289*Math.sin(rad(3*M));
+  return norm(L0+Cc); }
+function ayan(J){ const T=(J-2451545)/36525; return 23.85306+1.39694*T; } /* Lahiri, about 24 degrees 13 minutes in 2026 */
+const star=(lon,J)=>norm(lon-ayan(J));
+const H=360/27;
+function houseOf(J){ const m=star(moonLon(J),J); return {i:Math.floor(m/H), q:Math.floor((m%H)/(H/4))+1, frac:(m%H)/H, lon:m}; }
+function seedMoon(J){ /* last new or full moon before birth */
+  const el=j=>norm(moonLon(j)-sunLon(j)); let j=J, prev=el(j);
+  for(let k=0;k<70;k++){ j-=0.25; const e=el(j);
+    if(prev<e && prev<30) return {kind:"New", J:j, h:houseOf(j)};          /* crossed 0 going back */
+    if(prev>=180 && e<180) return {kind:"Full", J:j, h:houseOf(j)};
+    prev=e; }
+  return null;
+}
+function lifeChapter(birthJ, h){
+  const start=h.i%9, yr=365.25; let t=birthJ, now=jd(new Date());
+  let k=start, len=CHAPTERS[k].y*(1-h.frac);
+  while(t+len*yr<now){ t+=len*yr; k=(k+1)%9; len=CHAPTERS[k].y; }
+  const major=CHAPTERS[k]; let full=major.y, mStart=t-(major.y-len)*yr; /* first chapter may be partial */
+  let s=mStart, si=k, sub=null;
+  for(let n=0;n<9;n++){ const sl=full*CHAPTERS[si].y/120*yr; if(s+sl>now){ sub={...CHAPTERS[si], end:new Date((s+sl-2440587.5)*86400000)}; break;} s+=sl; si=(si+1)%9; }
+  return {major, sub, end:new Date((t+len*yr-2440587.5)*86400000)};
+}
+function dayKind(birthHouse){ const n=new Date(); n.setHours(12,0,0,0); const h=houseOf(jd(n)); return {k:DAYKIND[norm(h.i-birthHouse)%9], today:h}; }
+
+function giftAt(lon){ const k=Math.floor(norm(lon)/5.625)%64; return {i:k, line:Math.floor((norm(lon)%5.625)/0.9375)+1, g:GIFTS[k]}; }
+function lines64(n){ return [1,2,3,4,5,6].map(i=>(n>>(6-i))&1); } /* bottom line first */
+function figSvg(n,on){ const L=lines64(n); return `<svg viewBox="0 0 40 46" width="30" height="34" aria-hidden="true">${L.map((b,i)=>{ const y=40-i*7.2, c=(i+1)===on?"var(--gold)":"var(--ink-soft)"; return b?`<rect x="2" y="${y}" width="36" height="4" rx="1" fill="${c}"/>`:`<rect x="2" y="${y}" width="15" height="4" rx="1" fill="${c}"/><rect x="23" y="${y}" width="15" height="4" rx="1" fill="${c}"/>`; }).join("")}</svg>`; }
+function rnd(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function todayKey(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function crossMap(key){ const r=rnd(Number(key.replace(/-/g,""))); return BODY_LINE.map(()=>[0,1,2,3].map(()=>ORDER[Math.floor(r()*4)])); }
+function skyElement(){ const n=new Date(); n.setHours(12,0,0,0); return ORDER[houseOf(jd(n)).i%4]; }
+function dayKeyOf(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function moonPhase(d=new Date()){ const J=jd(d), e=norm(moonLon(J)-sunLon(J)); const n=["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"]; return {name:n[Math.floor(((e+22.5)%360)/45)], e}; }
+function sigDigits(res){ return BODY_LINE.map(c=>{ const n=res.now[c]; if(!n||!n.el||!n.ch) return 5; return (n.el==="earth"||n.el==="water") ? Math.max(0,5-Math.round(n.ch*5/3)) : Math.min(9,5+Math.round(n.ch*4/3)); }); }
+function sigCode(res){ return sigDigits(res).join(""); }
+function sigKey(res){ return res.allClear?"full.clear.balanced":`${res.primary}.${res.dom}.${EL[res.dom].state}`; }
+let AC=null;
+function tone(f,dur=.6,vol=.18,at=0){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime+at, o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.04); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+dur+.05); }catch(e){} }
+function practiceDays(){ return Object.keys(st.pdays||{}).sort(); }
+function streak(){ const d=new Date(); if(!(st.pdays||{})[dayKeyOf(d)]) d.setDate(d.getDate()-1); let n=0; while((st.pdays||{})[dayKeyOf(d)]){ n++; d.setDate(d.getDate()-1); } return n; }
+function allyOf(res){ const el=(COUNTER[res.dom]||["earth"])[0], p=Object.values(st.petals||{}).reduce((a,b)=>a+b,0), s=p>=60?3:p>=30?2:p>=10?1:0; return {el,name:ALLIES[el][s],stage:s+1}; }
+const DISTRESS=/suicid|kill myself|end my life|end it all|self.?harm|hurt myself|want to die|don'?t want to live/i;
+const PUBLIC=!!document.querySelector('meta[name="ee-public"]');
+const PLAY_URL=(document.querySelector('meta[name="ee-play-url"]')||{}).content||"https://evolveearth.com/soul-signature/";
+function analyze(answers){
+  const then={}, now={}; CENTERS.forEach(c=>{then[c]={ch:0,el:null}; now[c]={ch:0,el:null};});
+  answers.forEach(a=>{ (a.time==="then"?then:now)[a.center]={ch:a.el?a.v:0, el:a.el}; });
+  const k={}; BODY_LINE.forEach(c=>k[c]=(now[c].ch+0.35*then[c].ch)/3);
+  let primary=null,best=-1; BODY_LINE.forEach(c=>{ if(k[c]>best){best=k[c];primary=c;} });
+  const crisis=now.threshold.ch>=3; const allClear=best<=0;
+  if(crisis) primary="threshold";
+  const score={earth:0,water:0,fire:0,wind:0};
+  CENTERS.forEach(c=>{ const n=now[c]; if(n.el) score[n.el]+=(c===primary?2:.25)*n.ch; });
+  let dom=ORDER.slice().sort((a,b)=>score[b]-score[a])[0]; if(!score[dom]) dom=now[primary]?.el||"earth";
+  if(now[primary]&&now[primary].el) dom = score[now[primary].el]>=score[dom]*0.8 ? now[primary].el : dom;
+  /* Center Web: source and helper */
+  let source=null, helper=null;
+  if(primary!=="threshold" && !allClear){
+    let sv=-1; Object.entries(LINKS[primary]).forEach(([i,w])=>{ const v=w*k[i]; if(v>sv){sv=v;source=i;} });
+    if(!(sv>=0.6*k[primary]) ) source=null;
+    let hv=9; Object.keys(LINKS[primary]).forEach(i=>{ if(i!==source && k[i]<hv){hv=k[i];helper=i;} });
+  }
+  let past=null,pb=0; BODY_LINE.forEach(c=>{ if(then[c].ch>pb){pb=then[c].ch;past=c;} });
+  return {then,now,k,primary,dom,source,helper,past,crisis,allClear,score};
+}
+function classify(text){
+  for(const e of ["clear","fire","wind","water","earth"]) if(KEYS[e].test(text)) return e;
+  return null;
+}
+
+/* ================= STATE (this device only) ================= */
+const STORE="ee_soul_signature_v3";
+let st = load() || {name:"",birth:null,answers:[],idx:0,loud:2,diary:[],rounds:0,round:null};
+if(!st.uid){ st.uid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); } /* private ID, this device only: never in the address or on a card */
+function load(){ try{return JSON.parse(localStorage.getItem(STORE));}catch(e){return null;} }
+function save(){ try{localStorage.setItem(STORE,JSON.stringify(st));}catch(e){} }
+function note(kind,text){ st.diary.unshift({kind,text,at:new Date().toISOString()}); st.diary=st.diary.slice(0,60); if(!/^(Card|Diary|Intention)$/.test(kind)){ st.pdays=st.pdays||{}; st.pdays[dayKeyOf(new Date())]=1; } save(); }
+
+/* ================= MANDALA ================= */
+const cv=document.getElementById("mandala"), g=cv.getContext("2d");
+function cssColor(v){ if(!v.startsWith("var(")) return v; const n=v.slice(4,-1); return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||"#e2c27a"; }
+let spin=0, lastRes=null;
+function drawMandala(ctx,W,res,opts={}){
+  const cx=W/2, cy=W/2, R=W*0.46, gold=cssColor("var(--gold)");
+  ctx.clearRect(0,0,W,W);
+  ctx.save(); ctx.translate(cx,cy);
+  /* gold rings */
+  ctx.strokeStyle=gold; ctx.globalAlpha=.55; ctx.lineWidth=W/450;
+  [1,.82,.5].forEach(f=>{ctx.beginPath();ctx.arc(0,0,R*f,0,7);ctx.stroke();});
+  ctx.globalAlpha=.25; ctx.rotate(spin);
+  for(let i=0;i<108;i++){ const a=i/108*Math.PI*2; ctx.beginPath(); ctx.moveTo(Math.cos(a)*R*.97,Math.sin(a)*R*.97); ctx.lineTo(Math.cos(a)*R,Math.sin(a)*R); ctx.stroke(); }
+  ctx.rotate(-spin); ctx.globalAlpha=1;
+  /* petals: 8 centers, inner = then, outer = now */
+  const ans={}; (st.answers||[]).forEach(a=>ans[a.id]=a);
+  CENTERS.forEach((c,ci)=>{
+    const a0=-Math.PI/2+ci/8*Math.PI*2, cc=cssColor(C[c].color);
+    [["then",.5,.8],["now",.82,1]].forEach(([t,r0,r1])=>{
+      const q=QUESTIONS.find(q=>q.center===c&&q.time===t); if(!q) return;
+      const A=ans[q.id]; const el=A?A.el:null;
+      const fill = !A ? "rgba(128,128,128,.10)" : el ? EL[el].color : cc;
+      const alpha = !A ? 1 : el ? (0.35+0.2*A.v) : 0.9;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a0)*R*r0,Math.sin(a0)*R*r0);
+      const sp=Math.PI/8*0.92, mid=(r0+r1)/2;
+      ctx.quadraticCurveTo(Math.cos(a0-sp)*R*mid*1.05,Math.sin(a0-sp)*R*mid*1.05,Math.cos(a0)*R*r1,Math.sin(a0)*R*r1);
+      ctx.quadraticCurveTo(Math.cos(a0+sp)*R*mid*1.05,Math.sin(a0+sp)*R*mid*1.05,Math.cos(a0)*R*r0,Math.sin(a0)*R*r0);
+      ctx.globalAlpha=alpha; ctx.fillStyle=fill; ctx.fill(); ctx.globalAlpha=1;
+      ctx.strokeStyle=cc; ctx.lineWidth=W/300; ctx.stroke();
+    });
+  });
+  /* center web threads */
+  if(res && res.primary && res.primary!=="threshold" && !res.allClear){
+    const pos=c=>{const i=CENTERS.indexOf(c); const a=-Math.PI/2+i/8*Math.PI*2; return [Math.cos(a)*R*.36,Math.sin(a)*R*.36];};
+    const [px,py]=pos(res.primary);
+    if(res.source){ const [sx,sy]=pos(res.source); ctx.strokeStyle=cssColor(C[res.source].color); ctx.lineWidth=W/120; ctx.setLineDash([W/60,W/90]); ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(px,py); ctx.stroke(); ctx.setLineDash([]); }
+    if(res.helper){ const [hx,hy]=pos(res.helper); ctx.strokeStyle=gold; ctx.lineWidth=W/200; ctx.beginPath(); ctx.moveTo(hx,hy); ctx.lineTo(px,py); ctx.stroke(); }
+    CENTERS.forEach(c=>{ const [x,y]=pos(c); ctx.beginPath(); ctx.arc(x,y,c===res.primary?W/38:W/70,0,7); ctx.fillStyle=cssColor(C[c].color); ctx.fill(); });
+  }
+  /* heart seed */
+  ctx.beginPath(); ctx.arc(0,0,R*.12,0,7); const gr=ctx.createRadialGradient(0,0,0,0,0,R*.12); gr.addColorStop(0,gold); gr.addColorStop(1,"rgba(0,0,0,0)"); ctx.fillStyle=gr; ctx.fill();
+  if(opts.text){ ctx.fillStyle=gold; ctx.font=`italic 500 ${W/22}px 'Cormorant Garamond',Georgia,serif`; ctx.textAlign="center"; ctx.fillText(opts.text,0,R*.03+W/80); }
+  ctx.restore();
+}
+function tick(){ spin+=0.0009; drawMandala(g,cv.width,lastRes,{text:lastRes?C[lastRes.primary].name:""}); requestAnimationFrame(tick); }
+
+/* ================= UI ================= */
+const P=document.getElementById("panel"), HUD=document.getElementById("hud");
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+function hud(items){ HUD.innerHTML=items.map(t=>`<span>${esc(t)}</span>`).join(""); }
+function cap(t,s){ document.getElementById("cap-t").textContent=t; document.getElementById("cap-s").textContent=s; }
+
+/* Shared Soul Signature profile (Dec 19): with the player's yes, one small profile that Evolve Earth's other sites can
+   read after a Google sign-in, so each site listens first and answers at the player's level. Never for Closing Claims or
+   PrepRestore. In this preview it is saved on this device only; the shared version needs the evolveearth.com sign-in. */
+const PROFILE_KEY="ee_soul_profile_v1";
+function buildProfile(){
+  const res=analyze(st.answers), im=UI.imprint(), w=windowNow();
+  return {v:1, saved:new Date().toISOString(), name:st.name||null,
+    element:res.allClear?null:res.dom, knot:res.allClear?null:res.primary, startsIn:res.source||null, helper:res.helper||null,
+    body:typeOf(res,["root","sacral","solar"]), mind:typeOf(res,["throat","thirdeye","crown"]),
+    birthStar:im?HOUSES[im.h.i]:null, chapter:im?im.ch.major.name:null, season:im&&im.ch.sub?im.ch.sub.name:null,
+    clockNow:w.name, clockElement:w.el, sunGift:im&&im.gifts?im.gifts.sun.g.name:null, moonNeed:im&&im.gifts?im.gifts.moon.g.name:null, petals:UI.petals?UI.petals():0, path:st.path||null, excludedSites:["closingclaims.com","preprestore.com"]};
+}
+function syncProfile(){ try{ if(st.share) localStorage.setItem(PROFILE_KEY,JSON.stringify(buildProfile())); else localStorage.removeItem(PROFILE_KEY);}catch(e){} }
+
+const UI = {
+  toggleBig(){ const h=document.documentElement; h.classList.toggle("big"); try{localStorage.setItem("ee_big",h.classList.contains("big")?"1":"");}catch(e){} },
+  cue(){ const [c,n]=WEEKDAY[new Date().getDay()], el=document.getElementById("cue"); if(el) el.innerHTML=`<i style="background:${C[c].color}"></i><span>Today: ${esc(n)} · breathe in 4, out 6</span>`; try{ if(localStorage.getItem("ee_big")) document.documentElement.classList.add("big"); }catch(e){} },
+  toggleMode(){ const h=document.documentElement; const m=h.dataset.mode==="dark"?"light":"dark"; h.dataset.mode=m; document.getElementById("mode-btn").textContent=m==="dark"?"Light":"Dark"; },
+  home(force){
+    const done = st.answers.length>=QUESTIONS.length;
+    if(done && !force){ return UI.result("card"); }
+    lastRes=null; hud(["Then and now","Origin","Your round"]);
+    cap("Your mandala draws itself as you play","Inner ring: then · Outer ring: now");
+    P.innerHTML=`
+      <p class="kicker">Evolve Earth · Soul Signature</p>
+      <h1>Where you came from, <em>where you are,</em> where you're going.</h1>
+      ${/sig=\d{7}/.test(location.hash)?`<p class="quip">Someone shared Soul Signature ${esc(location.hash.match(/sig=(\d{7})/)[1])} with you. Play free to find yours.</p>`:""}
+      <p class="lead">${esc(COPY.lead)}</p>
+      <div class="row2">
+        <label class="sm">Your first name (optional)<input class="field" id="nm" autocomplete="given-name" value="${esc(st.name||"")}"></label>
+        <label class="sm">Birth date (optional)<input class="field" id="bd" type="date" value="${esc(st.birth?.date||"")}"></label>
+      </div>
+      <label class="sm">Rough birth time
+        <select class="field" id="bt">${[["","I don't know"],["9","Morning"],["15","Afternoon"],["20","Evening"],["2","Night"]].map(([v,t])=>`<option value="${v}" ${st.birth?.time===v?"selected":""}>${t}</option>`).join("")}</select></label>
+      ${done?"":`<div class="loud">Path${Object.entries(PATHS).map(([k,p])=>`<button type="button" data-p="${k}" class="${(st.path||pathByClock())===k?"on":""}" onclick="UI.setPath('${k}')">${p.name} · ${p.when}</button>`).join("")}</div><p class="note" id="pathline">${esc(PATHS[st.path||pathByClock()].line)}</p>`}
+      <div class="btnrow"><button class="btn" type="button" onclick="UI.begin()">${done?"Save and see my card":"Begin"}</button>
+      ${st.answers.length&&!done?`<button class="btn ghost" type="button" onclick="UI.q()">Continue (${st.answers.length} of ${QUESTIONS.length})</button>`:""}</div>
+      <p class="note">Your answers stay on this device. Birth time is read in this device's time zone.</p>`;
+  },
+  setPath(k){ st.path=k; save(); document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===k)); document.getElementById('pathline').textContent=PATHS[k].line; },
+  begin(){
+    if(!st.path) st.path=pathByClock();
+    st.name=document.getElementById("nm").value.trim().slice(0,40);
+    const d=document.getElementById("bd").value, t=document.getElementById("bt").value;
+    st.birth = d ? {date:d,time:t} : null;
+    st.idx=Math.min(st.answers.length,QUESTIONS.length); save();
+    if(st.birth){ const c=UI.birthCandidates(); if(c.length>1 && st.birth.pick==null) return UI.pickStar(c); }
+    UI.q();
+  },
+  birthCandidates(){
+    const [Y,M,D]=st.birth.date.split("-").map(Number);
+    const hrs = st.birth.time ? [ +st.birth.time ] : [0.5,23.5];
+    const set={}; hrs.forEach(h=>{ const dt=new Date(Y,M-1,D,Math.floor(h),(h%1)*60); const J=jd(dt); const hh=houseOf(J); set[hh.i]={J,h:hh}; });
+    if(!st.birth.time){ const dt=new Date(Y,M-1,D,12,0); const J=jd(dt); const hh=houseOf(J); if(!set[hh.i]) set[hh.i]={J,h:hh}; }
+    return Object.values(set);
+  },
+  pickStar(c){
+    hud(["Origin","Your Birth Star"]);
+    P.innerHTML=`<p class="kicker">Your birth sky</p>
+      <h1>The Moon was moving between <em>two stars</em> the day you arrived.</h1>
+      <p class="lead">Without an exact birth time, either could be yours. Which one sounds more like you?</p>
+      <div class="opts">${c.map((x,i)=>`<button class="opt" type="button" onclick="UI.setStar(${x.h.i})"><span class="lt">${"AB"[i]}</span><span class="tx"><b>${esc(HOUSES[x.h.i])}</b></span></button>`).join("")}</div>
+      <p class="note">You can change this later from your card.</p>`;
+  },
+  changeStar(){ st.birth.pick=null; const c=UI.birthCandidates(); c.length>1 ? UI.pickStar(c) : UI.result('card'); },
+  setStar(i){ st.birth.pick=i; save(); st.answers.length>=QUESTIONS.length ? UI.result("card") : UI.q(); },
+  setLoud(v){ st.loud=v; save(); document.querySelectorAll(".loud button").forEach(b=>b.classList.toggle("on",+b.dataset.v===v)); },
+  q(){
+    if(st.idx>=QUESTIONS.length) return UI.result("card");
+    const q=SEQ()[st.idx], c=C[q.center];
+    lastRes=null;
+    hud([`${PATHS[st.path||"rising"].name} path · ${c.name}`, q.time==="then"?"Then":"Now"]);
+    cap(`${c.name} · ${q.time==="then"?"the imprint that formed":"what's alive now"}`,"Inner ring: then · Outer ring: now");
+    const prog=SEQ().map((_,i)=>`<i class="${i<st.idx?"on":""}"></i>`).join("");
+    P.innerHTML=`<div class="prog">${prog}</div>
+      <p class="kicker" style="color:${c.color}">${c.name} · ${q.time==="then"?"Then":"Now"}</p>
+      <h1 style="font-size:clamp(1.35rem,2.3vw,1.95rem)">${esc(q.h)}</h1>
+      <div class="loud">How strongly?${[[1,"a little"],[2,"clearly"],[3,"loudly"]].map(([v,t])=>`<button type="button" data-v="${v}" class="${st.loud===v?"on":""}" onclick="UI.setLoud(${v})">${t}</button>`).join("")}</div>
+      <div class="opts">${q.opts.map(([el,t],i)=>`<button class="opt" type="button" onclick="UI.answer('${el}')"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(t)}</span></button>`).join("")}</div>
+      <form class="own" onsubmit="event.preventDefault();UI.own()"><input class="field" id="own" maxlength="200" placeholder="None of these? Type what it really is"><button class="btn sm" type="submit">Add</button></form>
+      <p class="quip" id="quip">${esc(st.lastQuip||"")}</p>
+      <div class="btnrow">${st.idx?`<button class="btn ghost sm" type="button" onclick="UI.back()">Back</button>`:""}<button class="btn ghost sm" type="button" onclick="UI.answer(null)">Nothing stirs here</button></div>`;
+  },
+  answer(el,text){
+    const q=SEQ()[st.idx];
+    st.answers=st.answers.filter(a=>a.id!==q.id);
+    st.answers.push({id:q.id,center:q.center,time:q.time,el,v:el?st.loud:0,text:text||null});
+    if(text) note("Your words · "+C[q.center].name+" "+q.time, text);
+    const pool=QUIPS[el||"clear"]; st.lastQuip=pool[(st.idx+st.answers.length)%pool.length];
+    st.idx++; save(); if(st.recheck) return UI.nextNow(); UI.q();
+  },
+  own(){
+    const t=document.getElementById("own").value.trim(); if(!t) return;
+    if(DISTRESS.test(t)) return UI.help();
+    const el=classify(t);
+    if(el) return UI.answer(el==="clear"?null:el,t);
+    const q=SEQ()[st.idx];
+    P.querySelector(".opts").outerHTML=`<div class="opts"><p class="lead">Thank you. Which is closest to what you wrote?</p>
+      ${ORDER.map((e,i)=>`<button class="opt" type="button" data-e="${e}"><span class="lt">${"ABCD"[i]}</span><span class="tx"><b>${EL[e].name}</b>: ${esc(EL[e].plain.split(";")[1].replace("in excess","").trim())}</span></button>`).join("")}</div>`;
+    P.querySelectorAll(".opt[data-e]").forEach(b=>b.onclick=()=>UI.answer(b.dataset.e,t));
+    P.querySelector(".own").remove();
+  },
+  back(){ if(st.idx>0){ st.idx--; save(); UI.q(); } },
+
+  imprint(){
+    if(!st.birth) return null;
+    const c=UI.birthCandidates(); const pick=c.find(x=>x.h.i===st.birth.pick)||c[0];
+    const J=pick.J, h=pick.h, seed=seedMoon(J), ch=lifeChapter(J,h), sky=dayKind(h.i);
+    const gifts={sun:giftAt(star(sunLon(J),J)), moon:giftAt(h.lon), seed:seed?giftAt(seed.h.lon):null};
+    return {h,seed,ch,sky,gifts};
+  },
+  result(tab){
+    syncProfile();
+    const res=analyze(st.answers); lastRes=res; const im=UI.imprint();
+    if(tab==="listen"){ tab="heal"; st.heal="listen"; }
+    { const code=sigCode(res), h=st.history=st.history||[]; if(!h.length||h[h.length-1].code!==code){ h.push({at:new Date().toISOString(),code,primary:res.primary,dom:res.dom}); st.history=h.slice(-24); save(); } }
+    const pc=C[res.primary], de=EL[res.dom]||EL.earth;
+    hud([res.allClear?"Full spectrum":`Knot · ${pc.name}`, res.allClear?"Integration":`Too much ${de.name}`, im?HOUSES[im.h.i]:"Add birth date for your stars"]);
+    cap(res.allClear?"Full spectrum":`${pc.name} knotted with too much ${de.name}`, res.source?`Starts in ${C[res.source].name} · helped by ${C[res.helper].name}`:"Inner ring: then · Outer ring: now");
+    const tabs=[["card","Card"],["gifts","Gifts"],["cross","Path"],["sanctum","Sanctum"],["round","Round"],["clock","Clock"],["heal","Heal"],["diary","Diary"]];
+    const body = UI["t_"+tab](res,im);
+    P.innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button type="button" role="tab" class="${k===tab?"on":""}" onclick="UI.result('${k}')">${t}</button>`).join("")}</div>${body}`;
+  },
+  t_card(res,im){
+    const pc=C[res.primary], de=EL[res.dom]||EL.earth, med=COUNTER[res.dom]||["earth"];
+    const who = st.name?esc(st.name)+", y":"Y";
+    const origin = im ? `${who}ou arrived as <b>${esc(HOUSES[im.h.i])}</b>, quarter ${im.h.q}. You're in <b>${esc(im.ch.major.name)}</b> chapter, which calls your ${C[im.ch.major.c].name}${im.ch.sub?`, inside a season of <b>${esc(im.ch.sub.name)}</b> until ${im.ch.sub.end.toLocaleDateString(undefined,{month:"short",year:"numeric"})}`:""}.` : `${who}our birth sky isn't added yet. <button class="btn ghost sm" type="button" onclick="UI.home(true)">Add it</button>`;
+    const now = res.crisis ? `Something heavy is here right now. Go gently: this reading is for today, not forever. If it feels like too much, reach out to someone you trust. <button class=\"btn ghost sm\" type=\"button\" onclick=\"UI.help()\">Where to find help</button>` : res.allClear ? "Nothing is loud right now. That's rare. Your work is integration, not repair." :
+      `This week your <b>${pc.name}</b> is knotted with too much <b>${de.name}</b>${res.source?`, and it starts in your <b>${C[res.source].name}</b>. ${esc(webWhy(res.source,res.primary))}`:"."}`;
+    const medicine = res.allClear ? "Keep doing what you're doing, and share the overflow." :
+      `Your medicine is <b>${med.map(e=>EL[e].name).join(" and ")}</b>${res.helper?`, and your <b>${C[res.helper].name}</b> is the free center that can help`:""}. ${esc(PRACTICE[res.primary][res.dom]||"")}`;
+    const seed = im&&im.seed ? `<span class="pill">Seed Moon: ${im.seed.kind} in ${esc(HOUSES[im.seed.h.i])}</span>`:"";
+    return `<p class="kicker">Your Soul Signature</p>
+      <div class="blk"><span class="bk">Origin</span><p>${origin}</p></div>
+      <div class="blk"><span class="bk">Now</span><p>${now}</p></div>
+      <div class="blk"><span class="bk">Medicine</span><p>${medicine}</p></div>
+      <div>${seed}${typeOf(res,["root","sacral","solar"])?`<span class="pill">${EL[typeOf(res,["root","sacral","solar"])].name} body</span>`:""}${typeOf(res,["throat","thirdeye","crown"])?`<span class="pill">${EL[typeOf(res,["throat","thirdeye","crown"])].name} mind</span>`:""}${res.past?`<span class="pill">Then: ${C[res.past].name}</span>`:""}<button type="button" class="pill" style="cursor:pointer;background:none" onclick="UI.hear()" title="Hear my signature">Code ${sigCode(res)} · play</button><span class="pill">Ally: ${allyOf(res).name}</span>${streak()?`<span class="pill">${streak()}-day streak</span>`:""}${UI.recheckDue()?`<span class="pill">${esc(HEALCOPY.recheckDue)}</span>`:""}${im&&im.gifts?`<span class="pill">Sun Gift: ${esc(im.gifts.sun.g.name)}</span>`:""}${im?`<button class="pill" style="cursor:pointer;background:none" type="button" onclick="UI.changeStar()">Change my star</button>`:""}</div>
+      <label class="loud" style="cursor:pointer"><input type="checkbox" ${st.cardName?"checked":""} onchange="st.cardName=this.checked;save()"> Put my first name on my shared card.</label>
+      ${PUBLIC?"":`<label class="loud" style="cursor:pointer"><input type="checkbox" ${st.share?"checked":""} onchange="st.share=this.checked;save();syncProfile();UI.result('card')"> Remember my signature on Evolve Earth sites when I sign in with Google. Turn off any time to erase it.</label>`}
+      <div class="btnrow"><button class="btn" type="button" onclick="UI.result('round')">Play today's round</button><button class="btn ghost sm" type="button" onclick="UI.share('card')">Share my card</button><button class="btn ghost sm" type="button" onclick="UI.copyPath()">Copy my path row</button><button class="btn ghost sm" type="button" onclick="UI.recheck()">Re-check this week</button>${st.share&&!PUBLIC?`<a class="btn ghost sm" style="text-decoration:none" href="feed.html">See your feed</a>`:""}</div>`;
+  },
+  pickRound(res){
+    const c = res.primary==="threshold"||res.allClear ? "root" : res.primary;
+    const list=ROUNDS.map((r,i)=>[r,i]).filter(([r])=>r.c===c);
+    const day=Math.floor(Date.now()/86400000);
+    return list[(day+(st.rounds||0))%list.length][1];
+  },
+  t_round(res){
+    if(st.round==null || st.round.day!==Math.floor(Date.now()/86400000)) { st.round={i:UI.pickRound(res),step:0,day:Math.floor(Date.now()/86400000)}; save(); }
+    const r=ROUNDS[st.round.i], step=st.round.step;
+    const head=`<p class="kicker">${C[r.c].name} round · ${esc(r.p)}</p>
+      <div class="prog">${[0,1,2].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
+    if(step===0) return head+`<h1 style="font-size:1.6rem">1. <em>Laugh</em></h1><p class="lead">${esc(r.laugh)}</p>
+      <div class="btnrow"><button class="btn" type="button" onclick="UI.roundStep(1)">Done, I laughed</button><button class="btn ghost sm" type="button" onclick="UI.roundStep(1)">Skip</button><button class="btn ghost sm" type="button" onclick="UI.otherRound()">Another round</button></div>`;
+    if(step===1) return head+`<h1 style="font-size:1.6rem">2. <em>Look</em></h1><p class="lead">${esc(r.look)}</p>
+      <div class="opts">${r.opts.map((t,i)=>`<button class="opt" type="button" onclick="UI.look(${i})"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(t)}</span></button>`).join("")}</div>
+      <form class="own" onsubmit="event.preventDefault();UI.look(-1)"><input class="field" id="lookown" maxlength="200" placeholder="Or type what it really is"><button class="btn sm" type="submit">Add</button></form>`;
+    if(step===2) return head+`<h1 style="font-size:1.6rem">3. <em>Bless</em></h1><p class="lead">${esc(r.bless)} It stays here, just for you.</p>
+      <textarea class="field" id="bless" maxlength="300" placeholder="Write your blessing"></textarea>
+      <div class="btnrow"><button class="btn" type="button" onclick="UI.bless()">Keep my blessing</button></div>`;
+    return head+`<h1 style="font-size:1.6rem">Round <em>complete.</em></h1><p class="lead">A petal lands on your ${C[r.c].name}. You laughed at it, looked at it, and blessed it. That's the whole practice.</p>${UI.funRow("round")}
+      <div class="btnrow"><button class="btn" type="button" onclick="(st.heal='listen',UI.result('heal'))">Listen deeper</button><button class="btn ghost sm" type="button" onclick="UI.result('card')">Back to my card</button></div>`;
+  },
+  roundStep(n){ st.round.step=n; save(); UI.result("round"); },
+  otherRound(){ const r=ROUNDS; st.round.i=(st.round.i+1)%r.length; st.round.step=0; save(); UI.result("round"); },
+  look(i){ const r=ROUNDS[st.round.i]; const t = i>=0 ? r.opts[i] : (document.getElementById("lookown").value.trim()); if(!t) return; note("Look · "+r.p, t); UI.roundStep(2); },
+  bless(){ const t=document.getElementById("bless").value.trim(); if(t) note("Blessing · "+ROUNDS[st.round.i].p, t); st.rounds=(st.rounds||0)+1; UI.roundStep(3); },
+  t_listen(res){
+    if(res.allClear) return `<p class="kicker">Listen</p><h1 style="font-size:1.6rem">Nothing is <em>calling</em> for repair.</h1><p class="lead">Sit for one minute and feel what it's like to be whole. Then ask: what does the whole of me want to build with everyone else?</p>`;
+    const c=res.primary, e=res.dom, key=`${c}.${e}.${EL[e].state}`;
+    return `<p class="kicker">Listening key · ${key}</p>
+      <div class="blk"><span class="bk">What I hear</span><p>Your ${C[c].name} is carrying too much ${EL[e].name}: ${esc(EL[e].plain.split(";")[1].replace("in excess","").trim())}. ${esc(C[c].asks)}</p></div>
+      <div class="blk"><span class="bk">In the body</span><p>Maybe ${esc(EL[e].body)}, felt in your ${esc(C[c].where)}.</p></div>
+      <div class="blk"><span class="bk">One practice</span><p>${esc(PRACTICE[c][e])}</p></div>
+      <div class="blk"><span class="bk">Next step</span><p>${esc(C[c].step)} Eat ${esc(NOURISH[e])}.</p></div>
+      <p class="lead"><b>What do you want next?</b></p>
+      <div class="opts">
+        <button class="opt rec" type="button" onclick="UI.reset()"><span class="lt">A</span><span class="tx">Do the 3-minute practice now (my pick)</span></button>
+        <button class="opt" type="button" onclick="UI.intend()"><span class="lt">B</span><span class="tx">Take the next step today</span></button>
+        <button class="opt" type="button" onclick="UI.result('diary')"><span class="lt">C</span><span class="tx">Write what's really going on</span></button>
+        <button class="opt" type="button" onclick="UI.restNow()"><span class="lt">D</span><span class="tx">Rest. I'll come back tomorrow</span></button>
+      </div>`;
+  },
+  reset(){
+    const res=analyze(st.answers), c=res.primary, e=res.dom, med=COUNTER[e];
+    const breath = med.includes("fire") ? "20 brisk breaths through the nose, then 3 slow ones" : "breathe in for 4 and out for 8, feet on the floor";
+    P.innerHTML=`<p class="kicker">Three-minute reset</p><h1 style="font-size:1.6rem">Breathe, move, <em>witness.</em></h1>
+      <div class="blk"><span class="bk">Minute 1 · Breathe</span><p>${esc(breath)}.</p></div>
+      <div class="blk"><span class="bk">Minute 2 · Move</span><p>${esc(PRACTICE[c][e])}</p></div>
+      <div class="blk"><span class="bk">Minute 3 · Witness</span><p>Be still and ask: "${esc(C[c].asks)}" Answer in one plain sentence.</p></div>
+      <p class="quip" id="timer">3:00</p>
+      <div class="btnrow"><button class="btn" type="button" onclick="UI.timer(180)">Start the timer</button><button class="btn ghost sm" type="button" onclick="(st.heal='listen',UI.result('heal'))">Back</button></div>`;
+  },
+  timer(s){ clearInterval(UI._t); const el=document.getElementById("timer"); const end=Date.now()+s*1000;
+    UI._t=setInterval(()=>{ const r=Math.max(0,Math.round((end-Date.now())/1000)); if(!document.getElementById("timer")) return clearInterval(UI._t);
+      el.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0"); if(!r){clearInterval(UI._t); el.textContent="Done. Notice how you feel."; note("Practice","Did the three-minute reset");} },250); },
+  intend(){ const c=analyze(st.answers).primary; note("Intention", C[c].step); P.querySelector(".opts").outerHTML=`<p class="quip">Saved to your diary: ${esc(C[c].step)}</p>`; },
+  restNow(){ P.querySelector(".opts").outerHTML=`<p class="quip">Rest is medicine too. Your round and your sky will be here tomorrow.</p>`; },
+  t_sanctum(res,im){
+    const body=typeOf(res,["root","sacral","solar"]), mind=typeOf(res,["throat","thirdeye","crown"]);
+    const free=BODY_LINE.filter(c=>c!==res.primary).sort((a,b)=>res.k[a]-res.k[b])[0];
+    const freeOk=res.allClear||res.k[free]<res.k[res.primary];
+    const an=e=>e==="earth"?"An":"A";
+    const up=res.allClear?"full":NEXT_UP[res.primary];
+    const look=st.diary.find(d=>d.kind.startsWith("Look"));
+    return `<p class="kicker">Sanctum · shadow and light</p>
+      <div class="blk"><span class="bk">Who you were</span><p>${res.past?`Your early imprint gathered in your <b>${C[res.past].name}</b>${res.then[res.past].el?`, leaning ${EL[res.then[res.past].el].name}`:""}.`:"Your early years left no loud knot."}</p></div>
+      <div class="blk"><span class="bk">Who you've become</span><p>${body?`${an(body)} <b>${EL[body].name}</b> body`:"A balanced body"} and ${mind?`a <b>${EL[mind].name}</b> mind`:"a quiet mind"}.${res.allClear?"":` The shadow this week sits in your ${C[res.primary].name}${look?`, where you named: "${esc(look.text)}"`:""}.`}</p></div>
+      <div class="blk"><span class="bk">Your light</span><p>${freeOk?`Your freest center is your <b>${C[free].name}</b>. That's what you can give others right now, and what you can lean on.`:`Every center is carrying something this week. Your light is the honesty it took to say so.`}</p></div>
+      <div class="blk"><span class="bk">How a guide meets you</span><p>${esc(MEET[mind||body||"earth"])}</p></div>
+      <div class="blk"><span class="bk">Next level</span><p>Untie this knot and the path opens your <b>${C[up].name}</b>.</p></div>`;
+  },
+  t_clock(res,im){
+    const now=new Date(), w=windowNow(now), b=bellNow(now), [wc,wn]=WEEKDAY[now.getDay()];
+    const mine=res.allClear?null:res.dom;
+    const fit = !mine ? "Nothing is loud, so simply ride the window." : w.el===mine ? `This window doubles your ${EL[mine].name}. Go gently and reach for ${COUNTER[mine].map(e=>EL[e].name).join(" and ")}.` : COUNTER[mine].includes(w.el) ? `Good timing: this ${EL[w.el].name} window is medicine for your ${EL[mine].name}.` : `A neutral window for your ${EL[mine].name}. Keep to your medicine.`;
+    const flow = w.night ? "Evening flow: crown down to root, settling." : "Daytime flow: root up to crown, rising.";
+    const sky = im ? `Today is ${/^[AEIOU]/.test(im.sky.k[0])?"an":"a"} <b>${esc(im.sky.k[0])}</b> day from your star: ${esc(im.sky.k[1])}` : `Add your birth date on the start screen to read today's sky.`;
+    return `<p class="kicker">Power Yoga Diet Clock · ${now.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}</p>
+      <h1 style="font-size:1.55rem">Now: <em>${esc(w.name)}</em></h1>
+      <p class="lead">${esc(w.day)} ${esc(fit)}</p>
+      <div class="blk"><span class="bk">Spirit Clock · ${esc(b.name)}, for ${esc(b.who)}</span><p>${esc(b.say)}</p></div>
+      <div class="blk"><span class="bk">${esc(now.toLocaleDateString(undefined,{weekday:"long"}))} · ${esc(wn)}</span><p>Today is a ${C[wc].name} day in the week of centers. ${esc(flow)}</p></div>
+      <div class="blk"><span class="bk">Daily sky · ${esc(moonPhase().name)}</span><p>${sky} ${esc(MOON[moonPhase().name])}</p></div>
+      ${im?`<div class="btnrow"><button class="btn sm" type="button" onclick="note('Daily Sky · ${esc(im.sky.k[0])}','Did the one-minute practice');UI.result('clock')">I did today's practice</button></div>`:""}`;
+  },
+  t_sky(res,im){
+    if(!im) return `<p class="kicker">Daily Sky</p><h1 style="font-size:1.6rem">Add your <em>birth date</em> to read the sky.</h1><p class="lead">The Moon moves into a new Star House about once a day. From your Birth Star, that gives today one of nine kinds of day, each with a one-minute practice.</p><div class="btnrow"><button class="btn" type="button" onclick="UI.home()">Add my birth date</button></div>`;
+    const [k,t]=im.sky.k;
+    return `<p class="kicker">Daily Sky · ${new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})}</p>
+      <h1>Today is a <em>${esc(k)}</em> day.</h1>
+      <p class="lead">${esc(t)}</p>
+      <div><span class="pill">Moon in ${esc(HOUSES[im.sky.today.i])}</span><span class="pill">Your star: ${esc(HOUSES[im.h.i])}</span><span class="pill">Chapter: ${esc(im.ch.major.name)} · ${C[im.ch.major.c].name}</span></div>
+      <div class="btnrow"><button class="btn" type="button" onclick="note('Daily Sky · ${esc(k)}','Did the one-minute practice');UI.result('clock')">I did it</button></div>`;
+  },
+  t_gifts(res,im){
+    if(!im) return `<p class="kicker">Gift Wheel</p><h1 style="font-size:1.6rem">Add your <em>birth date</em> to open your gifts.</h1><p class="lead">Your Sun, Moon and Seed Moon each land on one of 64 gifts. Each gift has a knot, a medicine and what it becomes.</p><div class="btnrow"><button class="btn" type="button" onclick="UI.home(true)">Add it</button></div>`;
+    const door=st.door&&DOORS[st.door]?st.door:"sun", G=door==="rising"?null:im.gifts[door];
+    const tabs=["sun","moon","seed","rising"].map(k=>`<button type="button" class="${k===door?"on":""}" onclick="st.door='${k}';save();UI.result('gifts')">${esc(DOORS[k].name)}</button>`).join("");
+    const body = door==="rising"||!G ? `<p class="lead">${esc(DOORS.rising.line)}</p>` :
+      `<div style="display:flex;gap:12px;align-items:center">${figSvg(G.i,G.line)}<div><h1 style="font-size:1.55rem;margin:0"><em>${esc(G.g.name)}</em></h1><span class="pill">Line ${G.line} of 6 · gift ${G.i+1} of 64</span></div></div>
+      <p class="lead" style="margin:0">${esc(DOORS[door].line)}</p>
+      <div class="blk"><span class="bk">Knot</span><p>${esc(G.g.knot)}</p></div>
+      <div class="blk"><span class="bk">Medicine</span><p>${esc(G.g.medicine)}</p></div>
+      <div class="blk"><span class="bk">Gift</span><p>${esc(G.g.gift)}</p></div>
+      <div class="btnrow"><button class="btn sm" type="button" onclick="note('${esc(DOORS[door].name)} · ${esc(G.g.name)}','Took the medicine: '+GIFTS[${G.i}].medicine);UI.petal('${res.primary==="threshold"||res.allClear?"heart":res.primary}');UI.result('gifts')">I'll take the medicine today</button></div>`;
+    return `<p class="kicker">Gift Wheel</p><div class="tabs" role="tablist" style="margin:2px 0 4px">${tabs}</div>${body}`;
+  },
+  petal(c){ st.petals=st.petals||{}; st.petals[c]=(st.petals[c]||0)+1; save(); },
+  petals(){ return Object.values(st.petals||{}).reduce((a,b)=>a+b,0); },
+  t_cross(res){
+    const key=todayKey(), map=crossMap(key), sky=skyElement(), med=COUNTER[res.dom]||["earth"], mine=res.dom;
+    if(!st.cross||st.cross.day!==key) { st.cross={day:key,path:[],petals:0,msg:""}; save(); }
+    const X=st.cross, row=X.path.length, done=row>=BODY_LINE.length;
+    const grid=BODY_LINE.slice().reverse().map((c,ri)=>{ const r=BODY_LINE.length-1-ri;
+      return `<div style="display:grid;grid-template-columns:74px repeat(4,1fr);gap:5px;align-items:center"><small style="font-size:10.5px;color:var(--ink-soft)">${C[c].name}</small>${map[r].map((el,ci)=>{
+        const picked=X.path[r]===ci, can=!done&&r===row&&(row===0||Math.abs(ci-X.path[row-1])<=1);
+        const bg=picked?EL[el].color:"var(--soft)", bd=can?"var(--gold)":"var(--hair)";
+        return `<button type="button" ${can?`onclick="UI.step(${ci})"`:"disabled"} aria-label="${EL[el].name} stone" style="height:30px;border-radius:9px;border:1px solid ${bd};background:${bg};color:${picked?"#14110c":EL[el].color};font:700 11px 'DM Sans',sans-serif;cursor:${can?"pointer":"default"};opacity:${!done&&r>row?.45:1}">${EL[el].name}</button>`; }).join("")}</div>`; }).join("");
+    const head=`<p class="kicker">Daily Crossing · ${esc(new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}))}</p>`;
+    const info=`<div><span class="pill">Today's sky: ${EL[sky].name}</span><span class="pill">Your medicine: ${med.map(e=>EL[e].name).join(" and ")}</span><span class="pill">Petals: ${UI.petals()} of 108</span></div>`;
+    const msg= done ? `<p class="lead" style="margin:0">${esc(CROSS.done)} ${X.petals} petal${X.petals===1?"":"s"} today. ${esc(PRACTICE[res.primary]&&PRACTICE[res.primary][res.dom]||"")}</p>`+UI.funRow("cross") : `<p class="lead" style="margin:0">${esc(X.msg||CROSS.intro)}</p>`;
+    return head+info+msg+`<div style="display:grid;gap:5px">${grid}</div>`;
+  },
+  step(ci){
+    const res=analyze(st.answers), key=todayKey(), map=crossMap(key), X=st.cross, r=X.path.length; if(r>=BODY_LINE.length) return;
+    const el=map[r][ci], sky=skyElement(), med=COUNTER[res.dom]||["earth"], c=BODY_LINE[r];
+    const a=el===sky, b=med.includes(el), pick=l=>l[Math.floor(Math.random()*l.length)];
+    X.path.push(ci); let n=(a?1:0)+(b?1:0); X.petals+=n; for(let i=0;i<n;i++) UI.petal(c);
+    X.msg = a&&b?CROSS.both : a?CROSS.sky : b?CROSS.med : el===res.dom?pick(CROSS.same):pick(CROSS.other);
+    if(X.path.length>=BODY_LINE.length) note("Daily Crossing",`Crossed with ${X.petals} petal${X.petals===1?"":"s"}`);
+    save(); UI.result("cross");
+  },
+  /* ---------- Heal hub (Dec 24): heavy picker, listen, body tap, fire check, practice cards ---------- */
+  t_heal(res,im){
+    const sub=st.heal||"heavy";
+    const subs=[["heavy","Heavy"],["listen","Listen"],["body","Body"],["fire","Fire"],["cards","Cards"]];
+    return `<div class="tabs sub" role="tablist">${subs.map(([k,t])=>`<button type="button" class="${k===sub?"on":""}" onclick="st.heal='${k}';save();UI.result('heal')">${t}</button>`).join("")}</div>`+UI["h_"+sub](res,im);
+  },
+  h_heavy(res){
+    const p=st.heavyPick;
+    if(p!=null && HEAVY[p]){ const h=HEAVY[p];
+      return `<p class="kicker">${esc(HEALCOPY.heavyAsk)} · ${esc(h.f)}</p>
+        <h1 style="font-size:1.5rem">It may sit in your <em>${C[h.c].name}</em>, with too much ${EL[h.e].name}.</h1>
+        <div class="blk"><span class="bk">In the body</span><p>Maybe ${esc(EL[h.e].body)}, felt in your ${esc(C[h.c].where)}.</p></div>
+        <div class="blk"><span class="bk">One practice</span><p>${esc(PRACTICE[h.c][h.e])}</p></div>
+        <div class="blk"><span class="bk">Next step</span><p>${esc(C[h.c].step)}</p></div>
+        <div class="btnrow"><button class="btn sm" type="button" onclick="UI.petal('${h.c}');note('Practice','${esc(h.f)}: did the practice');UI.toast('A petal lands on your ${C[h.c].name}.')">I did it</button><button class="btn ghost sm" type="button" onclick="UI.more()">${esc(HEALCOPY.more)}</button><button class="btn ghost sm" type="button" onclick="st.heavyPick=null;save();UI.result('heal')">Pick another</button></div>
+        <div id="morebox"></div>`; }
+    return `<p class="kicker">Listen first</p><h1 style="font-size:1.6rem"><em>${esc(HEALCOPY.heavyAsk)}</em></h1><p class="lead">${esc(HEALCOPY.heavyLead)}</p>
+      <div class="chips">${HEAVY.map((h,i)=>`<button type="button" class="chip" onclick="st.heavyPick=${i};save();UI.result('heal')">${esc(h.f)}</button>`).join("")}</div>`;
+  },
+  h_listen(res){ return UI.t_listen(res).replace('<p class="lead"><b>What do you want next?</b></p>',`<div class="btnrow"><button class="btn ghost sm" type="button" onclick="UI.more()">${esc(HEALCOPY.more)}</button></div><div id="morebox"></div><p class="lead"><b>What do you want next?</b></p>`); },
+  more(){ const b=document.getElementById("morebox"); if(!b) return;
+    b.innerHTML=`<p class="lead" style="margin:4px 0">${esc(HEALCOPY.moreLead)}</p><form class="own" onsubmit="event.preventDefault();UI.moreSave()"><input class="field" id="moretext" maxlength="300" placeholder="What else is there?"><button class="btn sm" type="submit">Keep</button></form>`; },
+  moreSave(){ const t=document.getElementById("moretext").value.trim(); if(!t) return; if(DISTRESS.test(t)) return UI.help(); note("Diary",t); document.getElementById("morebox").innerHTML=`<p class="quip">Kept in your diary. Thank you for listening to yourself.</p>`; },
+  h_body(res){
+    const pick=st.bodyPick, Y={crown:24,thirdeye:44,throat:70,heart:104,solar:134,sacral:160,root:186};
+    const fig=`<svg viewBox="0 0 120 230" class="bodyfig" aria-label="Body map">
+      <circle cx="60" cy="40" r="22" fill="none" stroke="var(--hair)" stroke-width="2"/><path d="M60 62 L60 70 M30 84 Q60 70 90 84 L84 150 Q60 162 36 150 Z M40 152 L34 222 M80 152 L86 222 M32 86 L16 150 M88 86 L104 150" fill="none" stroke="var(--hair)" stroke-width="2"/>
+      ${BODY_LINE.map(c=>`<circle cx="60" cy="${Y[c]}" r="${c===pick?11:8}" fill="${C[c].color}" opacity="${c===pick?1:.75}" style="cursor:pointer" onclick="UI.bodyTap('${c}')"><title>${C[c].name}</title></circle>`).join("")}</svg>`;
+    const e=res.allClear?"earth":res.dom;
+    const info = pick ? `<p class="kicker">${C[pick].name} · ${esc(C[pick].where)}</p><p class="lead" style="margin:0">${esc(C[pick].asks)}</p>
+        <div class="blk"><span class="bk">One practice</span><p>${esc(PRACTICE[pick][e])}</p></div>
+        <div class="btnrow"><button class="btn sm" type="button" onclick="UI.petal('${pick}');note('Practice','${C[pick].name}: body practice');UI.toast('A petal lands on your ${C[pick].name}.')">I did it</button></div>`
+      : `<p class="kicker">Body</p><h1 style="font-size:1.5rem"><em>${esc(HEALCOPY.bodyAsk)}</em></h1><p class="lead">${esc(HEALCOPY.bodyLead)}</p>`;
+    return `<div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center">${fig}<div style="display:grid;gap:8px">${info}</div></div>`;
+  },
+  bodyTap(c){ st.bodyPick=c; save(); tone(TONES[c],1.2); UI.result("heal"); },
+  h_fire(){
+    const F=st.fire=st.fire||{step:0,taps:0,before:6,after:3};
+    const head=`<p class="kicker">${esc(HEALCOPY.fireTitle)}</p><div class="prog">${[0,1,2,3].map(i=>`<i class="${i<=F.step?"on":""}"></i>`).join("")}</div>`;
+    if(F.step===0) return head+`<h1 style="font-size:1.5rem">How hot is it <em>right now?</em></h1><p class="lead">${esc(HEALCOPY.fireLead)}</p>
+      <label class="sm">Heat: <b id="fb">${F.before}</b> of 10<input type="range" min="1" max="10" value="${F.before}" oninput="st.fire.before=+this.value;document.getElementById('fb').textContent=this.value"></label>
+      <div class="btnrow"><button class="btn" type="button" onclick="st.fire.step=1;st.fire.taps=0;save();UI.result('heal')">Start</button></div>`;
+    if(F.step===1) return head+`<p class="lead">${esc(HEALCOPY.fire1)}</p>
+      <button type="button" class="ember" id="ember" onclick="UI.ember()" aria-label="Ember">🔥</button><p class="quip" id="taps">${F.taps} taps</p>
+      <div class="btnrow"><button class="btn" type="button" onclick="st.fire.step=2;save();UI.result('heal');UI.breathe()">I let it out</button></div>`;
+    if(F.step===2) return head+`<p class="lead">${esc(HEALCOPY.fire2)}</p><div class="breath" id="breath"></div><p class="quip" id="bcount">Breathe in…</p>
+      <div class="btnrow"><button class="btn" type="button" onclick="st.fire.step=3;save();UI.result('heal')">I'm cooler</button></div>`;
+    if(F.step===3) return head+`<h1 style="font-size:1.5rem"><em>${esc(HEALCOPY.fire3)}</em></h1>
+      <label class="sm">Heat: <b id="fa">${F.after}</b> of 10<input type="range" min="0" max="10" value="${F.after}" oninput="st.fire.after=+this.value;document.getElementById('fa').textContent=this.value"></label>
+      <div class="btnrow"><button class="btn" type="button" onclick="UI.fireDone()">Keep it</button></div>`;
+    return head+`<h1 style="font-size:1.5rem">From ${F.before} to <em>${F.after}.</em></h1><p class="lead">${esc(HEALCOPY.fireDone)}</p>${UI.funRow("fire")}
+      <div class="btnrow"><button class="btn ghost sm" type="button" onclick="st.fire={step:0,taps:0,before:6,after:3};save();UI.result('heal')">Again</button></div>`;
+  },
+  ember(){ st.fire.taps++; const t=document.getElementById("taps"); if(t) t.textContent=st.fire.taps+" taps"; tone(196+Math.random()*120,.15,.08); const e=document.getElementById("ember"); if(e){ e.style.transform=`scale(${1+Math.min(st.fire.taps,40)/60})`; } },
+  breathe(){ let r=0; clearInterval(UI._b); const run=()=>{ const b=document.getElementById("breath"), c=document.getElementById("bcount"); if(!b||!c) return clearInterval(UI._b);
+      const ph=r%10; if(ph===0){ b.className="breath in"; c.textContent="Breathe in…"; } if(ph===4){ b.className="breath out"; c.textContent="Breathe out slowly…"; }
+      r++; if(r>=30){ clearInterval(UI._b); c.textContent="Three rounds done."; } };
+    run(); UI._b=setInterval(run,1000); },
+  fireDone(){ const F=st.fire; note("Fire check",`Cooled from ${F.before} to ${F.after}`); UI.petal("solar"); F.step=4; save(); UI.result("heal"); },
+  h_cards(){
+    const days=practiceDays().length, open=CARDS.filter(k=>!k.deep||days>=7);
+    const today=open[Math.floor(Date.now()/86400000)%open.length];
+    let i=st.cardIdx==null?open.indexOf(today):st.cardIdx; i=(i+open.length)%open.length; const k=open[i];
+    const s=streak(), badge=BADGES.filter(([n])=>s>=n).pop();
+    return `<p class="kicker">${esc(HEALCOPY.cardsTitle)} · ${k===today?"today's card":(i+1)+" of "+open.length}</p>
+      <div class="card1" style="border-color:${C[k.c].color}"><span class="bk" style="color:${C[k.c].color}">${C[k.c].name}</span><h1 style="font-size:1.45rem;margin:2px 0"><em>${esc(k.t)}</em></h1><p>${esc(k.d)}</p></div>
+      <div><span class="pill">Streak: ${s} day${s===1?"":"s"}</span><span class="pill">Practice days: ${days}</span>${badge?`<span class="pill">${esc(badge[1])}</span>`:""}${days<7?`<span class="pill">${esc(HEALCOPY.locked)}</span>`:""}</div>
+      <div class="btnrow"><button class="btn sm" type="button" onclick="UI.cardDone('${k.id}')">I did it</button><button class="btn ghost sm" type="button" onclick="st.cardIdx=${i-1};save();UI.result('heal')">Back</button><button class="btn ghost sm" type="button" onclick="st.cardIdx=${i+1};save();UI.result('heal')">Next</button></div>`;
+  },
+  cardDone(id){ const k=CARDS.find(x=>x.id===id); st.cdone=st.cdone||{}; st.cdone[id]=(st.cdone[id]||0)+1; UI.petal(k.c); note("Practice card",k.t); UI.toast(`Done. A petal lands on your ${C[k.c].name}.`); UI.result("heal"); },
+  funRow(where){ const d=todayKey(); if((st.fun||[]).some(f=>f.day===d&&f.where===where)) return "";
+    return `<div class="loud" id="fun">${esc(HEALCOPY.funAsk)}${["Yes","Meh","No"].map(v=>`<button type="button" onclick="UI.fun('${where}','${v}')">${v}</button>`).join("")}</div>`; },
+  fun(where,v){ st.fun=(st.fun||[]).concat({day:todayKey(),where,v}).slice(-200); save(); const f=document.getElementById("fun"); if(f) f.innerHTML="Thank you. That helps the game get better."; },
+  toast(m){ let t=document.getElementById("toast"); if(!t){ t=document.createElement("div"); t.id="toast"; t.className="toast"; document.body.appendChild(t);} t.textContent=m; t.classList.add("on"); clearTimeout(UI._tt); UI._tt=setTimeout(()=>t.classList.remove("on"),2600); },
+  help(){ hud(["Care","You matter","Go gently"]);
+    P.innerHTML=`<p class="kicker">${esc(HEALCOPY.helpTitle)}</p><h1 style="font-size:1.6rem">You don't have to carry it <em>alone.</em></h1><p class="lead">${esc(HEALCOPY.help)}</p>
+      <div class="btnrow"><a class="btn" style="text-decoration:none" href="tel:988">Call 988 (US)</a><a class="btn ghost sm" style="text-decoration:none" href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a><button class="btn ghost sm" type="button" onclick="UI.home()">Back to the game</button></div>`; },
+  hear(){ const res=analyze(st.answers), d=sigDigits(res); BODY_LINE.forEach((c,i)=>{ const x=d[i], dur=x<5?.9:x>5?.28:.55; tone(TONES[c]*(x>5?1+(x-5)*.03:1), dur, x===5?.2:.14, i*.62); }); UI.toast("Your signature, root to crown: "+d.join("")); },
+  report(res){
+    const h=st.history||[]; if(!h.length) return `<p class="lead">${esc(HEALCOPY.reportNone)}</p>`;
+    const f=h[0], l=h[h.length-1], settled=[], louder=[];
+    BODY_LINE.forEach((c,i)=>{ const a=Math.abs(+f.code[i]-5), b=Math.abs(+l.code[i]-5); if(b<a) settled.push(C[c].name); else if(b>a) louder.push(C[c].name); });
+    const days=practiceDays().length, pet=st.petals||{}, most=Object.keys(pet).sort((a,b)=>pet[b]-pet[a])[0];
+    const since=new Date(f.at).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+    const moved = h.length<2 ? "One snapshot so far. Re-check next week to see what moves." : `${settled.length?settled.join(", ")+" settled":"Nothing settled yet"}${louder.length?"; "+louder.join(", ")+" got louder":""}.`;
+    const pattern = !days ? "No practice logged yet. One card is enough to start." : (most&&!res.allClear&&most!==res.primary&&C[most]) ? `You give the most care to your ${C[most].name}, while your ${C[res.primary].name} is the one asking.` : "Your practice and your knot line up. Keep going.";
+    return `<div class="blk"><span class="bk">${esc(HEALCOPY.reportTitle)} · since ${esc(since)}</span><p>${esc(moved)} ${days} practice day${days===1?"":"s"}. ${esc(pattern)} ${res.allClear?"":esc(C[res.primary].asks)}</p></div>`;
+  },
+  recheckDue(){ const h=st.history||[]; return h.length && Date.now()-new Date(h[h.length-1].at).getTime()>30*86400000; },
+  dayNo(){ const h=st.history||[]; const f=h.length?new Date(h[0].at):new Date(); const a=new Date(f.getFullYear(),f.getMonth(),f.getDate()), b=new Date(); return Math.floor((new Date(b.getFullYear(),b.getMonth(),b.getDate())-a)/86400000)+1; },
+  pathRow(res){ /* four element colors: filled squares = how loud that element runs in you now (0-3) */
+    const sq={earth:"\u{1F7EB}",water:"\u{1F7E6}",fire:"\u{1F7E5}",wind:"\u{2B1C}"}, off="\u{2B1B}";
+    return ["earth","water","fire","wind"].map(e=>{ const lv=Math.max(0,...CENTERS.map(c=>res.now[c].el===e?res.now[c].ch:0)); return sq[e].repeat(lv)+off.repeat(3-lv); }).join(" ");
+  },
+  pathText(){ const res=analyze(st.answers); return `Soul Signature · Day ${UI.dayNo()}\n${UI.pathRow(res)}\nEarth Water Fire Wind\n${HEALCOPY.shareFind}: ${PLAY_URL}#play&sig=${sigCode(res)}`; },
+  async copyPath(){ const t=UI.pathText(); try{ await navigator.clipboard.writeText(t); UI.toast("Copied. Paste it into a text."); }catch(e){ UI.toast(t); } note("Card","Copied my path row"); },
+  async share(kind){
+    const res=analyze(st.answers), code=sigCode(res), link=PLAY_URL+"#play&sig="+code, cv=UI.drawCard(kind||"card");
+    const text=`My Soul Signature: ${code}. ${HEALCOPY.shareAsk} ${HEALCOPY.shareFind}: ${link}`;
+    try{ const blob=await new Promise(r=>cv.toBlob(r,"image/png")); const file=new File([blob],"my-soul-signature.png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],text,title:"Soul Signature"}); note("Card","Shared my card"); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+    const a=document.createElement("a"); a.download="my-soul-signature.png"; a.href=cv.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
+    try{ await navigator.clipboard.writeText(text); UI.toast("Card saved. The link to share is copied."); }catch(e){ UI.toast("Card saved. Share it with: "+link); }
+    note("Card","Saved my card");
+  },
+  t_diary(){
+    const items=st.diary.slice(0,5).map(d=>`<div><small>${esc(d.kind)} · ${new Date(d.at).toLocaleDateString()}</small>${esc(d.text)}</div>`).join("") || `<p class="lead">Nothing yet. Your own words, looks and blessings land here.</p>`;
+    return `<p class="kicker">Private diary · this device only</p>
+      ${UI.report(analyze(st.answers))}<form class="own" onsubmit="event.preventDefault();UI.diaryAdd()"><input class="field" id="dnote" maxlength="300" placeholder="${esc(PROMPTS[Math.floor(Date.now()/86400000)%PROMPTS.length])}"><button class="btn sm" type="submit">Keep</button></form>
+      <div class="diary">${items}</div>
+      <div class="btnrow"><button class="btn ghost sm" type="button" onclick="UI.share('growth')">Share my growth card</button><button class="btn ghost sm" type="button" onclick="UI.wipe()">Erase everything on this device</button></div>`;
+  },
+  diaryAdd(){ const t=document.getElementById("dnote").value.trim(); if(t&&DISTRESS.test(t)){ note("Diary",t); return UI.help(); } if(t){ note("Diary",t); UI.result("diary"); } },
+  wipe(){ if(confirm("Erase your Soul Signature, diary and blessings from this device?")){ localStorage.removeItem(STORE); localStorage.removeItem(PROFILE_KEY); st={name:"",birth:null,answers:[],idx:0,loud:2,diary:[],rounds:0,round:null}; UI.home(); } },
+  recheck(){ /* walk only the Now scenes again; the Then imprint stays */ st.answers=st.answers.filter(a=>a.time==="then"); st.recheck=true; save(); UI.nextNow(); },
+  nextNow(){ const i=SEQ().findIndex(q=>!st.answers.some(a=>a.id===q.id)); if(i<0){ st.recheck=false; st.idx=QUESTIONS.length; save(); return UI.result("card"); } st.idx=i; save(); UI.q(); },
+  drawCard(kind){
+    const W=1080, Hh=1350, c=document.createElement("canvas"); c.width=W; c.height=Hh; const x=c.getContext("2d");
+    const res=analyze(st.answers), im=UI.imprint(), gold=cssColor("var(--gold)"), code=sigCode(res), ally=allyOf(res);
+    x.fillStyle="#0a0908"; x.fillRect(0,0,W,Hh);
+    const m=document.createElement("canvas"); m.width=900; m.height=900; drawMandala(m.getContext("2d"),900,res,{text:C[res.primary].name}); x.drawImage(m,140,220,800,800);
+    x.textAlign="center"; x.fillStyle=gold; x.font="italic 500 72px 'Cormorant Garamond',Georgia,serif"; x.fillText(kind==="growth"?"Soul Growth":"Soul Signature",W/2,110);
+    x.font="600 26px 'DM Sans',sans-serif"; x.fillStyle="#f6efe0";
+    x.fillText([(st.cardName&&st.name)?st.name:"", "Code "+code, ally.name].filter(Boolean).join(" · "),W/2,165);
+    x.font="500 30px 'DM Sans',sans-serif";
+    if(kind==="growth"){ const h=st.history||[], f=h[0]||{code}, settled=BODY_LINE.filter((c,i)=>Math.abs(+code[i]-5)<Math.abs(+f.code[i]-5)).map(c=>C[c].name);
+      x.fillText(settled.length?`Settled: ${settled.join(", ")}`:"Growing, one practice at a time",W/2,1080);
+      x.fillStyle=gold; x.font="italic 500 34px 'Cormorant Garamond',Georgia,serif"; x.fillText(`${practiceDays().length} practice days · ${Object.values(st.petals||{}).reduce((a,b)=>a+b,0)} petals of 108`,W/2,1135);
+    } else {
+      x.fillText(res.allClear?"Full spectrum: integration, not repair":`${C[res.primary].name} is growing, with ${COUNTER[res.dom].map(e=>EL[e].name).join(" and ")} as medicine`,W/2,1080);
+      x.fillStyle=gold; x.font="italic 500 34px 'Cormorant Garamond',Georgia,serif"; x.fillText(im&&im.gifts?`Sun Gift: ${im.gifts.sun.g.name}`:sigKey(res),W/2,1135);
+    }
+    x.fillStyle="#f6efe0"; x.font="600 30px 'DM Sans',sans-serif"; x.fillText(HEALCOPY.shareAsk+" "+HEALCOPY.shareFind+":",W/2,1225);
+    x.fillStyle=gold; x.font="500 26px 'DM Sans',sans-serif"; x.fillText(PLAY_URL.replace(/^https?:\/\//,""),W/2,1268);
+    x.fillStyle="rgba(246,239,224,.45)"; x.font="500 18px 'DM Sans',sans-serif"; x.fillText("Evolve Earth · "+new Date().toLocaleDateString(),W/2,1320);
+    return c;
+  },
+  saveCard(){ return UI.share("card"); }
+};
+window.UI=UI; window.note=note;
+/* Review layer (Dec 19): every piece of game text can be approved or given feedback in place. */
+const REVIEW_KIND = [
+  [/^COPY\./,"Opening words"],[/^PATHS\.[^.]+\.line$/,"Path line"],[/^PATHS\.[^.]+\.when$/,"Path time"],[/^PATHS\.[^.]+\.name$/,"Path name"],
+  [/^QUESTIONS\.[^.]+\.h$/,"Scene"],[/^QUESTIONS\..*\.opts\./,"Scene answer choice"],[/^QUIPS\./,"Joke after an answer"],
+  [/^EL\.[^.]+\.plain$/,"Element meaning"],[/^EL\.[^.]+\.body$/,"Element body signs"],
+  [/^C\.[^.]+\.asks$/,"Center question"],[/^C\.[^.]+\.step$/,"Center next step"],[/^C\.[^.]+\.where$/,"Center place in the body"],
+  [/^WEB_WHY\./,"How one center affects another"],
+  [/^ROUNDS\.\d+\.laugh$/,"Round: laugh"],[/^ROUNDS\.\d+\.look$/,"Round: shadow question"],[/^ROUNDS\.\d+\.opts\./,"Round: answer choice"],
+  [/^ROUNDS\.\d+\.bless$/,"Round: blessing"],[/^ROUNDS\.\d+\.p$/,"Round: principle name"],
+  [/^PRACTICE\./,"Body practice"],[/^NOURISH\./,"Food by element"],[/^CHAPTERS\./,"Life chapter name"],
+  [/^DAYKIND\.\d+\.0$/,"Kind of day"],[/^DAYKIND\.\d+\.1$/,"Daily sky practice"],
+  [/^WINDOWS\.\d+\.name$/,"Clock window name"],[/^WINDOWS\.\d+\.day$/,"Clock window guidance"],
+  [/^BELLS\.\d+\.name$/,"Bell name"],[/^BELLS\.\d+\.who$/,"Bell: who it speaks to"],[/^BELLS\.\d+\.say$/,"Bell words"],
+  [/^MEET\./,"How a guide meets each mind type"],
+  [/^GIFTS\.\d+\.name$/,"Gift name"],[/^GIFTS\.\d+\.knot$/,"Gift: knot"],[/^GIFTS\.\d+\.medicine$/,"Gift: medicine"],[/^GIFTS\.\d+\.gift$/,"Gift: what it becomes"],
+  [/^DOORS\./,"Gift Wheel door"],[/^CROSS\./,"Daily Crossing words"],
+  [/^HEAVY\./,"Feeling word"],[/^HEALCOPY\./,"Heal hub words"],[/^CARDS\.[^.]+\.t$/,"Practice card title"],[/^CARDS\.[^.]+\.d$/,"Practice card words"],[/^PROMPTS\./,"Diary prompt"],[/^ALLIES\./,"Ally name"],[/^MOON\./,"Moon practice"]];
+if(!PUBLIC && window.ObjectPicker) ObjectPicker.init({
+  site:"soul-signature",
+  roots:{COPY,PATHS,QUESTIONS,QUIPS,EL,C,WEB_WHY,ROUNDS,PRACTICE,NOURISH,CHAPTERS,DAYKIND,WINDOWS,BELLS,MEET,GIFTS,DOORS,CROSS,HEAVY,HEALCOPY,CARDS,PROMPTS,ALLIES,MOON},
+  kindOf:id=>{ const k=REVIEW_KIND.find(([r])=>r.test(id)); return k?k[1]:"Words"; },
+  skip:(id,key)=>["color","state","center","time","c","r","el","id","e"].includes(key)||/\.order\./.test(id)||/^(C|EL)\.[^.]+\.name$/.test(id)||/\.opts\.[^.]+\.0$/.test(id)||/^QUESTIONS\.[^.]+\.opts\.\d+\.0$/.test(id),
+  voice:"Plain, warm, playful words. Short sentences. No Sanskrit, Ayurvedic or yoga jargon: use Earth, Water, Fire and Wind. Wholesome and never shaming; every answer choice is a fine person. No acronyms. Funny where it fits, always kind. The game is single player and private.",
+  mount:document.querySelector("footer.foot"),
+  scope:document.querySelector("main.stage")
+});
+(function(){ const m=location.search.match(/[?&]center=([a-z]+)/); if(m&&BODY_LINE.includes(m[1])&&st.answers.length>=QUESTIONS.length){ st.heal="body"; st.bodyPick=m[1]; save(); UI.result("heal"); } else UI.home(); })();
+/* A shared link (#play) opens the first question straight away for a new player. */
+if(/(^#|&)play(&|$)/.test(location.hash) && !st.answers.length && document.getElementById("bd")) UI.begin();
+UI.cue(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>
