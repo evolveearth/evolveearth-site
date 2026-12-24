@@ -1,0 +1,61 @@
+name: Put the listening home page live on evolveearth.com
+
+on:
+  push:
+    branches: [main]
+    paths: ["home/**", "blog/**", "deploy/ee-home/**", ".github/workflows/deploy-evolveearth-home.yml"]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"   # hourly, so it goes live by itself within an hour of the Cloudflare secrets being saved
+
+concurrency: { group: ee-home, cancel-in-progress: false }
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop quietly until the Cloudflare secrets exist
+        id: gate
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Cloudflare secrets not saved yet. Nothing deployed."; echo "go=no" >> "$GITHUB_OUTPUT"
+          else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Build the page for the domain
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          set -e
+          P=deploy/ee-home/public
+          rm -rf "$P"; mkdir -p "$P/ee-home"
+          cp home/soul-profile.js home/review-layer.js "$P/ee-home/"
+          sed -e 's#src="soul-profile.js"#src="/ee-home/soul-profile.js"#' \
+              -e 's#src="review-layer.js"#src="/ee-home/review-layer.js"#' \
+              -e 's#href="../privacy.html"#href="/privacy/"#' home/index.html > "$P/index.html"
+          grep -q 'Evolve Earth Productions' "$P/index.html"
+          cp -r blog "$P/blog"
+          test -s "$P/blog/feed.json"
+      - name: Skip if this version is already live
+        if: steps.gate.outputs.go == 'yes'
+        id: same
+        run: |
+          live=$( (curl -fsSL https://evolveearth.com/; curl -fsSL https://evolveearth.com/blog/feed.json) | sha256sum | cut -c1-64 || true)
+          mine=$(cat deploy/ee-home/public/index.html deploy/ee-home/public/blog/feed.json | sha256sum | cut -c1-64)
+          if [ "$live" = "$mine" ]; then echo "Already live."; echo "skip=yes" >> "$GITHUB_OUTPUT"; else echo "skip=no" >> "$GITHUB_OUTPUT"; fi
+      - name: Deploy
+        if: steps.gate.outputs.go == 'yes' && steps.same.outputs.skip == 'no'
+        working-directory: deploy/ee-home
+        run: npx --yes wrangler@4 deploy
+      - name: Check the live page
+        if: steps.gate.outputs.go == 'yes' && steps.same.outputs.skip == 'no'
+        run: |
+          set -e
+          sleep 20
+          curl -fsSL https://evolveearth.com/ | grep -q "We're listening"
+          curl -fsSL https://evolveearth.com/ee-home/soul-profile.js | grep -q "SoulFeed"
+          curl -fsSI https://evolveearth.com/privacy/ | head -1
+          curl -fsSL https://evolveearth.com/blog/feed.json | grep -q "the-integrated-man"
+          curl -fsSL https://evolveearth.com/blog/feed.xml | grep -q "<rss"
+          echo "evolveearth.com home is live."

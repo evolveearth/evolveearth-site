@@ -1,12 +1,9 @@
 name: Put the listening home page live on evolveearth.com
 
+# PUBLISH HOLD 2026-12-24: starts only by hand. Joseph asked that nothing goes public before his one click, so the
+# push and schedule triggers were taken off. The version with its old triggers is in .github/held-triggers/2026-12-24/deploy-evolveearth-home.yml
 on:
-  push:
-    branches: [main]
-    paths: ["home/**", "blog/**", "deploy/ee-home/**", ".github/workflows/deploy-evolveearth-home.yml"]
   workflow_dispatch:
-  schedule:
-    - cron: "17 * * * *"   # hourly, so it goes live by itself within an hour of the Cloudflare secrets being saved
 
 concurrency: { group: ee-home, cancel-in-progress: false }
 
