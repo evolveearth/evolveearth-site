@@ -4,6 +4,7 @@
   const A = SoulAddress, D = SOUL_MAP, E = A.RULES.elements, W = A.RULES.words, COPY = D.copy;
   const ID = document.body.dataset.center, BASE = document.body.dataset.base, C = D.centers[ID], stage = document.getElementById("stage");
   const ROOT = new URL(BASE, location.href.split(/[?#]/)[0].replace(/(\/0[0-8]\/).*$/, "$1")).href;
+  const IX = document.body.dataset.index || "", at = p => /^https:/.test(p) ? p : BASE + p;   /* both only matter in a preview */
   const onDomain = /(^|\.)evolveearth\.com$/.test(location.hostname);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -40,7 +41,7 @@
   }
   function backTo(name){ while(stack.length > 1 && stack[stack.length - 1].name !== name) drop(); const t = stack[stack.length - 1]; t.el.className = "lay"; t.el.inert = false; fit(t.el); paint(); }
   function paint(){ outBtn.hidden = false; }
-  const go = (c, tail) => { location.href = ROOT + c + "/" + (tail ? "#" + tail : ""); };
+  const go = (c, tail) => { location.href = ROOT + c + "/" + IX + (tail ? "#" + tail : ""); };
 
   /* ---------- the address bar is the mirror ----------
      Your own numbers sit after a # so they never leave this device. A shared address is a plain path. */
@@ -123,7 +124,7 @@
   }
   function mine(){ S.own = true; S.focus = 0; S.code = A.me.codes().codes[ID] || A.balanced(); while(stack.length) drop(); address(); dial(); if(A.me.codes().codes[ID]) openFeed(); }
   function openCard(c){
-    const link = c.go === "game" ? BASE + D.game : c.go === "home" ? BASE + (onDomain ? D.home.domain : D.home.pages) : c.go && !/^https:/.test(c.go) ? BASE + c.go : c.go;
+    const link = c.go === "game" ? at(D.game) : c.go === "home" ? at(onDomain ? D.home.domain : D.home.pages) : c.go && at(c.go);
     show("card", `<article class="one"><p class="kick">${esc(D.kinds[c.kind])} · ${esc(c.y)}</p><h1>${esc(c.t)}</h1>${c.hear ? `<p>${esc(c.hear)}</p>` : ""}<p>${esc(c.x)}</p>
       ${c.step ? `<div class="next"><b>Then, today</b>${esc(c.step)}</div>` : ""}${c.step ? `<p class="note">${esc(COPY.gently)}</p>` : ""}
       <div class="bar" style="justify-content:flex-start">${link ? `<a class="b" href="${esc(link)}"${/^https:/.test(link) && !link.startsWith(ROOT) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${c.kind === "gather" ? "See the gatherings" : c.kind === "read" ? "Read it" : "Open"}</a>` : `<button type="button" class="b" data-a="did">${esc(COPY.did)}</button>`}<button type="button" class="b q" data-a="out">${esc(COPY.out)}</button></div></article>`,
@@ -172,7 +173,7 @@
     return `${S.own ? "" : `<div class="banner">${esc(COPY.shared)}</div>`}<p class="kick">Evolve Earth 0 to 8</p><h1>${esc(say)}</h1>
       <div class="map">${A.RULES.centers.map(tile).join("")}</div>
       ${full ? `<p class="addr">${label(full)}</p>` : `<p class="note">${esc(fill(COPY.maphave, {n:heard}))}</p>`}
-      <div class="bar">${full ? `<button type="button" class="b" data-a="hearall">${esc(COPY.hear)}</button>${S.own ? `<button type="button" class="b q" data-a="shareall">${esc(COPY.share)}</button>` : ""}` : ""}<a class="b ${full ? "q" : ""}" href="${esc(BASE + D.game)}">Play the game</a></div>`;
+      <div class="bar">${full ? `<button type="button" class="b" data-a="hearall">${esc(COPY.hear)}</button>${S.own ? `<button type="button" class="b q" data-a="shareall">${esc(COPY.share)}</button>` : ""}` : ""}<a class="b ${full ? "q" : ""}" href="${esc(at(D.game))}">Play the game</a></div>`;
   }
   function map(){
     show("map", mapHtml(), b => {
