@@ -38,8 +38,8 @@ body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
 button{font:inherit;color:inherit}
 .sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .aura{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.55}
-.a1{left:-24vmax;top:-26vmax;background:radial-gradient(circle,rgba(226,194,122,.22),transparent 62%);animation:drift 40s var(--ease) infinite alternate}
-.a2{right:-24vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(179,136,255,.16),transparent 62%);animation:drift 48s var(--ease) infinite alternate-reverse}
+.a1{left:-24vmax;top:-26vmax;background:radial-gradient(circle,var(--aura1),transparent 62%);animation:drift calc(var(--t)*40s) var(--ease) infinite alternate}
+.a2{right:-24vmax;bottom:-30vmax;background:radial-gradient(circle,var(--aura2),transparent 62%);animation:drift calc(var(--t)*48s) var(--ease) infinite alternate-reverse}
 @keyframes drift{to{transform:translate(7vmax,5vmax) scale(1.08)}}
 
 header.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(14px,3vw,36px)}
@@ -148,6 +148,49 @@ html.big h1{font-size:clamp(1.9rem,3.2vw,2.8rem)}
 }
 @media (max-width:860px) and (max-height:740px){ .geo{width:96px} .hud span{font-size:9.5px;padding:3px 8px} header.top{padding:6px 12px} footer.foot{padding:5px 12px} }
 @media (max-height:700px){ .lead{font-size:12.5px} .opt{padding:7px 10px} .opts{gap:5px} }
+
+/* ===== Dec 30 2026: attunement, header menu, seeds =====
+   --t stretches or tightens every motion to the player's own pace (1 is the room's own pace).
+   --aura1 and --aura2 are the two lights behind the page; the game sets them from the elements. */
+@property --aura1{syntax:'<color>';inherits:true;initial-value:rgba(226,194,122,.22)}
+@property --aura2{syntax:'<color>';inherits:true;initial-value:rgba(179,136,255,.16)}
+:root{--t:1}
+.sky{--aura1:rgba(226,194,122,.22);--aura2:rgba(179,136,255,.16);transition:--aura1 4s ease,--aura2 4s ease}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent 0,var(--hair) 30%,var(--gold) 50%,var(--hair) 70%,transparent 100%);background-size:220% 100%;animation:sheen calc(var(--t)*11s) linear infinite;opacity:.8}
+@keyframes sheen{from{background-position:220% 0}to{background-position:-220% 0}}
+.menu-btn{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--hair);background:var(--glass);cursor:pointer;backdrop-filter:blur(12px);display:grid;place-items:center;padding:0;transition:border-color .3s,box-shadow .5s}
+.menu-btn:hover,.menu-btn:focus-visible,.menu-btn[aria-expanded="true"]{border-color:var(--gold);outline:none;box-shadow:0 0 22px -6px var(--gold)}
+.menu-btn svg{width:22px;height:22px;overflow:visible}
+.menu-btn circle{fill:var(--gold)}
+.menu-btn .ring,.menu-btn .core{transform-box:view-box;transform-origin:12px 12px;transition:transform calc(var(--t)*.6s) var(--ease)}
+.menu-btn[aria-expanded="true"] .ring{transform:rotate(150deg) scale(1.28)}
+.menu-btn[aria-expanded="true"] .core{transform:scale(1.9)}
+.menu{position:absolute;right:clamp(10px,3vw,36px);top:calc(100% + 2px);z-index:30;width:min(290px,calc(100vw - 20px));padding:8px;border-radius:20px;background:var(--surface);border:1px solid var(--hair);box-shadow:0 30px 80px -30px rgba(0,0,0,.7);display:grid;gap:2px;
+  clip-path:circle(0 at calc(100% - 19px) -24px);opacity:0;visibility:hidden;pointer-events:none;transition:clip-path calc(var(--t)*.55s) var(--ease),opacity .3s,visibility 0s linear calc(var(--t)*.55s)}
+.menu.open{clip-path:circle(160% at calc(100% - 19px) -24px);opacity:1;visibility:visible;pointer-events:auto;transition:clip-path calc(var(--t)*.7s) var(--ease),opacity .2s}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:13px;background:none;font-size:13.5px;text-align:left;cursor:pointer;opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .2s,background .2s}
+.menu.open button{opacity:1;transform:none;transition:opacity calc(var(--t)*.4s) ease calc(var(--i)*45ms*var(--t)),transform calc(var(--t)*.55s) var(--ease) calc(var(--i)*45ms*var(--t)),background .2s}
+.menu button:hover,.menu button:focus-visible{background:var(--soft);outline:none}
+.menu button small{color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.menu .note{padding:6px 12px 4px;line-height:1.4}
+html.big .menu button{font-size:16px}
+.seeds{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.seed1{border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:1px;color:var(--ink-soft);font-size:10px;letter-spacing:.06em;min-width:0}
+.seed1 svg{width:100%;max-width:44px;height:auto;overflow:visible;transition:transform .3s var(--ease)}
+.seed1:hover svg,.seed1:focus-visible svg{transform:scale(1.12)}
+.seed1:focus-visible{outline:none}
+.seed1 .br{transform-box:fill-box;transform-origin:center;animation:seedb calc(var(--t)*var(--d,6s)) ease-in-out infinite}
+@keyframes seedb{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+.subs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.subs div{display:grid;gap:3px;font-size:10px;color:var(--ink-soft);text-align:center;white-space:nowrap}
+.subs i{display:block;height:4px;border-radius:2px;background:var(--hair);position:relative;overflow:hidden}
+.subs i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--v)*11.12%);background:var(--c);border-radius:2px}
+details.acc>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+details.acc>summary::-webkit-details-marker{display:none}
+.tabs{flex:none}
+@media (max-width:860px){ .seed1 svg{max-width:34px} .menu-btn{width:34px;height:34px} .card-pills{display:none}
+  details.acc>summary{cursor:pointer;padding:3px 0} details.acc>summary::after{content:"+";font-size:14px;letter-spacing:0;line-height:1;opacity:.8} details.acc[open]>summary::after{content:"\2013"} }
+@media (prefers-reduced-motion:reduce){ .menu,.menu button,.menu-btn .ring,.menu-btn .core{transition:none!important} .seed1 .br,header.top::after,.aura{animation:none!important} }
 </style>
 </head>
 <body>
@@ -163,9 +206,11 @@ html.big h1{font-size:clamp(1.9rem,3.2vw,2.8rem)}
   </button>
   <div class="right">
     <span class="cue" id="cue" aria-hidden="true"></span>
-    <button type="button" class="icon-btn" id="big-btn" onclick="UI.toggleBig()" aria-label="Larger text">A+</button>
-    <button type="button" class="icon-btn" id="mode-btn" onclick="UI.toggleMode()">Light</button>
+    <button type="button" class="menu-btn" id="menu-btn" onclick="UI.menu()" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="core" cx="12" cy="12" r="1.7"/><g class="ring"><circle cx="18.5" cy="12" r="1.5"/><circle cx="15.25" cy="17.63" r="1.5"/><circle cx="8.75" cy="17.63" r="1.5"/><circle cx="5.5" cy="12" r="1.5"/><circle cx="8.75" cy="6.37" r="1.5"/><circle cx="15.25" cy="6.37" r="1.5"/></g></svg>
+    </button>
   </div>
+  <nav class="menu" id="menu" role="menu" aria-label="Menu"></nav>
 </header>
 
 <main class="stage">
@@ -182,6 +227,7 @@ html.big h1{font-size:clamp(1.9rem,3.2vw,2.8rem)}
   <span class="fr">Evolve Earth · Soul Signature</span>
 </footer>
 
+<script src="../soul-sky.js"></script>
 <script>/* Shared Soul Address rules, copied from the Evolve Earth 0 to 8 work (soul-map/address.js), Dec 24 2026 */
 /* Soul Address: the one place that knows how a Soul Signature becomes an address, a feed and a sound.
    Used by the pages 00 to 08, and by the Soul Signature game. No page code in here, only rules.
@@ -364,7 +410,11 @@ html.big h1{font-size:clamp(1.9rem,3.2vw,2.8rem)}
 <script>
 /* ================= CONTENT ================= */
 /* Opening words, kept here so they can be reviewed like everything else. */
-const COPY = {lead:"Fifteen quick scenes from your life, then and now, on a path that fits the time of day. Your birth sky, your Sanctum of shadow and light, and the Power Yoga Diet Clock for right now. Then one funny, honest round of play. About four minutes. Nothing leaves this device."};
+const COPY = {lead:"Fifteen scenes. Four minutes. Free.",
+  /* Two opening lines, tested against each other. Each is [before, the glowing words, after]. */
+  headA:["Where you came from, ","where you are,"," where you're going."],
+  headB:["See where you are. ","See where you can go.",""],
+  shared:"Play free to find yours.", menuNote:"Weather comes from Open-Meteo, by your time zone's city. Your answers never leave this device."};
 const CENTERS = ["threshold","root","sacral","solar","heart","throat","thirdeye","crown"];
 const C = {
   threshold:{name:"Threshold", color:"#e9dcc0", where:"the whole body",
@@ -834,6 +884,42 @@ function sigCode(res){ return SoulAddress.wholeCode(SoulAddress.fromGame(res.now
 function sigDigits(res){ return sigCode(res).split("").map(Number); }
 function saveAddress(res){ try{ const codes=SoulAddress.fromGame(res.now); Object.keys(codes).forEach(c=>SoulAddress.me.set(c,codes[c])); }catch(e){} }
 function sigKey(res){ return res.allClear?"full.clear.balanced":`${res.primary}.${res.dom}.${EL[res.dom].state}`; }
+/* The origin signature: the same seven digits, read from the Then scenes instead of the Now scenes. */
+function originCode(res){ return SoulAddress.wholeCode(SoulAddress.fromGame(res.then)) || "5555555"; }
+/* Seven seeds, one for each center, in the 00 void colors: dark ground, warm light, one thread of the center's own color.
+   The breathing light inside is the origin (then). The arc around it is now. Five is balanced. */
+function seedRow(nowCode, thenCode, live){
+  const n=String(nowCode||"").split("").map(Number), o=thenCode?String(thenCode).split("").map(Number):null, K=2*Math.PI*19, W=SoulAddress.RULES.words;
+  return `<div class="seeds" role="group" aria-label="Seven seeds, root to crown">${BODY_LINE.map((c,i)=>{
+    const d=n[i]||0, od=o?o[i]:null, say=`${C[c].name}: ${od!=null?`origin ${od} (${W[od]}), `:""}now ${d} (${W[d]})`;
+    return `<button type="button" class="seed1" style="--d:${(5+i*.7).toFixed(1)}s" ${live?`onclick="UI.seedTap('${c}')"`:`tabindex="-1"`} title="${say}" aria-label="${say}">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" style="fill:var(--bg);stroke:var(--hair)"/><circle cx="24" cy="24" r="19" style="fill:${C[c].color};opacity:.08"/>
+      <circle cx="24" cy="24" r="19" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${(K*Math.max(d,.3)/9).toFixed(1)} ${K.toFixed(1)}" transform="rotate(-90 24 24)" style="stroke:${C[c].color}"/>
+      <circle class="br" cx="24" cy="24" r="${od!=null?(3+od*1.15).toFixed(1):"2.6"}" style="fill:var(--gold);fill-opacity:${od!=null?".16":".9"};stroke:var(--ink);stroke-opacity:${od!=null?".85":"0"};stroke-width:.9"/></svg>
+      <span>${od!=null?od+" \u00b7 ":""}${d}</span></button>`; }).join("")}</div>`;
+}
+/* The five elements inside the knotted center, from the shared Soul Address rules. */
+function subBars(res){
+  if(res.allClear||res.primary==="threshold") return "";
+  const K=SoulAddress.RULES.keys, id=Object.keys(K).find(k=>K[k]===res.primary), code=SoulAddress.fromGame(res.now)[id]; if(!code) return "";
+  const col={earth:EL.earth.color,water:EL.water.color,fire:EL.fire.color,wind:EL.wind.color,space:"#e9dcc0"};
+  return `<div class="subs" role="group" aria-label="The five elements inside your ${C[res.primary].name}">${SoulAddress.RULES.elements.map((e,i)=>{ const d=+code[i]; return `<div title="${e} ${d}: ${SoulAddress.RULES.words[d]}"><i style="--v:${d};--c:${col[e]}"></i>${e[0].toUpperCase()+e.slice(1)} ${d}</div>`; }).join("")}</div>`;
+}
+/* The weather, read against the player's loud element. */
+function skyLine(res){
+  const s=window.SoulSky&&SoulSky.cached(); if(!s) return "";
+  const mine=res&&!res.allClear?res.dom:null, head=SoulSky.say(s);
+  if(!s.el||!mine) return head;
+  return head+" "+(s.el===mine ? `It doubles your ${EL[mine].name}. Go gently.` : COUNTER[mine].includes(s.el) ? `Medicine for your ${EL[mine].name}. Step outside.` : `Keep to your medicine.`);
+}
+/* Right now in one breath: the clock window, the weather, and what the two mean for the player's loud element. The weather speaks first. */
+function nowLine(res){
+  const w=windowNow(), s=window.SoulSky&&SoulSky.cached(), mine=res&&!res.allClear?res.dom:null, n=mine?EL[mine].name:"";
+  const med=e=>mine&&COUNTER[mine].includes(e);
+  const verdict = !mine ? "" : s&&s.el&&med(s.el) ? `The weather is medicine for your ${n}. Step outside.` : s&&s.el===mine ? `The weather doubles your ${n}. Go gently.` : w.el===mine ? `This hour doubles your ${n}. Go gently.` : med(w.el) ? `This hour is medicine for your ${n}.` : "";
+  return `<b>${esc(w.name)}</b>. ${esc(s?SoulSky.say(s):"")} ${esc(verdict)}`;
+}
+function tint(hex,alpha){ const h=String(hex).trim().replace("#",""); if(!/^[0-9a-f]{6}$/i.test(h)) return `rgba(226,194,122,${alpha})`; const n=parseInt(h,16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${alpha})`; }
 let AC=null;
 function tone(f,dur=.6,vol=.18,at=0){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime+at, o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.04); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+dur+.05); }catch(e){} }
 function practiceDays(){ return Object.keys(st.pdays||{}).sort(); }
@@ -876,10 +962,45 @@ function load(){ try{return JSON.parse(localStorage.getItem(STORE));}catch(e){re
 function save(){ try{localStorage.setItem(STORE,JSON.stringify(st));}catch(e){} }
 function note(kind,text){ st.diary.unshift({kind,text,at:new Date().toISOString()}); st.diary=st.diary.slice(0,60); if(!/^(Card|Diary|Intention)$/.test(kind)){ st.pdays=st.pdays||{}; st.pdays[dayKeyOf(new Date())]=1; } save(); }
 
+/* ================= ATTUNEMENT (Dec 30 2026) =================
+   Tunes speed, color and tone to the person from how they play, never from what they say about themselves.
+   Four small tests run side by side. Each device draws one arm of each test and keeps its own tally.
+   Everything here stays on this device; nothing is sent anywhere. Read a device's tally with Attune.report(). */
+const ARMS = {
+  tempo:["follow","lead"],    /* follow: motion keeps the player's own pace. lead: motion runs a little slower, to settle them. */
+  aura:["medicine","mirror"], /* medicine: the room glows with the element that balances them. mirror: with the element that is loud. */
+  tone:["bell","quiet"],      /* bell: each answer rings its center softly. quiet: silent unless the player turns sound on. */
+  words:["a","b"]             /* the two opening lines in COPY */
+};
+const Attune = {
+  s(){ let fresh=false; if(!st.att){ st.att={arms:{},pace:[],ev:{},seen:[]}; fresh=true; } const a=st.att;
+    Object.keys(ARMS).forEach(k=>{ if(!ARMS[k].includes(a.arms[k])){ a.arms[k]=ARMS[k][Math.floor(Math.random()*ARMS[k].length)]; fresh=true; } });
+    if(fresh) save(); return a; },
+  arm(k){ return Attune.s().arms[k]; },
+  mark(k){ const a=Attune.s(); a.ev[k]=(a.ev[k]||0)+1; save(); },
+  once(k){ if(!Attune.s().ev[k]) Attune.mark(k); },
+  visit(){ const a=Attune.s(), d=todayKey(); if(!a.seen.includes(d)){ if(a.seen.length) a.ev.cameBack=(a.ev.cameBack||0)+1; a.seen=a.seen.concat(d).slice(-60); save(); } },
+  shown(){ Attune._t0=performance.now(); },
+  answered(center){ const a=Attune.s(); if(Attune._t0){ const ms=performance.now()-Attune._t0; if(ms>400&&ms<120000) a.pace=a.pace.concat(Math.round(ms)).slice(-15); } Attune._t0=0;
+    Attune.paint(); if(Attune.soundOn()) Attune.ring(center); },
+  pace(){ const p=Attune.s().pace.slice().sort((x,y)=>x-y); return p.length>=3?p[Math.floor(p.length/2)]:null; },
+  /* Quick players get quicker motion, slow players slower. The "lead" arm always settles a little. */
+  t(){ const m=Attune.pace(); let t = m==null?1 : m<3500?.8 : m<7000?.92 : m<13000?1.1 : 1.35; if(Attune.arm("tempo")==="lead") t*=1.18; return Math.round(t*100)/100; },
+  soundOn(){ return st.sound==null ? Attune.arm("tone")==="bell" : !!st.sound; },
+  ring(center){ const t=Attune.t(), f=TONES[center]||TONES.heart; tone(f,.9*t,.06); tone(f*1.5,1.3*t,.022,.09*t); },
+  loud(){ const sc={earth:0,water:0,fire:0,wind:0}; (st.answers||[]).forEach(a=>{ if(a.el&&a.time==="now") sc[a.el]+=a.v; }); const top=ORDER.slice().sort((a,b)=>sc[b]-sc[a])[0]; return sc[top]>0?top:null; },
+  paint(){ const r=document.documentElement, sky=document.querySelector(".sky"), t=Attune.t(); r.style.setProperty("--t",t); TEMPO=t; SPIN=0.0009/t;
+    const loud=Attune.loud(), el=!loud?null:Attune.arm("aura")==="medicine"?COUNTER[loud][0]:loud;
+    const w=window.SoulSky&&SoulSky.cached(), day=cssColor(C[WEEKDAY[new Date().getDay()][0]].color);
+    if(sky){ sky.style.setProperty("--aura1", el?tint(EL[el].color,.26):"rgba(226,194,122,.22)"); sky.style.setProperty("--aura2", w&&w.el?tint(EL[w.el].color,.2):tint(day,.15)); }
+    r.dataset.attune=Object.keys(ARMS).map(k=>k+":"+Attune.arm(k)).join(" "); },
+  report(){ const a=Attune.s(); return {arms:a.arms, middleSecondsPerScene:Attune.pace()==null?null:Math.round(Attune.pace()/100)/10, motion:Attune.t(), sound:Attune.soundOn(), tally:a.ev, daysSeen:a.seen.length, fun:(st.fun||[]).map(f=>f.v)}; }
+};
+
 /* ================= MANDALA ================= */
 const cv=document.getElementById("mandala"), g=cv.getContext("2d");
 function cssColor(v){ if(!v.startsWith("var(")) return v; const n=v.slice(4,-1); return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||"#e2c27a"; }
-let spin=0, lastRes=null;
+let spin=0, SPIN=0.0009, TEMPO=1, lastRes=null;
 function drawMandala(ctx,W,res,opts={}){
   const cx=W/2, cy=W/2, R=W*0.46, gold=cssColor("var(--gold)");
   ctx.clearRect(0,0,W,W);
@@ -897,14 +1018,16 @@ function drawMandala(ctx,W,res,opts={}){
     [["then",.5,.8],["now",.82,1]].forEach(([t,r0,r1])=>{
       const q=QUESTIONS.find(q=>q.center===c&&q.time===t); if(!q) return;
       const A=ans[q.id]; const el=A?A.el:null;
-      const fill = !A ? "rgba(128,128,128,.10)" : el ? EL[el].color : cc;
-      const alpha = !A ? 1 : el ? (0.35+0.2*A.v) : 0.9;
+      const breath=.5+.5*Math.sin(performance.now()/1000/TEMPO*(Math.PI*2/9)+ci*.8+(t==="now"?1.3:0));
+      const fill = !A ? cc : el ? EL[el].color : cc;
+      const alpha = !A ? (.07+.11*breath) : el ? (0.35+0.2*A.v) : 0.9;
       ctx.beginPath(); ctx.moveTo(Math.cos(a0)*R*r0,Math.sin(a0)*R*r0);
       const sp=Math.PI/8*0.92, mid=(r0+r1)/2;
       ctx.quadraticCurveTo(Math.cos(a0-sp)*R*mid*1.05,Math.sin(a0-sp)*R*mid*1.05,Math.cos(a0)*R*r1,Math.sin(a0)*R*r1);
       ctx.quadraticCurveTo(Math.cos(a0+sp)*R*mid*1.05,Math.sin(a0+sp)*R*mid*1.05,Math.cos(a0)*R*r0,Math.sin(a0)*R*r0);
-      ctx.globalAlpha=alpha; ctx.fillStyle=fill; ctx.fill(); ctx.globalAlpha=1;
-      ctx.strokeStyle=cc; ctx.lineWidth=W/300; ctx.stroke();
+      ctx.shadowColor=fill; ctx.shadowBlur=A?W/34:W/26*breath;
+      ctx.globalAlpha=alpha; ctx.fillStyle=fill; ctx.fill(); ctx.shadowBlur=0;
+      ctx.globalAlpha=A?1:.68+.32*breath; ctx.strokeStyle=cc; ctx.lineWidth=W/300; ctx.stroke(); ctx.globalAlpha=1;
     });
   });
   /* center web threads */
@@ -917,10 +1040,12 @@ function drawMandala(ctx,W,res,opts={}){
   }
   /* heart seed */
   ctx.beginPath(); ctx.arc(0,0,R*.12,0,7); const gr=ctx.createRadialGradient(0,0,0,0,0,R*.12); gr.addColorStop(0,gold); gr.addColorStop(1,"rgba(0,0,0,0)"); ctx.fillStyle=gr; ctx.fill();
+  if(!opts.text){ ctx.save(); ctx.rotate(-spin*4); ctx.strokeStyle=gold; ctx.lineWidth=W/600; ctx.globalAlpha=.5; const r0=R*.075; ctx.beginPath(); ctx.arc(0,0,r0,0,7); ctx.stroke();
+    for(let i=0;i<6;i++){ const a=i/6*Math.PI*2; ctx.beginPath(); ctx.arc(Math.cos(a)*r0,Math.sin(a)*r0,r0,0,7); ctx.stroke(); } ctx.beginPath(); ctx.arc(0,0,r0*2,0,7); ctx.stroke(); ctx.restore(); }
   if(opts.text){ ctx.fillStyle=gold; ctx.font=`italic 500 ${W/22}px 'Cormorant Garamond',Georgia,serif`; ctx.textAlign="center"; ctx.fillText(opts.text,0,R*.03+W/80); }
   ctx.restore();
 }
-function tick(){ spin+=0.0009; drawMandala(g,cv.width,lastRes,{text:lastRes?C[lastRes.primary].name:""}); requestAnimationFrame(tick); }
+function tick(){ spin+=SPIN; drawMandala(g,cv.width,lastRes,{text:lastRes?C[lastRes.primary].name:""}); requestAnimationFrame(tick); }
 
 /* ================= UI ================= */
 const P=document.getElementById("panel"), HUD=document.getElementById("hud");
@@ -944,32 +1069,55 @@ function syncProfile(){ try{ if(st.share) localStorage.setItem(PROFILE_KEY,JSON.
 
 const UI = {
   toggleBig(){ const h=document.documentElement; h.classList.toggle("big"); try{localStorage.setItem("ee_big",h.classList.contains("big")?"1":"");}catch(e){} },
-  cue(){ const [c,n]=WEEKDAY[new Date().getDay()], el=document.getElementById("cue"); if(el) el.innerHTML=`<i style="background:${C[c].color}"></i><span>Today: ${esc(n)} · breathe in 4, out 6</span>`; try{ if(localStorage.getItem("ee_big")) document.documentElement.classList.add("big"); }catch(e){} },
-  toggleMode(){ const h=document.documentElement; const m=h.dataset.mode==="dark"?"light":"dark"; h.dataset.mode=m; document.getElementById("mode-btn").textContent=m==="dark"?"Light":"Dark"; },
+  cue(){ const [c,n]=WEEKDAY[new Date().getDay()], el=document.getElementById("cue"), w=windowNow(), s=window.SoulSky&&SoulSky.cached();
+    if(el) el.innerHTML=`<i style="background:${C[c].color}"></i><span>${esc(n)} · ${esc(w.name)}${s&&s.el?` · ${EL[s.el].name} in the air`:""}</span>`;
+    try{ if(localStorage.getItem("ee_big")) document.documentElement.classList.add("big"); }catch(e){} },
+  toggleMode(){ const h=document.documentElement; h.dataset.mode=h.dataset.mode==="dark"?"light":"dark"; },
+  toggleSound(){ st.sound=!Attune.soundOn(); save(); if(st.sound) Attune.ring("heart"); },
+  cyclePath(){ const k=Object.keys(PATHS); st.path=k[(k.indexOf(st.path||pathByClock())+1)%k.length]; save(); if(document.getElementById("nm")) UI.home(true); },
+  weather(){ if(!window.SoulSky) return; const s=SoulSky.cached(), after=x=>{ UI.cue(); Attune.paint(); if(document.getElementById("menu").classList.contains("open")) UI.menu(true); return x; };
+    if(s&&s.exact) return SoulSky.coarse().then(after);
+    UI.toast("Your browser will ask before sharing where you are.");
+    SoulSky.exact().then(x=>{ UI.toast(x?SoulSky.say(x):"Not shared. Still using your time zone's city."); after(x); }); },
+  /* The one menu. Opens from the seed in the header; each row shows its current setting. */
+  menu(open){ const m=document.getElementById("menu"), b=document.getElementById("menu-btn"), on=open==null?!m.classList.contains("open"):!!open;
+    if(on){ const h=document.documentElement, done=st.answers.length>=QUESTIONS.length, s=window.SoulSky&&SoulSky.cached();
+      const rows=[[done?"My card":"Start","","UI.menu(false);UI.home()"],
+        ["Text size",h.classList.contains("big")?"Larger":"Normal","UI.toggleBig();UI.menu(true)"],
+        ["Light or dark",h.dataset.mode==="dark"?"Dark":"Light","UI.toggleMode();UI.menu(true)"],
+        ["Sound",Attune.soundOn()?"On":"Off","UI.toggleSound();UI.menu(true)"],
+        ...(st.answers.length?[]:[["Path",PATHS[st.path||pathByClock()].name,"UI.cyclePath();UI.menu(true)"]]),
+        ...(window.SoulSky?[["Weather",s?(s.exact?"Where you are":"Near "+s.place):"Not found","UI.weather()"]]:[]),
+        ["Help","","UI.menu(false);UI.help()"]];
+      m.innerHTML=rows.map(([a,v,f],i)=>`<button type="button" role="menuitem" style="--i:${i}" onclick="${f}">${esc(a)}<small>${esc(v)}</small></button>`).join("")+(window.SoulSky?`<p class="note">${esc(COPY.menuNote)}</p>`:""); }
+    m.classList.toggle("open",on); b.setAttribute("aria-expanded",on?"true":"false"); },
+  seedTap(c){ const res=analyze(st.answers), i=BODY_LINE.indexOf(c), d=+sigCode(res)[i], o=+originCode(res)[i], W=SoulAddress.RULES.words; tone(TONES[c],1.1*TEMPO,.12);
+    UI.toast(`${C[c].name} · origin ${o}, ${W[o]} · now ${d}, ${W[d]}`); },
   home(force){
     const done = st.answers.length>=QUESTIONS.length;
     if(done && !force){ return UI.result("card"); }
-    lastRes=null; hud(["Then and now","Origin","Your round"]);
+    const path=st.path||pathByClock(), head=COPY[Attune.arm("words")==="b"?"headB":"headA"], sig=(location.hash.match(/sig=(\d{7})/)||[])[1];
+    lastRes=null; hud([`${PATHS[path].name} path`, windowNow().name]);
     cap("Your mandala draws itself as you play","Inner ring: then · Outer ring: now");
     P.innerHTML=`
       <p class="kicker">Evolve Earth · Soul Signature</p>
-      <h1>Where you came from, <em>where you are,</em> where you're going.</h1>
-      ${/sig=\d{7}/.test(location.hash)?`<p class="quip">Someone shared Soul Signature ${esc(location.hash.match(/sig=(\d{7})/)[1])} with you. Play free to find yours.</p>`:""}
+      <h1>${esc(head[0])}<em>${esc(head[1])}</em>${esc(head[2])}</h1>
+      ${sig&&!done?`<p class="quip">Someone shared Soul Signature ${sig} with you. ${esc(COPY.shared)}</p>${seedRow(sig,null,false)}`:""}
       <p class="lead">${esc(COPY.lead)}</p>
       <div class="row2">
-        <label class="sm">Your first name (optional)<input class="field" id="nm" autocomplete="given-name" value="${esc(st.name||"")}"></label>
+        <label class="sm">First name (optional)<input class="field" id="nm" autocomplete="given-name" value="${esc(st.name||"")}"></label>
         <label class="sm">Birth date (optional)<input class="field" id="bd" type="date" value="${esc(st.birth?.date||"")}"></label>
       </div>
       <label class="sm">Rough birth time
         <select class="field" id="bt">${[["","I don't know"],["9","Morning"],["15","Afternoon"],["20","Evening"],["2","Night"]].map(([v,t])=>`<option value="${v}" ${st.birth?.time===v?"selected":""}>${t}</option>`).join("")}</select></label>
-      ${done?"":`<div class="loud">Path${Object.entries(PATHS).map(([k,p])=>`<button type="button" data-p="${k}" class="${(st.path||pathByClock())===k?"on":""}" onclick="UI.setPath('${k}')">${p.name} · ${p.when}</button>`).join("")}</div><p class="note" id="pathline">${esc(PATHS[st.path||pathByClock()].line)}</p>`}
       <div class="btnrow"><button class="btn" type="button" onclick="UI.begin()">${done?"Save and see my card":"Begin"}</button>
       ${st.answers.length&&!done?`<button class="btn ghost" type="button" onclick="UI.q()">Continue (${st.answers.length} of ${QUESTIONS.length})</button>`:""}</div>
-      <p class="note">Your answers stay on this device. Birth time is read in this device's time zone.</p>`;
+      <p class="note">Your answers stay on this device.</p>`;
   },
-  setPath(k){ st.path=k; save(); document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===k)); document.getElementById('pathline').textContent=PATHS[k].line; },
+  setPath(k){ st.path=k; save(); document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===k)); const pl=document.getElementById('pathline'); if(pl) pl.textContent=PATHS[k].line; },
   begin(){
     if(!st.path) st.path=pathByClock();
+    Attune.once("began");
     st.name=document.getElementById("nm").value.trim().slice(0,40);
     const d=document.getElementById("bd").value, t=document.getElementById("bt").value;
     st.birth = d ? {date:d,time:t} : null;
@@ -1010,6 +1158,7 @@ const UI = {
       <form class="own" onsubmit="event.preventDefault();UI.own()"><input class="field" id="own" maxlength="200" placeholder="None of these? Type what it really is"><button class="btn sm" type="submit">Add</button></form>
       <p class="quip" id="quip">${esc(st.lastQuip||"")}</p>
       <div class="btnrow">${st.idx?`<button class="btn ghost sm" type="button" onclick="UI.back()">Back</button>`:""}<button class="btn ghost sm" type="button" onclick="UI.answer(null)">Nothing stirs here</button></div>`;
+    Attune.shown();
   },
   answer(el,text){
     const q=SEQ()[st.idx];
@@ -1017,6 +1166,7 @@ const UI = {
     st.answers.push({id:q.id,center:q.center,time:q.time,el,v:el?st.loud:0,text:text||null});
     if(text) note("Your words · "+C[q.center].name+" "+q.time, text);
     const pool=QUIPS[el||"clear"]; st.lastQuip=pool[(st.idx+st.answers.length)%pool.length];
+    Attune.answered(q.center);
     st.idx++; save(); if(st.recheck) return UI.nextNow(); UI.q();
   },
   own(){
@@ -1040,7 +1190,7 @@ const UI = {
     return {h,seed,ch,sky,gifts};
   },
   result(tab){
-    syncProfile();
+    syncProfile(); Attune.once("finished");
     const res=analyze(st.answers); lastRes=res; const im=UI.imprint();
     if(tab==="listen"){ tab="heal"; st.heal="listen"; }
     { const code=sigCode(res), h=st.history=st.history||[]; if(!h.length||h[h.length-1].code!==code){ h.push({at:new Date().toISOString(),code,primary:res.primary,dom:res.dom}); st.history=h.slice(-24); save(); saveAddress(res); } }
@@ -1053,18 +1203,22 @@ const UI = {
   },
   t_card(res,im){
     const pc=C[res.primary], de=EL[res.dom]||EL.earth, med=COUNTER[res.dom]||["earth"];
-    const who = st.name?esc(st.name)+", y":"Y";
-    const origin = im ? `${who}ou arrived as <b>${esc(HOUSES[im.h.i])}</b>, quarter ${im.h.q}. You're in <b>${esc(im.ch.major.name)}</b> chapter, which calls your ${C[im.ch.major.c].name}${im.ch.sub?`, inside a season of <b>${esc(im.ch.sub.name)}</b> until ${im.ch.sub.end.toLocaleDateString(undefined,{month:"short",year:"numeric"})}`:""}.` : `${who}our birth sky isn't added yet. <button class="btn ghost sm" type="button" onclick="UI.home(true)">Add it</button>`;
-    const now = res.crisis ? `Something heavy is here right now. Go gently: this reading is for today, not forever. If it feels like too much, reach out to someone you trust. <button class=\"btn ghost sm\" type=\"button\" onclick=\"UI.help()\">Where to find help</button>` : res.allClear ? "Nothing is loud right now. That's rare. Your work is integration, not repair." :
-      `This week your <b>${pc.name}</b> is knotted with too much <b>${de.name}</b>${res.source?`, and it starts in your <b>${C[res.source].name}</b>. ${esc(webWhy(res.source,res.primary))}`:"."}`;
-    const medicine = res.allClear ? "Keep doing what you're doing, and share the overflow." :
-      `Your medicine is <b>${med.map(e=>EL[e].name).join(" and ")}</b>${res.helper?`, and your <b>${C[res.helper].name}</b> is the free center that can help`:""}. ${esc(PRACTICE[res.primary][res.dom]||"")}`;
+    const sig = res.crisis ? `Something heavy is here right now. Go gently: this is today, not forever. <button class="btn ghost sm" type="button" onclick="UI.help()">Where to find help</button>` : res.allClear ? "Nothing is loud. That's rare. Your work is integration, not repair." :
+      `<b>${pc.name}</b>, knotted with too much <b>${de.name}</b>${res.source?`. It starts in your <b>${C[res.source].name}</b>. ${esc(webWhy(res.source,res.primary))}`:"."}`;
+    const print = im ? `<b>${esc(HOUSES[im.h.i])}</b>, quarter ${im.h.q}. Chapter: <b>${esc(im.ch.major.name)}</b>, calling your ${C[im.ch.major.c].name}${im.ch.sub?`. Season: <b>${esc(im.ch.sub.name)}</b> until ${im.ch.sub.end.toLocaleDateString(undefined,{month:"short",year:"numeric"})}`:""}. <button class="linkbtn" type="button" onclick="UI.changeStar()">Change my star</button>` : `Add your birth date to read your stars. <button class="btn ghost sm" type="button" onclick="UI.home(true)">Add it</button>`;
+    const phone=matchMedia("(max-width:860px)").matches;
+    const part=(title,inner,open)=>`<details class="blk acc" ${phone?`name="card"`:""} ${!phone||open?"open":""}><summary class="bk">${title}</summary>${inner}</details>`;
+    const rx = res.allClear ? "Keep going, and share the overflow." :
+      `<b>${med.map(e=>EL[e].name).join(" and ")}</b>${res.helper?`, with your <b>${C[res.helper].name}</b> to lean on`:""}. ${esc((PRACTICE[res.primary]||{})[res.dom]||"")}`;
     const seed = im&&im.seed ? `<span class="pill">Seed Moon: ${im.seed.kind} in ${esc(HOUSES[im.seed.h.i])}</span>`:"";
-    return `<p class="kicker">Your Soul Signature</p>
-      <div class="blk"><span class="bk">Origin</span><p>${origin}</p></div>
-      <div class="blk"><span class="bk">Now</span><p>${now}</p></div>
-      <div class="blk"><span class="bk">Medicine</span><p>${medicine}</p></div>
-      <div>${seed}${typeOf(res,["root","sacral","solar"])?`<span class="pill">${EL[typeOf(res,["root","sacral","solar"])].name} body</span>`:""}${typeOf(res,["throat","thirdeye","crown"])?`<span class="pill">${EL[typeOf(res,["throat","thirdeye","crown"])].name} mind</span>`:""}${res.past?`<span class="pill">Then: ${C[res.past].name}</span>`:""}<button type="button" class="pill" style="cursor:pointer;background:none" onclick="UI.hear()" title="Hear my signature">Code ${sigCode(res)} · play</button><span class="pill">Ally: ${allyOf(res).name}</span>${streak()?`<span class="pill">${streak()}-day streak</span>`:""}${UI.recheckDue()?`<span class="pill">${esc(HEALCOPY.recheckDue)}</span>`:""}${im&&im.gifts?`<span class="pill">Sun Gift: ${esc(im.gifts.sun.g.name)}</span>`:""}${im?`<button class="pill" style="cursor:pointer;background:none" type="button" onclick="UI.changeStar()">Change my star</button>`:""}</div>
+    const body=typeOf(res,["root","sacral","solar"]), mind=typeOf(res,["throat","thirdeye","crown"]);
+    return `<p class="kicker">Origin ${originCode(res)} · Now ${sigCode(res)}</p>
+      ${seedRow(sigCode(res),originCode(res),true)}
+      ${part("Signature",`<p>${sig}</p>`,true)}
+      ${part("Print",`<p>${print}</p>`)}
+      ${part("Clock",`<p>${nowLine(res)}</p>`)}
+      ${part("Prescription",`<p>${rx}</p>${subBars(res)}`)}
+      <div class="card-pills">${seed}${body?`<span class="pill">${EL[body].name} body</span>`:""}${mind?`<span class="pill">${EL[mind].name} mind</span>`:""}<button type="button" class="pill" style="cursor:pointer;background:none" onclick="UI.hear()" title="Hear my signature">Hear ${sigCode(res)}</button><span class="pill">Ally: ${allyOf(res).name}</span>${streak()?`<span class="pill">${streak()}-day streak</span>`:""}${UI.recheckDue()?`<span class="pill">${esc(HEALCOPY.recheckDue)}</span>`:""}</div>
       <label class="loud" style="cursor:pointer"><input type="checkbox" ${st.cardName?"checked":""} onchange="st.cardName=this.checked;save()"> Put my first name on my shared card.</label>
       ${PUBLIC?"":`<label class="loud" style="cursor:pointer"><input type="checkbox" ${st.share?"checked":""} onchange="st.share=this.checked;save();syncProfile();UI.result('card')"> Remember my signature on Evolve Earth sites when I sign in with Google. Turn off any time to erase it.</label>`}
       <div class="btnrow"><button class="btn" type="button" onclick="UI.result('round')">Play today's round</button><button class="btn ghost sm" type="button" onclick="UI.share('card')">Share my card</button><button class="btn ghost sm" type="button" onclick="UI.copyPath()">Copy my path row</button><button class="btn ghost sm" type="button" onclick="UI.recheck()">Re-check this week</button>${st.share&&!PUBLIC?`<a class="btn ghost sm" style="text-decoration:none" href="feed.html">See your feed</a>`:""}</div>`;
@@ -1150,6 +1304,7 @@ const UI = {
       <h1 style="font-size:1.55rem">Now: <em>${esc(w.name)}</em></h1>
       <p class="lead">${esc(w.day)} ${esc(fit)}</p>
       <div class="blk"><span class="bk">Spirit Clock · ${esc(b.name)}, for ${esc(b.who)}</span><p>${esc(b.say)}</p></div>
+      ${skyLine(res)?`<div class="blk"><span class="bk">Weather</span><p>${esc(skyLine(res))}</p></div>`:""}
       <div class="blk"><span class="bk">${esc(now.toLocaleDateString(undefined,{weekday:"long"}))} · ${esc(wn)}</span><p>Today is a ${C[wc].name} day in the week of centers. ${esc(flow)}</p></div>
       <div class="blk"><span class="bk">Daily sky · ${esc(moonPhase().name)}</span><p>${sky} ${esc(MOON[moonPhase().name])}</p></div>
       ${im?`<div class="btnrow"><button class="btn sm" type="button" onclick="note('Daily Sky · ${esc(im.sky.k[0])}','Did the one-minute practice');UI.result('clock')">I did today's practice</button></div>`:""}`;
@@ -1298,6 +1453,7 @@ const UI = {
   pathText(){ const res=analyze(st.answers); return `Soul Signature · Day ${UI.dayNo()}\n${UI.pathRow(res)}\nEarth Water Fire Wind\n${HEALCOPY.shareFind}: ${PLAY_URL}#play&sig=${sigCode(res)}`; },
   async copyPath(){ const t=UI.pathText(); try{ await navigator.clipboard.writeText(t); UI.toast("Copied. Paste it into a text."); }catch(e){ UI.toast(t); } note("Card","Copied my path row"); },
   async share(kind){
+    Attune.mark("shared");
     const res=analyze(st.answers), code=sigCode(res), link=PLAY_URL+"#play&sig="+code, cv=UI.drawCard(kind||"card");
     const text=`My Soul Signature: ${code}. ${HEALCOPY.shareAsk} ${HEALCOPY.shareFind}: ${link}`;
     try{ const blob=await new Promise(r=>cv.toBlob(r,"image/png")); const file=new File([blob],"my-soul-signature.png",{type:"image/png"});
@@ -1368,9 +1524,13 @@ if(!PUBLIC && window.ObjectPicker) ObjectPicker.init({
   scope:document.querySelector("main.stage")
 });
 (function(){ const m=location.search.match(/[?&]center=([a-z]+)/); if(m&&BODY_LINE.includes(m[1])&&st.answers.length>=QUESTIONS.length){ st.heal="body"; st.bodyPick=m[1]; save(); UI.result("heal"); } else UI.home(); })();
-/* A shared link (#play) opens the first question straight away for a new player. */
-if(/(^#|&)play(&|$)/.test(location.hash) && !st.answers.length && document.getElementById("bd")) UI.begin();
-UI.cue(); requestAnimationFrame(tick);
+/* A plain #play link opens the first question straight away for a new player.
+   A shared link (#play&sig=1234567) stays on the opening screen first, so the friend sees whose signature brought them. */
+if(/(^#|&)play(&|$)/.test(location.hash) && !/sig=\d{7}/.test(location.hash) && !st.answers.length && document.getElementById("bd")) UI.begin();
+document.addEventListener("click",e=>{ const m=document.getElementById("menu"); if(m.classList.contains("open") && !e.composedPath().some(n=>n.id==="menu"||n.id==="menu-btn")) UI.menu(false); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") UI.menu(false); });
+function skyTick(){ UI.cue(); if(window.SoulSky) SoulSky.read().then(()=>{ UI.cue(); Attune.paint(); }); }
+Attune.visit(); Attune.paint(); skyTick(); setInterval(skyTick,15*60*1000); requestAnimationFrame(tick);
 </script>
 </body>
 </html>
